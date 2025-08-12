@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Compile Update="BulkMetadataForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="FolderImportForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Form1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="ImportProressDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="ImportQueueForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="WarningsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+  </ItemGroup>
+</Project>

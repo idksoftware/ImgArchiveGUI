@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Compile Update="CameraChangeForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="ChangeDetailsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="ChangeKeywordForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="ChangeTagForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="ChangeTitleForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Form1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="ImagePreview.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="KeywordForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="LogForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="ProgressForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="PropertiesForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="TagForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+  </ItemGroup>
+</Project>
