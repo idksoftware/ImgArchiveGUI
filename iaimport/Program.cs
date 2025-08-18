@@ -31,7 +31,7 @@ namespace iaimport
                 //string box_title = "Image Archive";
                 //MessageBox.Show(box_msg, box_title);
                 //Application.Run(new FolderImportForm(exePath, workPath));
-                Application.Run(new iabase.FolderImportForm(workPath, exePath));
+                Application.Run(new ImportQueueForm(workPath, exePath));
             }
             /*
             if (!System.IO.File.Exists(file))

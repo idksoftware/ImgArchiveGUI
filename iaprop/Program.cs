@@ -31,7 +31,7 @@ namespace iaprop
             RegSetting regSetting = new RegSetting();
             regSetting.ReadRegister();
             String workPath = regSetting.TempPath;
-            String exePath = regSetting.IaexePath;
+            String exePath = regSetting.ExePath;
             String userPath = regSetting.UserPath;
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
@@ -42,6 +42,7 @@ namespace iaprop
                 //string box_title = "Image Archive";
                 //MessageBox.Show(box_msg, box_title);
                 Application.Run(new MainPropertiesForm(file, exePath, workPath, userPath));
+                return;
             }
             if (!System.IO.File.Exists(file))
             {

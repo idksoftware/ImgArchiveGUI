@@ -12,6 +12,7 @@ namespace iabase
         TemplateObject m_templateObject = null;
         string m_exePath;
         string m_workingPath;
+        bool isOk = false;
         public BulkMetadataForm(string exePath, string workingPath)
         {
             m_exePath = exePath;
@@ -27,7 +28,7 @@ namespace iabase
             launchCommand.ExePath = m_exePath;
             launchCommand.Path = m_workingPath;
 
-            launchCommand.Arguments = "template --level=all --format-type=xml --silent";
+            launchCommand.Arguments = "template --level=all --format-type=xml --silent"; //--quiet";
 
 
             //launchCommand.FilePath = UpdateChanges.FilePath;
@@ -40,10 +41,11 @@ namespace iabase
 
                 string box_title = "ImgArchive Error";
 
-                MessageBox.Show(box_msg, box_title, MessageBoxButtons.OK);
+              
                 System.Windows.Forms.Application.Exit();
+                return;
             }
-
+            isOk = true;
             m_xmlTemplate = new XMLTemplate(output);
             m_xmlTemplate.Process();
             m_templateObject = m_xmlTemplate.TemplateObject;
@@ -55,6 +57,10 @@ namespace iabase
 
         void SetProperties()
         {
+            if (isOk == false)
+            {
+                return;
+            }
             this.textBoxTitle.Text = m_templateObject.Title;
             textBoxSubject.Text = m_templateObject.Subject;
             textBoxLable.Text = m_templateObject.Label;
