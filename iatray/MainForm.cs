@@ -1,8 +1,10 @@
 
+using iabase;
 using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
+using static iabase.ImportQueueForm;
 using static System.Net.Mime.MediaTypeNames;
 using static System.Net.WebRequestMethods;
 using static System.Runtime.InteropServices.JavaScript.JSType;
@@ -195,6 +197,14 @@ namespace iatray
             (new CloudBackupPropertiesForm(m_cloudBackupDevices)).ShowDialog();
         }
 
+        private void statusToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            (new CloudBackupStatusForm()).ShowDialog();
+        }
+        private void workspaceToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
         // Called in app start to see if the iarbk app has work to do 
         void OnStart()
         {
@@ -281,6 +291,92 @@ namespace iatray
             return 42;
         }
 
+        public class CloudBackupOutputHandler : OutputHandler
+        {
+            public static string m_output;
+            public static string m_Status;
+            public static string m_Summary;
+
+            public static bool m_running = false;
+            
+            public CloudBackupOutputHandler()
+            {
+                
+            }
+
+            public override void HandleOutput(string s)
+            {
+                if (s == null || s.Length == 0)
+                {
+                    return;
+                }
+                if (s.StartsWith("[") == false)
+                {
+                    return;
+                }
+
+                string msg = s.Substring(0, 13);
+                m_output = s.Substring(13, s.Length - 13);
+                Debug.WriteLine(s);
+                if (msg.Equals("[   SUMMARY ]") == true)
+                {
+
+                    m_Summary = m_output;
+                }
+                if (msg.Equals("[    STATUS ]") == true)
+                {
+                    m_Status = m_output;
+                }
+                if (msg.Equals("[  WARNING  ]") == true)
+                {
+                   
+                    //m_folderImportForm.labelOutput.Text = s;
+                }
+               
+            }
+        }
+
+        private void OnStatusChanged(LaunchCmdStdout.Status param)
+        {
+            //throw new NotImplementedException();
+            //timerImportRun.Stop();
+            //ListViewItem item = listViewImportFiles.Items[0];
+            //item.ImageIndex = 0;
+            CloudBackupOutputHandler.m_running = false;
+            Debug.WriteLine("Status:" + param);
+        }
+        public async Task<int> RunIarbkStdout()
+        {
+
+            LaunchCmdStdout launchCommandLine = LaunchCmdStdout.Instance;
+            launchCommandLine.SetExeName("iarbk.exe");
+            launchCommandLine.ExePath = m_exePath;
+            launchCommandLine.Path = m_workingPath;
+
+            LaunchCmdStdout.StatusChanged += OnStatusChanged;
+            ProgressChanged += OnProgressChanged;
+            CloudBackupOutputHandler importOutputHandler = new CloudBackupOutputHandler();
+
+            LaunchCmdStdout.setOutputHandler(importOutputHandler);
+
+            TimeSpan elapsed;
+            //await Task.Delay(2000);
+            //string address;
+            //string name;
+            //string fileAddress = path;
+            //string fileAddress = "D:\\Pictures";
+            launchCommandLine.Arguments = " run"; //"log --scope=\"" + fileAddress + "\" --format-type=xml --quiet";
+            Debug.WriteLine("Arguments:" + launchCommandLine.Arguments);
+            CloudBackupOutputHandler.m_running = true;
+            await launchCommandLine.LaunchCommand();
+            CloudBackupOutputHandler.m_running = false;
+            LaunchCmdStdout.ExitCode exitCode = launchCommandLine.ProcessExitCode;
+            ProgressChanged();
+
+
+            return 42;
+        }
+
 
         void OnStatusChanged(LaunchCommandLine.Status param)
         {
@@ -342,7 +438,8 @@ namespace iatray
             BackgroundWorker bw,
             int sleepPeriod)
         {
-            RunIARbk();
+            //RunIARbk();
+            RunIarbkStdout();
             return 0;
         }
 
@@ -356,11 +453,12 @@ namespace iatray
             {
                 m_toggle = true;
                 notifyIcon.Icon = new Icon("ImgArchive.ico"); //iatray.Properties.Resources.ImgArchive;
+                
             }
             else
             {
                 m_toggle = false;
-                notifyIcon.Icon = new Icon("iagreen.ico");//iatray.Properties.Resources1.iagreen;
+                notifyIcon.Icon = new Icon("ImgArchivegreen.ico");//iatray.Properties.Resources1.iagreen;
             }
         }
 
@@ -378,9 +476,6 @@ namespace iatray
             }
         }
 
-        private void workspaceToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-
-        }
+        
     }
 }

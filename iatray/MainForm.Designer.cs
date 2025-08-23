@@ -35,6 +35,7 @@
             aboutToolStripMenuItem = new ToolStripMenuItem();
             workspaceToolStripMenuItem = new ToolStripMenuItem();
             propertiesToolStripMenuItem = new ToolStripMenuItem();
+            statusToolStripMenuItem = new ToolStripMenuItem();
             exitToolStripMenuItem = new ToolStripMenuItem();
             cloudBackgroundWorker = new System.ComponentModel.BackgroundWorker();
             timer_background = new System.Windows.Forms.Timer(components);
@@ -51,9 +52,9 @@
             // contextMenuStrip
             // 
             contextMenuStrip.ImageScalingSize = new Size(24, 24);
-            contextMenuStrip.Items.AddRange(new ToolStripItem[] { aboutToolStripMenuItem, workspaceToolStripMenuItem, propertiesToolStripMenuItem, exitToolStripMenuItem });
+            contextMenuStrip.Items.AddRange(new ToolStripItem[] { aboutToolStripMenuItem, workspaceToolStripMenuItem, propertiesToolStripMenuItem, statusToolStripMenuItem, exitToolStripMenuItem });
             contextMenuStrip.Name = "contextMenuStrip1";
-            contextMenuStrip.Size = new Size(271, 186);
+            contextMenuStrip.Size = new Size(271, 222);
             // 
             // aboutToolStripMenuItem
             // 
@@ -75,6 +76,13 @@
             propertiesToolStripMenuItem.Size = new Size(270, 36);
             propertiesToolStripMenuItem.Text = "Properties";
             propertiesToolStripMenuItem.Click += propertiesToolStripMenuItem_Click;
+            // 
+            // statusToolStripMenuItem
+            // 
+            statusToolStripMenuItem.Name = "statusToolStripMenuItem";
+            statusToolStripMenuItem.Size = new Size(270, 36);
+            statusToolStripMenuItem.Text = "Status";
+            statusToolStripMenuItem.Click += statusToolStripMenuItem_Click;
             // 
             // exitToolStripMenuItem
             // 
@@ -100,7 +108,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(960, 540);
             Icon = (Icon)resources.GetObject("$this.Icon");
-            Margin = new Padding(4, 4, 4, 4);
+            Margin = new Padding(4);
             Name = "MainForm";
             ShowInTaskbar = false;
             Text = "ImgArchive";
@@ -120,5 +128,6 @@
         private System.ComponentModel.BackgroundWorker cloudBackgroundWorker;
         private System.Windows.Forms.Timer timer_background;
         private ToolStripMenuItem workspaceToolStripMenuItem;
+        private ToolStripMenuItem statusToolStripMenuItem;
     }
 }

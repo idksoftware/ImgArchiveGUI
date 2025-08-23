@@ -2,6 +2,22 @@
   "version": 3,
   "targets": {
     "net9.0-windows8.0": {
+      "iabase/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v9.0",
+        "dependencies": {
+          "iaforms": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/iabase.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/iabase.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WindowsForms"
+        ]
+      },
       "iaforms/1.0.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v9.0",
@@ -18,6 +34,11 @@
     }
   },
   "libraries": {
+    "iabase/1.0.0": {
+      "type": "project",
+      "path": "../iabase/iabase.csproj",
+      "msbuildProject": "../iabase/iabase.csproj"
+    },
     "iaforms/1.0.0": {
       "type": "project",
       "path": "../iaforms/iaforms.csproj",
@@ -26,6 +47,7 @@
   },
   "projectFileDependencyGroups": {
     "net9.0-windows8.0": [
+      "iabase >= 1.0.0",
       "iaforms >= 1.0.0"
     ]
   },
@@ -62,6 +84,9 @@
         "net9.0-windows8.0": {
           "targetAlias": "net9.0-windows8.0",
           "projectReferences": {
+            "D:\\Development\\ImgArchiveGUI\\iabase\\iabase.csproj": {
+              "projectPath": "D:\\Development\\ImgArchiveGUI\\iabase\\iabase.csproj"
+            },
             "D:\\Development\\ImgArchiveGUI\\iaforms\\iaforms.csproj": {
               "projectPath": "D:\\Development\\ImgArchiveGUI\\iaforms\\iaforms.csproj"
             }

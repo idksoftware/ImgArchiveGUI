@@ -36,7 +36,6 @@ D:\Development\ImgArchiveGUI\iatray\obj\Debug\net9.0-windows8.0\iatray.CloudBack
 D:\Development\ImgArchiveGUI\iatray\obj\Debug\net9.0-windows8.0\iatray.ImportStatusForm.resources
 D:\Development\ImgArchiveGUI\iatray\obj\Debug\net9.0-windows8.0\iatray.MainForm.resources
 D:\Development\ImgArchiveGUI\iatray\obj\Debug\net9.0-windows8.0\iatray.RCloneForm.resources
-D:\Development\ImgArchiveGUI\iatray\obj\Debug\net9.0-windows8.0\iatray.Resource1.resources
 D:\Development\ImgArchiveGUI\iatray\obj\Debug\net9.0-windows8.0\iatray.csproj.GenerateResource.cache
 D:\Development\ImgArchiveGUI\iatray\obj\Debug\net9.0-windows8.0\iatray.GeneratedMSBuildEditorConfig.editorconfig
 D:\Development\ImgArchiveGUI\iatray\obj\Debug\net9.0-windows8.0\iatray.AssemblyInfoInputs.cache
@@ -49,3 +48,8 @@ D:\Development\ImgArchiveGUI\iatray\obj\Debug\net9.0-windows8.0\refint\iatray.dl
 D:\Development\ImgArchiveGUI\iatray\obj\Debug\net9.0-windows8.0\iatray.pdb
 D:\Development\ImgArchiveGUI\iatray\obj\Debug\net9.0-windows8.0\iatray.genruntimeconfig.cache
 D:\Development\ImgArchiveGUI\iatray\obj\Debug\net9.0-windows8.0\ref\iatray.dll
+D:\Development\ImgArchiveGUI\iatray\bin\Debug\net9.0-windows8.0\iabase.dll
+D:\Development\ImgArchiveGUI\iatray\bin\Debug\net9.0-windows8.0\iabase.pdb
+D:\Development\ImgArchiveGUI\iatray\bin\Debug\net9.0-windows8.0\iabase.dll.config
+D:\Development\ImgArchiveGUI\iatray\obj\Debug\net9.0-windows8.0\iatray.CloudBackupStatusForm.resources
+D:\Development\ImgArchiveGUI\iatray\obj\Debug\net9.0-windows8.0\iatray.Resource.resources

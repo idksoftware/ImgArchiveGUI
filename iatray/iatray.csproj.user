@@ -7,6 +7,9 @@
     <Compile Update="CloudBackupPropertiesForm.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="CloudBackupStatusForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="ImportStatusForm.cs">
       <SubType>Form</SubType>
     </Compile>
