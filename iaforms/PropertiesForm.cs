@@ -6,11 +6,13 @@ using System.Data;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
+using System.Net;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Xml;
 using System.Xml.XPath;
+using static iaforms.PropertiesForm;
 using static System.Net.WebRequestMethods;
 
 
@@ -28,19 +30,31 @@ namespace iaforms
         string m_exePath;
         string m_workingPath;
 
-        public void setPaths(string exe, string working, string fn)
-        {
-            m_exePath = exe;
-            m_workingPath = working;
-        }
-        public PropertiesForm(string fn)
+        string fName;
+        string fpath;
+        string filename;
+        string address = "";
+        string m_output;
+        string m_prop;
+        string m_value;
+        bool m_workerCompleted;
+        ShellTasks shellTasks = new ShellTasks();
+
+        public PropertiesForm(string exe, string working, string fn)
         {
             InitializeComponent();
-            string fName = Path.GetFileName(fn);
-            string fpath = Path.GetDirectoryName(fn);
-            string filename = fpath + "\\.imga\\metadata\\" + fName + ".xml";
-
+            m_exePath = exe;
+            m_exePath = "C:\\Development\\ImgArchive\\x64\\Debug";
+            m_workingPath = working;
+            fName = Path.GetFileName(fn);
+            fpath = Path.GetDirectoryName(fn);
+            filename = fpath + "\\.imga\\metadata\\" + fName + ".xml";
+            address = Path.GetFileName(fpath) + "\\" + fName;
             imageFilename = fn;
+            ShellTaskProps.setup(m_exePath, m_workingPath);
+
+
+            backgroundWorkerChangeProps.RunWorkerAsync(50000);
 
             FileInfo fileInfo = new FileInfo(filename);
             string name = Path.GetFileNameWithoutExtension(filename);
@@ -50,7 +64,7 @@ namespace iaforms
             {
                 MessageBox.Show("File \"" + fileInfo.Name + "\" not found", "ImgAchive Properties");
                 return;
-            }    
+            }
             String ext = fileInfo.Extension;
             string filenameOnly = fileInfo.Name;
             if (ext.Equals(".lnk"))
@@ -60,18 +74,18 @@ namespace iaforms
                 WshShell shell = new WshShell();
                 String p = fileInfo.ToString();
                 IWshShortcut link = (IWshShortcut)shell.CreateShortcut(p);
-               
+
                 FileInfo doesItExist = new FileInfo(link.TargetPath);
                 if (doesItExist.Exists == false)
                 {
                     MessageBox.Show("File \"" + fileInfo.Name + "\" not found", "ImgAchive Propertes");
                     return;
-                }    
+                }
                 xmlPropertiesReader = new XMLPropertiesReader(link.TargetPath);
                 xmlPropertiesReader.Process();
                 imageProperties = xmlPropertiesReader.ImageProperties;
                 document = xmlPropertiesReader.XMLDocument;
-               
+
             }
             else if (ext.Equals(".xml"))
             {
@@ -84,10 +98,10 @@ namespace iaforms
             {
                 return;
             }
-            
+
         }
 
-        
+
         public static Image resizeImage(Image imgToResize, Size size)
         {
             int sourceWidth = imgToResize.Width;
@@ -187,7 +201,7 @@ namespace iaforms
             labelSubject.Text = imageProperties.subject;
             exifContainer.Subject = imageProperties.subject;
 
-            
+
             labelLabel.Text = imageProperties.label;
             exifContainer.Label = imageProperties.label;
             labelRating.Text = imageProperties.rating;
@@ -203,7 +217,7 @@ namespace iaforms
             //labelTitle.Text = imageProperties.keywords;
             //labeType.Text = imageProperties.type;
             //labelTitle.Text = imageProperties.tags;
-            
+
 
             labelWidth.Text = imageProperties.width;
             exifContainer.Width = imageProperties.width;
@@ -252,13 +266,17 @@ namespace iaforms
             exifContainer.DigitalZoomRatio = imageProperties.digitalZoom;
 
             exifContainer.UserComment = imageProperties.comments;
+            labelComments.Text = imageProperties.comments;
             exifContainer.Author = imageProperties.author;
+            labelAuthor.Text = imageProperties.author;
             exifContainer.CaptureDate = imageProperties.captureDate;
+            labelCaptureDate.Text = imageProperties.captureDate;
             exifContainer.SubsetTimeOriginal = imageProperties.subsetTimeOriginal;
+            // missing?
             exifContainer.Copyright = imageProperties.copyright;
-
+            labelCopyright.Text = imageProperties.copyright;
             exifContainer.BitsPerSample = imageProperties.bitsPerSample;
-            
+            labelBitsPerSample.Text = imageProperties.bitsPerSample;
 
 
             labelLightSource.Text = imageProperties.lightSource;
@@ -371,18 +389,20 @@ namespace iaforms
             labelEmail.Text = imageProperties.email;
             labelWebsite.Text = imageProperties.website;
 
-            exifContainer.Make = "Sony";
+            exifContainer.Make = "-----";
 
             try
             {
-               
+
                 //Image img = Image.FromFile(@"E:\workspace\2017\2017-07-15\_8005649_00001L.JPG");
                 Image img = Image.FromFile(imageFilename);
                 Bitmap imgbitmap = new Bitmap(img);
                 Image resizedImage = resizeImage(imgbitmap, new Size(previewPage.Width, previewPage.Height));
                 previewPage.BackgroundImageLayout = ImageLayout.Center;
                 previewPage.BackgroundImage = resizedImage;
-            } catch {
+            }
+            catch
+            {
                 tabControlMain.TabPages.Remove(previewPage);
             }
 
@@ -399,8 +419,14 @@ namespace iaforms
                 //document = newDocument;
                 tagListBox.Items.Clear();
                 //LoadTagList();
-                hashTagString = form.getHashTagString();
-                UpdateTagList();
+                string hashTagString = ""; // form.HashTagString;
+                //UpdateTagList();
+                char[] separators = new char[] { ' ', '.' };
+                string[] subs = hashTagString.Split(separators, StringSplitOptions.RemoveEmptyEntries);
+                foreach (var sub in subs)
+                {
+                    tagListBox.Items.Add(sub);
+                }
             }
             else
             {
@@ -427,7 +453,7 @@ namespace iaforms
             }
         }
 
-            
+
 
         private void LoadTagList()
         {
@@ -544,7 +570,7 @@ namespace iaforms
                 labelHeight.Text = form.Editor;
                 //labelrunit.Text = form.Language;
                 //labeType.Text = form.Type;
-                
+
                 //LoadKeywordList();
             }
             else
@@ -560,9 +586,14 @@ namespace iaforms
             form.ShowDialog();
             if (form.DialogResult == DialogResult.OK)
             {
-                document = newDocument;
                 labelTitle.Text = form.Title;
                 labelSubject.Text = form.Subject;
+                ShellTaskProps shellTaskTitle = new ShellTaskProps("Title", labelTitle.Text, address);
+                shellTasks.addTask(shellTaskTitle);
+                ShellTaskProps shellTaskSubject = new ShellTaskProps("Subject", labelSubject.Text, address);
+                shellTasks.addTask(shellTaskSubject);
+                document = newDocument;
+
             }
             else
             {
@@ -624,24 +655,127 @@ namespace iaforms
             exifPropertyGrid.Refresh();
         }
 
-        public async Task<int> ProgressData()
+        public class ShellTaskProps : ShellTask
         {
+            string m_prop;
+            string m_value;
+            string m_address;
+            static string m_exePath;
+            static string m_workingPath;
+            string m_output;
+            static public void setup(string exePath, string workingPath)
+            {
+                m_exePath = exePath;
+                m_workingPath = workingPath;
+            }
+            public ShellTaskProps(string prop, string value, string address)
+            {
+                m_prop = prop;
+                m_value = value;
+                m_address = address;
+            }
+            public override bool task()
+            {
+                int res = GetRes();
+                return res == 0;
+            }
 
-            /*
+            private int GetRes()
+            {
+
+
+                LaunchCommandLine launchCommandLine = LaunchCommandLine.Instance;
+                launchCommandLine.ExePath = m_exePath;
+                launchCommandLine.Path = m_workingPath;
+
+                LaunchCommandLine.StatusChanged += OnStatusChanged;
+                //ProgressChanged += OnProgressChanged;
+
+
+                TimeSpan elapsed;
+                //await Task.Delay(2000);
+
+                string name;
+                //GetAddress(file, out address);
+                //GetFile(file, out name);
+                //m_currentFile = name;
+
+                // log --scope=2017-07-15/_8005619_00000N_000001.JPG --format-type=xml
+
+                // = m_path + '/' + m_file;
+                //launchCommandLine.FilePath = fileAddress;
+                launchCommandLine.Arguments = "prop --scope=\"" + m_address + "\" --set " + m_prop + "=\"" + m_value + "\""; // --format-type=xml";
+
+
+
+                Debug.WriteLine("Arguments:" + launchCommandLine.Arguments);
+                launchCommandLine.LaunchBackgroudCommand();
+
+                LaunchCommandLine.ExitCode exitCode = launchCommandLine.ProcessExitCode;
+                m_output = launchCommandLine.Output;
+                Debug.WriteLine("Output:" + m_output);
+
+
+                /*
+                selectedItems.BeginUpdate();
+                switch (exitCode)
+                {
+                    case LaunchCommandLine.ExitCode.Success:
+                        selectedItems.Items[idx].ImageIndex = 1;
+                        break;
+                    case LaunchCommandLine.ExitCode.Warnings:
+                        selectedItems.Items[idx].ImageIndex = 2;
+                        break;
+                    case LaunchCommandLine.ExitCode.Errors:
+                        selectedItems.Items[idx].ImageIndex = 3;
+                        break;
+                    case LaunchCommandLine.ExitCode.Fatal:
+                        selectedItems.Items[idx].ImageIndex = 4;
+                        break;
+                    default:
+                        selectedItems.Items[idx].ImageIndex = 4;
+                        break;
+                }
+                selectedItems.EndUpdate();
+                */
+
+
+
+                //ProgressChanged();
+
+
+                return 42;
+            }
+
+            private void OnStatusChanged(LaunchCommandLine.Status param)
+            {
+                //throw new NotImplementedException();
+                //timerImportRun.Stop();
+                //ListViewItem item = listViewImportFiles.Items[0];
+                //item.ImageIndex = 0;
+                //CloudBackupOutputHandler.m_running = false;
+                Debug.WriteLine("Status:" + param);
+
+            }
+        }
+
+        /*
+        public int ProgressTask(string prop, string value)
+        {
+            m_prop = prop;
+            m_value = value;
+
             LaunchCommandLine launchCommandLine = LaunchCommandLine.Instance;
             launchCommandLine.ExePath = m_exePath;
             launchCommandLine.Path = m_workingPath;
 
             LaunchCommandLine.StatusChanged += OnStatusChanged;
-            ProgressChanged += OnProgressChanged;
+            //ProgressChanged += OnProgressChanged;
 
 
             TimeSpan elapsed;
             //await Task.Delay(2000);
 
-
-
-            string address;
             string name;
             //GetAddress(file, out address);
             //GetFile(file, out name);
@@ -649,46 +783,229 @@ namespace iaforms
 
             // log --scope=2017-07-15/_8005619_00000N_000001.JPG --format-type=xml
 
-            string fileAddress = m_path + '/' + m_file;
+            // = m_path + '/' + m_file;
             //launchCommandLine.FilePath = fileAddress;
-            launchCommandLine.Arguments = "log --scope=\"" + fileAddress + "\" --format-type=xml";
+            launchCommandLine.Arguments = "prop --scope=\"" + address + "\" --set " + m_prop + "=\"" + m_value + "\""; // --format-type=xml";
             Debug.WriteLine("Arguments:" + launchCommandLine.Arguments);
-            await launchCommandLine.LaunchCommand();
+            launchCommandLine.LaunchBackgroudCommand();
 
             LaunchCommandLine.ExitCode exitCode = launchCommandLine.ProcessExitCode;
             m_output = launchCommandLine.Output;
             Debug.WriteLine("Output:" + m_output);
-            */
 
-            /*
-            selectedItems.BeginUpdate();
-            switch (exitCode)
-            {
-                case LaunchCommandLine.ExitCode.Success:
-                    selectedItems.Items[idx].ImageIndex = 1;
-                    break;
-                case LaunchCommandLine.ExitCode.Warnings:
-                    selectedItems.Items[idx].ImageIndex = 2;
-                    break;
-                case LaunchCommandLine.ExitCode.Errors:
-                    selectedItems.Items[idx].ImageIndex = 3;
-                    break;
-                case LaunchCommandLine.ExitCode.Fatal:
-                    selectedItems.Items[idx].ImageIndex = 4;
-                    break;
-                default:
-                    selectedItems.Items[idx].ImageIndex = 4;
-                    break;
-            }
-            selectedItems.EndUpdate();
-            */
 
+            
 
 
             //ProgressChanged();
 
-            
+
             return 42;
+        }
+        */
+
+        private void OnStatusChanged(LaunchCommandLine.Status param)
+        {
+            //throw new NotImplementedException();
+            //timerImportRun.Stop();
+            //ListViewItem item = listViewImportFiles.Items[0];
+            //item.ImageIndex = 0;
+            //CloudBackupOutputHandler.m_running = false;
+            Debug.WriteLine("Status:" + param);
+            backgroundWorkerChangeProps.CancelAsync();
+            m_workerCompleted = true;
+        }
+
+        void OnProgressChanged()
+        {
+            //ActionLabel.Text = progressBar.Value + "% complete";
+            //timeRemainingLabel.Text = m_timeRemaining;
+            //this.nameLabel.Text = m_currentFile;
+
+        }
+
+        private void backgroundWorkerChangeProps_DoWork(object sender, DoWorkEventArgs e)
+        {
+            m_workerCompleted = false;
+            shellTasks.run();
+            //ProgressData();
+        }
+
+        private void backgroundWorkerChangeProps_RunWorkerCompleted(object sender, RunWorkerCompletedEventArgs e)
+        {
+            m_workerCompleted = true;
+        }
+
+
+
+
+        private void buttonChangeIPTC_Click(object sender, EventArgs e)
+        {
+            XmlDocument newDocument = (XmlDocument)document.Clone();
+            ChangeIPTCForm form = new ChangeIPTCForm(newDocument);
+            form.ShowDialog();
+            if (form.DialogResult == DialogResult.OK)
+            {
+                document = newDocument;
+                if (form.isSourceUrlChanged == true)
+                {
+                    labelSourceUrl.Text = form.SourceUrl;
+                    ShellTaskProps shellTaskSourceUrl = new ShellTaskProps("SourceUrl", labelSourceUrl.Text, address);
+                    shellTasks.addTask(shellTaskSourceUrl);
+                }
+                if (form.isUsageRightsChanged == true)
+                {
+                    labelUsageRights.Text = form.UsageRights;
+                    ShellTaskProps shellTaskUsageRights = new ShellTaskProps("UsageRights", labelUsageRights.Text, address);
+                    shellTasks.addTask(shellTaskUsageRights);
+                }
+                if (form.isCopyrightUrlChanged == true)
+                {
+                    labelCopyrightUrl.Text = form.CopyrightUrl;
+                    ShellTaskProps shellTaskCopyrightUrl = new ShellTaskProps("CopyrightUrl", labelCopyrightUrl.Text, address);
+                    shellTasks.addTask(shellTaskCopyrightUrl);
+                }
+                if (form.isHeadlineChanged == true)
+                {
+                    labelHeadline.Text = form.Headline;
+                    ShellTaskProps shellTaskHeadline = new ShellTaskProps("Headline", labelHeadline.Text, address);
+                    shellTasks.addTask(shellTaskHeadline);
+                }
+                if (form.isCategoryChanged == true)
+                {
+                    labelCategory.Text = form.Category;
+                    ShellTaskProps shellTaskCategory = new ShellTaskProps("Category", labelCategory.Text, address);
+                    shellTasks.addTask(shellTaskCategory);
+                }
+                if (form.isSourceChanged == true)
+                {
+                    labelSource.Text = form.Source;
+                    ShellTaskProps shellTaskSource = new ShellTaskProps("Source", labelSource.Text, address);
+                    shellTasks.addTask(shellTaskSource);
+                }
+                if (form.isInstructionsChanged == true)
+                {
+                    labelInstructions.Text = form.Instructions;
+                    ShellTaskProps shellTaskInstructions = new ShellTaskProps("Instructions", labelInstructions.Text, address);
+                    shellTasks.addTask(shellTaskInstructions);
+                }
+                if (form.isCreatorChanged == true)
+                {
+                    labelCreator.Text = form.Creator;
+                    ShellTaskProps shellTaskCreator = new ShellTaskProps("Creator", labelCreator.Text, address);
+                    shellTasks.addTask(shellTaskCreator);
+                }
+                if (form.isJobTitleChanged == true)
+                {
+                    labelJobTitle.Text = form.JobTitle;
+                    ShellTaskProps shellTaskJobTitle = new ShellTaskProps("JobTitle", labelJobTitle.Text, address);
+                    shellTasks.addTask(shellTaskJobTitle);
+                }
+            }
+            else
+            {
+                return;
+            }
+        }
+
+
+
+        private void buttonChangeOwnership_Click(object sender, EventArgs e)
+        {
+            XmlDocument newDocument = (XmlDocument)document.Clone();
+            ChangeOwnershipForm form = new ChangeOwnershipForm(newDocument);
+            form.ShowDialog();
+            if (form.DialogResult == DialogResult.OK)
+            {
+
+
+                document = newDocument;
+                if (form.isAddressChanged == true)
+                {
+                    labelLocationAddress.Text = form.LocationAddress;
+                    ShellTaskProps shellTaskAddress = new ShellTaskProps("Address", labelLocationAddress.Text, address);
+                    shellTasks.addTask(shellTaskAddress);
+                }
+                if (form.isCityChanged == true)
+                {
+                    labelCity.Text = form.City;
+                    ShellTaskProps shellTaskCity = new ShellTaskProps("City", labelCity.Text, address);
+                    shellTasks.addTask(shellTaskCity);
+                }
+                if (form.isStateChanged == true)
+                {
+                    labelState.Text = form.State;
+                    ShellTaskProps shellTaskState = new ShellTaskProps("State", labelState.Text, address);
+                    shellTasks.addTask(shellTaskState);
+                }
+                if (form.isPostalCodeChanged == true)
+                {
+                    labelPostCode.Text = form.PostalCode;
+                    ShellTaskProps shellTaskPostalCode = new ShellTaskProps("PostalCode", labelPostCode.Text, address);
+                    shellTasks.addTask(shellTaskPostalCode);
+                }
+                if (form.isCountryChanged == true)
+                {
+                    labelCountry.Text = form.Country;
+                    ShellTaskProps shellTaskCountry = new ShellTaskProps("Country", labelCountry.Text, address);
+                    shellTasks.addTask(shellTaskCountry);
+                }
+                if (form.isPhoneChanged == true)
+                {
+                    labelPhone.Text = form.Phone;
+                    ShellTaskProps shellTaskPhone = new ShellTaskProps("Phone", labelPhone.Text, address);
+                    shellTasks.addTask(shellTaskPhone);
+                }
+                if (form.isEmailChanged == true)
+                {
+                    labelEmail.Text = form.Email;
+                    ShellTaskProps shellTaskEmail = new ShellTaskProps("Email", labelEmail.Text, address);
+                    shellTasks.addTask(shellTaskEmail);
+                }
+                if (form.isWebsiteChanged == true)
+                {
+                    labelWebsite.Text = form.Website;
+                    ShellTaskProps shellTaskWebsite = new ShellTaskProps("Website", labelWebsite.Text, address);
+                    shellTasks.addTask(shellTaskWebsite);
+                }
+
+
+
+
+
+
+
+
+
+
+                /*
+                ShellTaskProps shellTaskTitle = new ShellTaskProps("Title", labelTitle.Text, address);
+                shellTasks.addTask(shellTaskTitle);
+                ShellTaskProps shellTaskSubject = new ShellTaskProps("Subject", labelSubject.Text, address);
+                shellTasks.addTask(shellTaskSubject);
+                */
+                document = newDocument;
+
+            }
+            else
+            {
+                return;
+            }
+        }
+
+        private void buttonDetails_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void buttonImage_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void buttonLocation_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

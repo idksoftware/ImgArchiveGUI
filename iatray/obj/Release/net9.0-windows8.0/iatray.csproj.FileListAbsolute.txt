@@ -3,7 +3,6 @@ C:\Development\ImgArchiveGUI\iatray\obj\Release\net9.0-windows8.0\iatray.CloudBa
 C:\Development\ImgArchiveGUI\iatray\obj\Release\net9.0-windows8.0\iatray.ImportStatusForm.resources
 C:\Development\ImgArchiveGUI\iatray\obj\Release\net9.0-windows8.0\iatray.MainForm.resources
 C:\Development\ImgArchiveGUI\iatray\obj\Release\net9.0-windows8.0\iatray.RCloneForm.resources
-C:\Development\ImgArchiveGUI\iatray\obj\Release\net9.0-windows8.0\iatray.Resource1.resources
 C:\Development\ImgArchiveGUI\iatray\obj\Release\net9.0-windows8.0\iatray.csproj.GenerateResource.cache
 C:\Development\ImgArchiveGUI\iatray\obj\Release\net9.0-windows8.0\iatray.GeneratedMSBuildEditorConfig.editorconfig
 C:\Development\ImgArchiveGUI\iatray\obj\Release\net9.0-windows8.0\iatray.AssemblyInfoInputs.cache
@@ -23,3 +22,9 @@ C:\Development\ImgArchiveGUI\iatray\obj\Release\net9.0-windows8.0\refint\iatray.
 C:\Development\ImgArchiveGUI\iatray\obj\Release\net9.0-windows8.0\iatray.pdb
 C:\Development\ImgArchiveGUI\iatray\obj\Release\net9.0-windows8.0\iatray.genruntimeconfig.cache
 C:\Development\ImgArchiveGUI\iatray\obj\Release\net9.0-windows8.0\ref\iatray.dll
+C:\Development\ImgArchiveGUI\iatray\bin\Release\net9.0-windows8.0\iabase.dll
+C:\Development\ImgArchiveGUI\iatray\bin\Release\net9.0-windows8.0\iabase.pdb
+C:\Development\ImgArchiveGUI\iatray\bin\Release\net9.0-windows8.0\iabase.dll.config
+C:\Development\ImgArchiveGUI\iatray\obj\Release\net9.0-windows8.0\iatray.CloudBackupStatusForm.resources
+C:\Development\ImgArchiveGUI\iatray\obj\Release\net9.0-windows8.0\iatray.Resource.resources
+C:\Development\ImgArchiveGUI\iatray\obj\Release\net9.0-windows8.0\iatray.sourcelink.json

@@ -167,7 +167,7 @@ namespace iaforms
         {
             reader.Read();
             document.Load(reader);
-
+            reader.Close();
             XmlNodeList nodeList = document.GetElementsByTagName("File");
             for (int i = 0; i < nodeList.Count; ++i)
             {

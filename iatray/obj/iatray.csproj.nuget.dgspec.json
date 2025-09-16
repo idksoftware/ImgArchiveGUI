@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\Development\\ImgArchiveGUI\\iatray\\iatray.csproj": {}
+    "C:\\Development\\ImgArchiveGUI\\iatray\\iatray.csproj": {}
   },
   "projects": {
-    "D:\\Development\\ImgArchiveGUI\\iabase\\iabase.csproj": {
+    "C:\\Development\\ImgArchiveGUI\\iabase\\iabase.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Development\\ImgArchiveGUI\\iabase\\iabase.csproj",
+        "projectUniqueName": "C:\\Development\\ImgArchiveGUI\\iabase\\iabase.csproj",
         "projectName": "iabase",
-        "projectPath": "D:\\Development\\ImgArchiveGUI\\iabase\\iabase.csproj",
+        "projectPath": "C:\\Development\\ImgArchiveGUI\\iabase\\iabase.csproj",
         "packagesPath": "C:\\Users\\iferg\\.nuget\\packages\\",
-        "outputPath": "D:\\Development\\ImgArchiveGUI\\iabase\\obj\\",
+        "outputPath": "C:\\Development\\ImgArchiveGUI\\iabase\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -33,8 +33,8 @@
           "net9.0-windows8.0": {
             "targetAlias": "net9.0-windows8.0",
             "projectReferences": {
-              "D:\\Development\\ImgArchiveGUI\\iaforms\\iaforms.csproj": {
-                "projectPath": "D:\\Development\\ImgArchiveGUI\\iaforms\\iaforms.csproj"
+              "C:\\Development\\ImgArchiveGUI\\iaforms\\iaforms.csproj": {
+                "projectPath": "C:\\Development\\ImgArchiveGUI\\iaforms\\iaforms.csproj"
               }
             }
           }
@@ -77,14 +77,14 @@
         }
       }
     },
-    "D:\\Development\\ImgArchiveGUI\\iaforms\\iaforms.csproj": {
+    "C:\\Development\\ImgArchiveGUI\\iaforms\\iaforms.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Development\\ImgArchiveGUI\\iaforms\\iaforms.csproj",
+        "projectUniqueName": "C:\\Development\\ImgArchiveGUI\\iaforms\\iaforms.csproj",
         "projectName": "iaforms",
-        "projectPath": "D:\\Development\\ImgArchiveGUI\\iaforms\\iaforms.csproj",
+        "projectPath": "C:\\Development\\ImgArchiveGUI\\iaforms\\iaforms.csproj",
         "packagesPath": "C:\\Users\\iferg\\.nuget\\packages\\",
-        "outputPath": "D:\\Development\\ImgArchiveGUI\\iaforms\\obj\\",
+        "outputPath": "C:\\Development\\ImgArchiveGUI\\iaforms\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -146,14 +146,14 @@
         }
       }
     },
-    "D:\\Development\\ImgArchiveGUI\\iatray\\iatray.csproj": {
+    "C:\\Development\\ImgArchiveGUI\\iatray\\iatray.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Development\\ImgArchiveGUI\\iatray\\iatray.csproj",
+        "projectUniqueName": "C:\\Development\\ImgArchiveGUI\\iatray\\iatray.csproj",
         "projectName": "iatray",
-        "projectPath": "D:\\Development\\ImgArchiveGUI\\iatray\\iatray.csproj",
+        "projectPath": "C:\\Development\\ImgArchiveGUI\\iatray\\iatray.csproj",
         "packagesPath": "C:\\Users\\iferg\\.nuget\\packages\\",
-        "outputPath": "D:\\Development\\ImgArchiveGUI\\iatray\\obj\\",
+        "outputPath": "C:\\Development\\ImgArchiveGUI\\iatray\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -175,11 +175,11 @@
           "net9.0-windows8.0": {
             "targetAlias": "net9.0-windows8.0",
             "projectReferences": {
-              "D:\\Development\\ImgArchiveGUI\\iabase\\iabase.csproj": {
-                "projectPath": "D:\\Development\\ImgArchiveGUI\\iabase\\iabase.csproj"
+              "C:\\Development\\ImgArchiveGUI\\iabase\\iabase.csproj": {
+                "projectPath": "C:\\Development\\ImgArchiveGUI\\iabase\\iabase.csproj"
               },
-              "D:\\Development\\ImgArchiveGUI\\iaforms\\iaforms.csproj": {
-                "projectPath": "D:\\Development\\ImgArchiveGUI\\iaforms\\iaforms.csproj"
+              "C:\\Development\\ImgArchiveGUI\\iaforms\\iaforms.csproj": {
+                "projectPath": "C:\\Development\\ImgArchiveGUI\\iaforms\\iaforms.csproj"
               }
             }
           }

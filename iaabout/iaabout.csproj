@@ -2,10 +2,31 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net8.0-windows8.0</TargetFramework>
+    <TargetFramework>net9.0-windows8.0</TargetFramework>
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
+    <Title>ImgArchive 1.0 Product</Title>
+    <Company>IDK Software Ltd</Company>
+    <Product>ImgArchive 1.0 Product</Product>
+    <Description>ImgArchive provides an organised place to store digital images for safe keeping, editing and viewing.
+
+ImgArchive is a simple to use Digital Image archive system with version control following the Digital Asset Management design goals with Photographers in mind not content managers.
+	</Description>
+    <Copyright>@ 2025 IDK Software Ltd. All rights reserved.</Copyright>
+    <PackageIcon>ImgArchive.ico</PackageIcon>
+    <ApplicationIcon>ImgArchive.ico</ApplicationIcon>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="ImgArchive.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="ImgArchive.ico">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+  </ItemGroup>
 
 </Project>

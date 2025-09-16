@@ -62,7 +62,7 @@ namespace iaforms
 
         private void LoadTitleAndSubject()
         {
-            XmlNodeList nodeList = document.GetElementsByTagName("Details");
+            XmlNodeList nodeList = document.GetElementsByTagName("Description");
             for (int i = 0; i < nodeList.Count; ++i)
             {
                 //Debug.Write(nodeList.Item(i).Name);

@@ -29,100 +29,99 @@ namespace iaforms
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ChangeTagForm));
-            this.tagListBox = new System.Windows.Forms.ListBox();
-            this.buttonAdd = new System.Windows.Forms.Button();
-            this.buttonEdit = new System.Windows.Forms.Button();
-            this.buttonDelete = new System.Windows.Forms.Button();
-            this.buttonOk = new System.Windows.Forms.Button();
-            this.buttonCancel = new System.Windows.Forms.Button();
-            this.SuspendLayout();
+            tagListBox = new ListBox();
+            buttonAdd = new Button();
+            buttonEdit = new Button();
+            buttonDelete = new Button();
+            buttonOk = new Button();
+            buttonCancel = new Button();
+            SuspendLayout();
             // 
             // tagListBox
             // 
-            this.tagListBox.FormattingEnabled = true;
-            this.tagListBox.ItemHeight = 24;
-            this.tagListBox.Location = new System.Drawing.Point(22, 44);
-            this.tagListBox.Margin = new System.Windows.Forms.Padding(5, 6, 5, 6);
-            this.tagListBox.Name = "tagListBox";
-            this.tagListBox.Size = new System.Drawing.Size(206, 364);
-            this.tagListBox.TabIndex = 27;
+            tagListBox.FormattingEnabled = true;
+            tagListBox.Location = new Point(14, 28);
+            tagListBox.Margin = new Padding(3, 4, 3, 4);
+            tagListBox.Name = "tagListBox";
+            tagListBox.Size = new Size(133, 229);
+            tagListBox.TabIndex = 27;
             // 
             // buttonAdd
             // 
-            this.buttonAdd.Location = new System.Drawing.Point(274, 44);
-            this.buttonAdd.Margin = new System.Windows.Forms.Padding(5, 6, 5, 6);
-            this.buttonAdd.Name = "buttonAdd";
-            this.buttonAdd.Size = new System.Drawing.Size(137, 42);
-            this.buttonAdd.TabIndex = 28;
-            this.buttonAdd.Text = "Add";
-            this.buttonAdd.UseVisualStyleBackColor = true;
-            this.buttonAdd.Click += new System.EventHandler(this.buttonAdd_Click);
+            buttonAdd.Location = new Point(174, 28);
+            buttonAdd.Margin = new Padding(3, 4, 3, 4);
+            buttonAdd.Name = "buttonAdd";
+            buttonAdd.Size = new Size(87, 26);
+            buttonAdd.TabIndex = 28;
+            buttonAdd.Text = "Add";
+            buttonAdd.UseVisualStyleBackColor = true;
+            buttonAdd.Click += buttonAdd_Click;
             // 
             // buttonEdit
             // 
-            this.buttonEdit.Location = new System.Drawing.Point(274, 98);
-            this.buttonEdit.Margin = new System.Windows.Forms.Padding(5, 6, 5, 6);
-            this.buttonEdit.Name = "buttonEdit";
-            this.buttonEdit.Size = new System.Drawing.Size(137, 42);
-            this.buttonEdit.TabIndex = 29;
-            this.buttonEdit.Text = "Edit";
-            this.buttonEdit.UseVisualStyleBackColor = true;
-            this.buttonEdit.Click += new System.EventHandler(this.buttonEdit_Click);
+            buttonEdit.Location = new Point(174, 61);
+            buttonEdit.Margin = new Padding(3, 4, 3, 4);
+            buttonEdit.Name = "buttonEdit";
+            buttonEdit.Size = new Size(87, 26);
+            buttonEdit.TabIndex = 29;
+            buttonEdit.Text = "Edit";
+            buttonEdit.UseVisualStyleBackColor = true;
+            buttonEdit.Click += buttonEdit_Click;
             // 
             // buttonDelete
             // 
-            this.buttonDelete.Location = new System.Drawing.Point(274, 151);
-            this.buttonDelete.Margin = new System.Windows.Forms.Padding(5, 6, 5, 6);
-            this.buttonDelete.Name = "buttonDelete";
-            this.buttonDelete.Size = new System.Drawing.Size(137, 42);
-            this.buttonDelete.TabIndex = 30;
-            this.buttonDelete.Text = "Delete";
-            this.buttonDelete.UseVisualStyleBackColor = true;
-            this.buttonDelete.Click += new System.EventHandler(this.buttonDelete_Click);
+            buttonDelete.Location = new Point(174, 94);
+            buttonDelete.Margin = new Padding(3, 4, 3, 4);
+            buttonDelete.Name = "buttonDelete";
+            buttonDelete.Size = new Size(87, 26);
+            buttonDelete.TabIndex = 30;
+            buttonDelete.Text = "Delete";
+            buttonDelete.UseVisualStyleBackColor = true;
+            buttonDelete.Click += buttonDelete_Click;
             // 
             // buttonOk
             // 
-            this.buttonOk.DialogResult = System.Windows.Forms.DialogResult.OK;
-            this.buttonOk.Location = new System.Drawing.Point(274, 439);
-            this.buttonOk.Margin = new System.Windows.Forms.Padding(5, 6, 5, 6);
-            this.buttonOk.Name = "buttonOk";
-            this.buttonOk.Size = new System.Drawing.Size(137, 42);
-            this.buttonOk.TabIndex = 31;
-            this.buttonOk.Text = "&Ok";
-            this.buttonOk.UseVisualStyleBackColor = true;
-            this.buttonOk.Click += new System.EventHandler(this.buttonOk_Click);
+            buttonOk.DialogResult = DialogResult.OK;
+            buttonOk.Location = new Point(174, 274);
+            buttonOk.Margin = new Padding(3, 4, 3, 4);
+            buttonOk.Name = "buttonOk";
+            buttonOk.Size = new Size(87, 26);
+            buttonOk.TabIndex = 31;
+            buttonOk.Text = "&Ok";
+            buttonOk.UseVisualStyleBackColor = true;
+            buttonOk.Click += buttonOk_Click;
             // 
             // buttonCancel
             // 
-            this.buttonCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.buttonCancel.Location = new System.Drawing.Point(125, 439);
-            this.buttonCancel.Margin = new System.Windows.Forms.Padding(5, 6, 5, 6);
-            this.buttonCancel.Name = "buttonCancel";
-            this.buttonCancel.Size = new System.Drawing.Size(137, 42);
-            this.buttonCancel.TabIndex = 32;
-            this.buttonCancel.Text = "&Cancel";
-            this.buttonCancel.UseVisualStyleBackColor = true;
+            buttonCancel.DialogResult = DialogResult.Cancel;
+            buttonCancel.Location = new Point(80, 274);
+            buttonCancel.Margin = new Padding(3, 4, 3, 4);
+            buttonCancel.Name = "buttonCancel";
+            buttonCancel.Size = new Size(87, 26);
+            buttonCancel.TabIndex = 32;
+            buttonCancel.Text = "&Cancel";
+            buttonCancel.UseVisualStyleBackColor = true;
             // 
             // ChangeTagForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(11F, 24F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(444, 504);
-            this.Controls.Add(this.buttonCancel);
-            this.Controls.Add(this.buttonOk);
-            this.Controls.Add(this.buttonDelete);
-            this.Controls.Add(this.buttonEdit);
-            this.Controls.Add(this.buttonAdd);
-            this.Controls.Add(this.tagListBox);
-            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
-            this.Margin = new System.Windows.Forms.Padding(5, 6, 5, 6);
-            this.MaximizeBox = false;
-            this.MinimizeBox = false;
-            this.Name = "ChangeTagForm";
-            this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Hide;
-            this.Text = "Change Tag Form";
-            this.Load += new System.EventHandler(this.Form_Load);
-            this.ResumeLayout(false);
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(283, 315);
+            Controls.Add(buttonCancel);
+            Controls.Add(buttonOk);
+            Controls.Add(buttonDelete);
+            Controls.Add(buttonEdit);
+            Controls.Add(buttonAdd);
+            Controls.Add(tagListBox);
+            Icon = (Icon)resources.GetObject("$this.Icon");
+            Margin = new Padding(3, 4, 3, 4);
+            MaximizeBox = false;
+            MinimizeBox = false;
+            Name = "ChangeTagForm";
+            SizeGripStyle = SizeGripStyle.Hide;
+            Text = "Change Tag Form";
+            Load += Form_Load;
+            ResumeLayout(false);
 
         }
 

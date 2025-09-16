@@ -136,8 +136,8 @@ namespace iaprop
                 fullPath += year;
                 fullPath += "\\";
                 fullPath += path + "\\" + file;
-
-                (new PropertiesForm(fullPath)).Show();
+               
+                (new PropertiesForm(exePath, workPath, fullPath)).Show();
                 //frm.Show();
             }
         }

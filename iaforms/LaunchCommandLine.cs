@@ -177,7 +177,76 @@ namespace iaforms
             returnString = exitCodeString.Substring(pos + 2, exitCodeString.Length - (pos+2));
 
         }
-        
+
+        public int LaunchBackgroudCommand()
+        {
+
+            eventHandled = new TaskCompletionSource<bool>();
+
+            using (ImgaProcess = new Process())
+            {
+
+                try
+                {
+
+
+                    // Use ProcessStartInfo class.
+                    ProcessStartInfo startInfo = new ProcessStartInfo();
+                    //startInfo.RedirectStandardOutput = true;
+                    startInfo.CreateNoWindow = true;
+                    //startInfo.CreateNoWindow = false;
+                    startInfo.UseShellExecute = false;
+                    startInfo.WorkingDirectory = path;
+                    String command = this.ExePath + "\\" + m_exename;
+                    System.Diagnostics.Debug.WriteLine("Exe path: " + command);
+                    startInfo.FileName = command;
+                    //startInfo.WindowStyle = ProcessWindowStyle.Hidden;
+                    startInfo.Arguments = arguments;
+
+                    System.Diagnostics.Debug.WriteLine("Arguments: " + arguments);
+
+                    startInfo.RedirectStandardOutput = true;
+                    Process process = Process.Start(startInfo);
+                    process.EnableRaisingEvents = true;
+                    process.Exited += new EventHandler(OnProcessExited);
+                    output = process.StandardOutput.ReadToEnd();
+                    process.StartInfo.RedirectStandardError = true;
+
+
+                    /*
+                    const int SLEEP_AMOUNT = 100;
+                    while (!eventHandled)
+                    {
+                        elapsedTime += SLEEP_AMOUNT;
+
+                        Thread.Sleep(SLEEP_AMOUNT);
+
+                    }
+
+                    process.WaitForExit();
+                    if (StatusChanged != null)
+                    {
+                        StatusChanged(Status.Completed);
+                    }
+                    */
+                    int exitCode = process.ExitCode;
+                    System.Diagnostics.Debug.WriteLine("Output: " + output);
+                    SetProcessExitCode(exitCode);
+                    processReturnCode(output);
+                }
+                catch (Exception ex)
+                {
+                    if (StatusChanged != null)
+                    {
+                        StatusChanged(Status.Error);
+                    }
+                    return -1;
+                }
+
+                return 0;
+
+            }
+        }
         /// <summary>
         /// Launch the legacy application with some options set.
         /// </summary>

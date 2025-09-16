@@ -256,6 +256,8 @@ namespace iatray
             notifyIcon.Icon = new Icon("ImgArchive.ico"); // make sure last icon is this
             System.Diagnostics.Debug.WriteLine("My text");
         }
+        
+        /*
         public async Task<int> RunIARbk()
         {
 
@@ -290,7 +292,7 @@ namespace iatray
 
             return 42;
         }
-
+        */
         public class CloudBackupOutputHandler : OutputHandler
         {
             public static string m_output;
@@ -377,7 +379,7 @@ namespace iatray
             return 42;
         }
 
-
+        /*
         void OnStatusChanged(LaunchCommandLine.Status param)
         {
             switch (param)
@@ -395,7 +397,7 @@ namespace iatray
                     break;
             }
         }
-
+        */
         void OnProgressChanged()
         {
             //ActionLabel.Text = progressBar.Value + "% complete";

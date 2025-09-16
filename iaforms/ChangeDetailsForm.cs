@@ -39,21 +39,21 @@ namespace iaforms
                         if (childNode.Name == "ImageDate")
                         {
                             XmlElement element = document.CreateElement("ImageDate");
-                            element.InnerText = textBoxImageDate.Text;
+                            element.InnerText = textBoxLable.Text;
                             node.ReplaceChild(element, childNode);
                             continue;
                         }
                         if (childNode.Name == "LatestRevision")
                         {
                             XmlElement element = document.CreateElement("LatestRevision");
-                            element.InnerText = this.textBoxLatestRevision.Text;
+                            element.InnerText = this.textBoxDescription.Text;
                             node.ReplaceChild(element, childNode);
                             continue;
                         }
                         if (childNode.Name == "Author")
                         {
                             XmlElement element = document.CreateElement("Author");
-                            element.InnerText = this.textBoxAuthor.Text;
+                            element.InnerText = this.textBoxTitle.Text;
                             node.ReplaceChild(element, childNode);
                             continue;
                             
@@ -61,7 +61,7 @@ namespace iaforms
                         if (childNode.Name == "HardCopyLocation")
                         {
                             XmlElement element = document.CreateElement("HardCopyLocation");
-                            element.InnerText = this.textBoxHardCopyLocation.Text;
+                            element.InnerText = this.textBoxSubject.Text;
                             node.ReplaceChild(element, childNode);
                             continue;
                             
@@ -69,7 +69,7 @@ namespace iaforms
                         if (childNode.Name == "Comments")
                         {
                             XmlElement element = document.CreateElement("Comments");
-                            element.InnerText = this.textBoxComments.Text;
+                            element.InnerText = this.textBoxRatingPercent.Text;
                             node.ReplaceChild(element, childNode);
                             continue;
                             
@@ -77,7 +77,7 @@ namespace iaforms
                         if (childNode.Name == "Editor")
                         {
                             XmlElement element = document.CreateElement("Editor");
-                            element.InnerText = this.textBoxeditor.Text;
+                            element.InnerText = this.textBoxAuthor.Text;
                             node.ReplaceChild(element, childNode);
                             continue;
                       
@@ -85,7 +85,7 @@ namespace iaforms
                         if (childNode.Name == "Language")
                         {
                             XmlElement element = document.CreateElement("Language");
-                            element.InnerText = this.textBoxLanguage.Text;
+                            element.InnerText = this.textBoxCaptureDate.Text;
                             node.ReplaceChild(element, childNode);
                             continue;
                             
@@ -93,7 +93,7 @@ namespace iaforms
                         if (childNode.Name == "Category")
                         {
                             XmlElement element = document.CreateElement("Category");
-                            element.InnerText = this.textBoxCategory.Text;
+                            element.InnerText = this.textBoxRating.Text;
                             node.ReplaceChild(element, childNode);
                             continue;
                         
@@ -101,7 +101,7 @@ namespace iaforms
                         if (childNode.Name == "Type")
                         {
                             XmlElement element = document.CreateElement("Type");
-                            element.InnerText = this.textBoxType.Text;
+                            element.InnerText = this.textBoxComment.Text;
                             node.ReplaceChild(element, childNode);
                             continue;
                           
@@ -114,7 +114,7 @@ namespace iaforms
         }
         private void LoadDetails()
         {
-            XmlNodeList nodeList = document.GetElementsByTagName("Details");
+            XmlNodeList nodeList = document.GetElementsByTagName("Description");
             for (int i = 0; i < nodeList.Count; ++i)
             {
                 //Debug.Write(nodeList.Item(i).Name);
@@ -125,14 +125,60 @@ namespace iaforms
                     for (int j = 0; j < childNodeList.Count; j++)
                     {
                         XmlNode childNode = childNodeList.Item(j);
-                        if (childNode.Name == "ImageDate")
+                        if (childNode.Name == "Label")
                         {
-                            this.textBoxImageDate.Text = childNode.InnerText;
+                            this.textBoxLable.Text = childNode.InnerText;
                             continue;
                         }
-                        if (childNode.Name == "LatestRevision")
+                        if (childNode.Name == "Title")
                         {
-                            this.textBoxLatestRevision.Text = childNode.InnerText;
+                            this.textBoxTitle.Text = childNode.InnerText;
+                            continue;
+                        }
+                        if (childNode.Name == "Description")
+                        {
+                            this.textBoxDescription.Text = childNode.InnerText;
+                            continue;
+                        }
+                        if (childNode.Name == "Subject")
+                        {
+                            this.textBoxSubject.Text = childNode.InnerText;
+                            continue;
+                        }
+                        if (childNode.Name == "Rating")
+                        {
+                            this.textBoxRating.Text = childNode.InnerText;
+                            continue;
+                        }
+                        if (childNode.Name == "RatingPercent")
+                        {
+                            this.textBoxRatingPercent.Text = childNode.InnerText;
+                            continue;
+                        }
+
+                        if (childNode.Name == "CaptureDate")
+                        {
+                            this.textBoxCaptureDate.Text = childNode.InnerText;
+                            continue;
+                        }
+                    }
+                }
+            }
+            /*
+            XmlNodeList nodeList = document.GetElementsByTagName("Description");
+            for (int i = 0; i < nodeList.Count; ++i)
+            {
+                //Debug.Write(nodeList.Item(i).Name);
+                XmlNode node = nodeList.Item(i);
+                if (node.HasChildNodes)
+                {
+                    XmlNodeList childNodeList = node.ChildNodes;
+                    for (int j = 0; j < childNodeList.Count; j++)
+                    {
+                        XmlNode childNode = childNodeList.Item(j);
+                        if (childNode.Name == "Comment")
+                        {
+                            this.textBoxComment.Text = childNode.InnerText;
                             continue;
                         }
                         if (childNode.Name == "Author")
@@ -140,40 +186,11 @@ namespace iaforms
                             this.textBoxAuthor.Text = childNode.InnerText;
                             continue;
                         }
-                        if (childNode.Name == "HardCopyLocation")
-                        {
-                            this.textBoxHardCopyLocation.Text = childNode.InnerText;
-                            continue;
-                        }
-                         if (childNode.Name == "Comments")
-                        {
-                            this.textBoxComments.Text = childNode.InnerText;
-                            continue;
-                        }
-                        if (childNode.Name == "Editor")
-                        {
-                            this.textBoxeditor.Text = childNode.InnerText;
-                            continue;
-                        }
-                         if (childNode.Name == "Language")
-                        {
-                            this.textBoxLanguage.Text = childNode.InnerText;
-                            continue;
-                        }
-                        if (childNode.Name == "Category")
-                        {
-                            this.textBoxCategory.Text = childNode.InnerText;
-                            continue;
-                        }
-                        if (childNode.Name == "Type")
-                        {
-                            this.textBoxType.Text = childNode.InnerText;
-                            continue;
-                        }
                     }
                 }
 
             }
+            */
         }
 
         private void textBoxImageDate_TextChanged(object sender, EventArgs e)

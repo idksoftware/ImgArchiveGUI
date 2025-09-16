@@ -51,7 +51,7 @@ namespace iaprop
             }
             if (FileArg(args, ref file))
             {   
-                Application.Run(new PropertiesForm(file));
+                Application.Run(new PropertiesForm(exePath, workPath, file));
             }
             else
             {
