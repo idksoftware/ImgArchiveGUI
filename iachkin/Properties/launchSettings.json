@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "iachkin": {
+      "commandName": "Project",
+      "commandLineArgs": "-f 1759070749dst.dat"
+    }
+  }
+}
