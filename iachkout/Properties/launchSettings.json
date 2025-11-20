@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "iachkout": {
+      "commandName": "Project",
+      "commandLineArgs": "-f 1760733409dst.dat"
+    }
+  }
+}
