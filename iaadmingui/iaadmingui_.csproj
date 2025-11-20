@@ -1,0 +1,238 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{EBCF89A6-8B9C-4860-A8C8-B30E73BD01F8}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>iaadmingui</RootNamespace>
+    <AssemblyName>iaadmingui</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>ImgArchive.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AboutForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AboutForm.Designer.cs">
+      <DependentUpon>AboutForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AdminMainForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AdminMainForm.Designer.cs">
+      <DependentUpon>AdminMainForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AllowedUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="AllowedUC.Designer.cs">
+      <DependentUpon>AllowedUC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ArchiveUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ArchiveUC.Designer.cs">
+      <DependentUpon>ArchiveUC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ConfigForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ConfigForm.Designer.cs">
+      <DependentUpon>ConfigForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ExifToolUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ExifToolUC.Designer.cs">
+      <DependentUpon>ExifToolUC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FileNamingUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="FileNamingUC.Designer.cs">
+      <DependentUpon>FileNamingUC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GeneralUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GeneralUC.Designer.cs">
+      <DependentUpon>GeneralUC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="IViewPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="LogsUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="LogsUC.Designer.cs">
+      <DependentUpon>LogsUC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="PurgeUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="PurgeUC.Designer.cs">
+      <DependentUpon>PurgeUC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SyncUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="SyncUC.Designer.cs">
+      <DependentUpon>SyncUC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="TemplateUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="TemplateUC.Designer.cs">
+      <DependentUpon>TemplateUC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserSpaceUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserSpaceUC.Designer.cs">
+      <DependentUpon>UserSpaceUC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ValidateUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ValidateUC.Designer.cs">
+      <DependentUpon>ValidateUC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="VaultUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="VaultUC.Designer.cs">
+      <DependentUpon>VaultUC.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="AboutForm.resx">
+      <DependentUpon>AboutForm.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AdminMainForm.resx">
+      <DependentUpon>AdminMainForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="AllowedUC.resx">
+      <DependentUpon>AllowedUC.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ArchiveUC.resx">
+      <DependentUpon>ArchiveUC.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ConfigForm.resx">
+      <DependentUpon>ConfigForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ExifToolUC.resx">
+      <DependentUpon>ExifToolUC.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FileNamingUC.resx">
+      <DependentUpon>FileNamingUC.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GeneralUC.resx">
+      <DependentUpon>GeneralUC.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="LogsUC.resx">
+      <DependentUpon>LogsUC.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <EmbeddedResource Include="PurgeUC.resx">
+      <DependentUpon>PurgeUC.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SyncUC.resx">
+      <DependentUpon>SyncUC.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="TemplateUC.resx">
+      <DependentUpon>TemplateUC.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserSpaceUC.resx">
+      <DependentUpon>UserSpaceUC.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ValidateUC.resx">
+      <DependentUpon>ValidateUC.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="VaultUC.resx">
+      <DependentUpon>VaultUC.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="app.manifest" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ImgArchive.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\iaforms\iaforms.csproj">
+      <Project>{96db84cb-758d-467b-816b-38ae053eb841}</Project>
+      <Name>iaforms</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Wizard\Wizard.csproj">
+      <Project>{94955608-38e0-43be-ae73-0c16012e7445}</Project>
+      <Name>Wizard</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="ImgArchive.ico" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

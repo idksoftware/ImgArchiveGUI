@@ -1,0 +1,67 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0-windows8.0</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImportWindowsDesktopTargets>true</ImportWindowsDesktopTargets>
+    <ApplicationIcon>ImgArchive.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Description>ImgArchive provides an organised place to store digital images for safe keeping, editing and viewing.
+
+ImgArchive is a simple to use Digital Image archive system with version control following the Digital Asset Management design goals with Photographers in mind not content managers.</Description>
+    <Product>ImgArchive 1.0 Product</Product>
+    <Company>IDK Software Ltd</Company>
+    <Copyright>@ 2025 IDK Software Ltd. All rights reserved.</Copyright>
+    <PackageProjectUrl>imgarchive.com</PackageProjectUrl>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Update="AllowedUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="ArchiveUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="ExifToolUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="FileNamingUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="GeneralUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="IViewPage.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="LogsUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="PurgeUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="SyncUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="TemplateUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="UserSpaceUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="ValidateUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="VaultUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <PackageReference Include="Microsoft.CSharp" Version="4.7.0" />
+    <PackageReference Include="System.Data.DataSetExtensions" Version="4.5.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\iaforms\iaforms.csproj" />
+    <ProjectReference Include="..\Wizard\Wizard.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="ImgArchive.ico" />
+  </ItemGroup>
+</Project>
