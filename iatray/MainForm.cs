@@ -3,6 +3,7 @@ using iabase;
 using System;
 using System.ComponentModel;
 using System.Diagnostics;
+using System.Drawing;
 using System.IO;
 using static iabase.ImportQueueForm;
 using static System.Net.Mime.MediaTypeNames;
@@ -24,14 +25,17 @@ namespace iatray
         string m_exePath;
         string m_workingPath;
         string m_output;
-        string m_cloudBackupDevices;
+        string m_workspacePath;
+        string m_picturePath;
+
+        static string m_cloudBackupDevices = "";
         bool m_workToBeDone = false;
         bool m_toggle = true;
 
 
         static MainForm mainForm = null;
 
-        public MainForm(string cloudBackupPath, string cloudBackupDevices, string exePath, string workingPath, string installPath)
+        public MainForm(string cloudBackupPath, string cloudBackupDevices, string exePath, string workingPath, string installPath, string workspacePath, string picturePath)
         {
             mainForm = this;
             if (cloudBackupPath == null)
@@ -51,6 +55,9 @@ namespace iatray
             m_exePath = exePath;
             m_workingPath = workingPath;
             m_cloudBackupDevices = cloudBackupDevices;
+            m_workspacePath = workspacePath;
+            m_picturePath = picturePath;
+
             InitializeComponent();
             timer_background.Start();
             OnStart();
@@ -64,75 +71,89 @@ namespace iatray
             {
                 return;
             }
-            // DEvice 0
+            if (m_cloudBackupDevices == string.Empty)
+            {
+                return;
+            }
 
-            FileSystemWatcher watcher0 = new FileSystemWatcher(m_path0);
+            string[] devices = m_cloudBackupDevices.Split(";");
+            if (devices.Length != 3)
+            {
+                return;
+            }
+            if (devices[0] != "None")
+            {
+                FileSystemWatcher watcher0 = new FileSystemWatcher(m_path0);
 
-            watcher0.NotifyFilter = NotifyFilters.Attributes
-                                 | NotifyFilters.CreationTime
-                                 | NotifyFilters.DirectoryName
-                                 | NotifyFilters.FileName
-                                 | NotifyFilters.LastAccess
-                                 | NotifyFilters.LastWrite
-                                 | NotifyFilters.Security
-                                 | NotifyFilters.Size;
+                watcher0.NotifyFilter = NotifyFilters.Attributes
+                                     | NotifyFilters.CreationTime
+                                     | NotifyFilters.DirectoryName
+                                     | NotifyFilters.FileName
+                                     | NotifyFilters.LastAccess
+                                     | NotifyFilters.LastWrite
+                                     | NotifyFilters.Security
+                                     | NotifyFilters.Size;
 
-            watcher0.Changed += OnChanged;
-            watcher0.Created += OnCreated;
-            watcher0.Deleted += OnDeleted;
-            watcher0.Renamed += OnRenamed;
-            watcher0.Error += OnError;
+                watcher0.Changed += OnChanged;
+                watcher0.Created += OnCreated;
+                watcher0.Deleted += OnDeleted;
+                watcher0.Renamed += OnRenamed;
+                watcher0.Error += OnError;
 
-            watcher0.Filter = "*.dat";
-            watcher0.IncludeSubdirectories = true;
-            watcher0.EnableRaisingEvents = true;
+                watcher0.Filter = "*.dat";
+                watcher0.IncludeSubdirectories = true;
+                watcher0.EnableRaisingEvents = true;
+            }
 
+            if (devices[1] != "None")
+            {
 
-            FileSystemWatcher watcher1 = new FileSystemWatcher(m_path1);
+                FileSystemWatcher watcher1 = new FileSystemWatcher(m_path1);
 
-            watcher1.NotifyFilter = NotifyFilters.Attributes
-                                 | NotifyFilters.CreationTime
-                                 | NotifyFilters.DirectoryName
-                                 | NotifyFilters.FileName
-                                 | NotifyFilters.LastAccess
-                                 | NotifyFilters.LastWrite
-                                 | NotifyFilters.Security
-                                 | NotifyFilters.Size;
+                watcher1.NotifyFilter = NotifyFilters.Attributes
+                                     | NotifyFilters.CreationTime
+                                     | NotifyFilters.DirectoryName
+                                     | NotifyFilters.FileName
+                                     | NotifyFilters.LastAccess
+                                     | NotifyFilters.LastWrite
+                                     | NotifyFilters.Security
+                                     | NotifyFilters.Size;
 
-            watcher1.Changed += OnChanged;
-            watcher1.Created += OnCreated;
-            watcher1.Deleted += OnDeleted;
-            watcher1.Renamed += OnRenamed;
-            watcher1.Error += OnError;
+                watcher1.Changed += OnChanged;
+                watcher1.Created += OnCreated;
+                watcher1.Deleted += OnDeleted;
+                watcher1.Renamed += OnRenamed;
+                watcher1.Error += OnError;
 
-            watcher1.Filter = "*.dat";
-            watcher1.IncludeSubdirectories = true;
-            watcher1.EnableRaisingEvents = true;
+                watcher1.Filter = "*.dat";
+                watcher1.IncludeSubdirectories = true;
+                watcher1.EnableRaisingEvents = true;
+            }
 
+            if (devices[2] != "None")
+            {
+                FileSystemWatcher watcher2 = new FileSystemWatcher(m_path2);
 
-            FileSystemWatcher watcher2 = new FileSystemWatcher(m_path2);
+                watcher2.NotifyFilter = NotifyFilters.Attributes
+                                     | NotifyFilters.CreationTime
+                                     | NotifyFilters.DirectoryName
+                                     | NotifyFilters.FileName
+                                     | NotifyFilters.LastAccess
+                                     | NotifyFilters.LastWrite
+                                     | NotifyFilters.Security
+                                     | NotifyFilters.Size;
 
-            watcher2.NotifyFilter = NotifyFilters.Attributes
-                                 | NotifyFilters.CreationTime
-                                 | NotifyFilters.DirectoryName
-                                 | NotifyFilters.FileName
-                                 | NotifyFilters.LastAccess
-                                 | NotifyFilters.LastWrite
-                                 | NotifyFilters.Security
-                                 | NotifyFilters.Size;
+                watcher2.Changed += OnChanged;
+                watcher2.Created += OnCreated;
+                watcher2.Deleted += OnDeleted;
+                watcher2.Renamed += OnRenamed;
+                watcher2.Error += OnError;
 
-            watcher2.Changed += OnChanged;
-            watcher2.Created += OnCreated;
-            watcher2.Deleted += OnDeleted;
-            watcher2.Renamed += OnRenamed;
-            watcher2.Error += OnError;
+                watcher2.Filter = "*.dat";
+                watcher2.IncludeSubdirectories = true;
+                watcher2.EnableRaisingEvents = true;
+            }
 
-            watcher2.Filter = "*.dat";
-            watcher2.IncludeSubdirectories = true;
-            watcher2.EnableRaisingEvents = true;
-
-            Console.WriteLine("Press enter to exit.");
-            Console.ReadLine();
         }
 
 
@@ -204,7 +225,43 @@ namespace iatray
         private void workspaceToolStripMenuItem_Click(object sender, EventArgs e)
         {
 
+
+            if (m_workspacePath != null)
+            {
+                Trace.WriteLine(m_workspacePath);
+                try
+                {
+                    Process.Start(@"explorer.exe", m_workspacePath);
+                }
+                catch (Win32Exception win32Exception)
+                {
+                    //The system cannot find the file specified...
+                    Trace.WriteLine(win32Exception.Message);
+                }
+
+                //explorer /n /e,/root c:\Users\iferg\ImgArchive\Pictures\2004\2004-09-09 /select,DSC_0009.jpg
+            }
         }
+        private void pictureToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (m_picturePath != null)
+            {
+                Trace.WriteLine(m_picturePath);
+                try
+                {
+                    Process.Start(@"explorer.exe", m_picturePath);
+                }
+                catch (Win32Exception win32Exception)
+                {
+                    //The system cannot find the file specified...
+                    Trace.WriteLine(win32Exception.Message);
+                }
+
+                //explorer /n /e,/root c:\Users\iferg\ImgArchive\Pictures\2004\2004-09-09 /select,DSC_0009.jpg
+            }
+        }
+
+
         // Called in app start to see if the iarbk app has work to do 
         void OnStart()
         {
@@ -253,10 +310,14 @@ namespace iatray
             m_running = false;
             string msg = "Cloud backup completed";
             notifyIcon.ShowBalloonTip(500, "ImgArchive Cloud backup", msg, ToolTipIcon.Info);
-            notifyIcon.Icon = new Icon("ImgArchive.ico"); // make sure last icon is this
+
+            IntPtr ImgArchiveHicon = Resource.ImgArchive.GetHicon();
+            notifyIcon.Icon = Icon.FromHandle(ImgArchiveHicon); //iatray.Properties.Resources.ImgArchive;
+
+            //notifyIcon.Icon = new Icon("ImgArchive.ico"); // make sure last icon is this
             System.Diagnostics.Debug.WriteLine("My text");
         }
-        
+
         /*
         public async Task<int> RunIARbk()
         {
@@ -300,10 +361,10 @@ namespace iatray
             public static string m_Summary;
 
             public static bool m_running = false;
-            
+
             public CloudBackupOutputHandler()
             {
-                
+
             }
 
             public override void HandleOutput(string s)
@@ -331,10 +392,10 @@ namespace iatray
                 }
                 if (msg.Equals("[  WARNING  ]") == true)
                 {
-                   
+
                     //m_folderImportForm.labelOutput.Text = s;
                 }
-               
+
             }
         }
 
@@ -454,13 +515,15 @@ namespace iatray
             if (m_toggle == false)
             {
                 m_toggle = true;
-                notifyIcon.Icon = new Icon("ImgArchive.ico"); //iatray.Properties.Resources.ImgArchive;
-                
+                IntPtr ImgArchiveHicon = Resource.ImgArchive.GetHicon();
+                notifyIcon.Icon = Icon.FromHandle(ImgArchiveHicon); //iatray.Properties.Resources.ImgArchive;
+
             }
             else
             {
                 m_toggle = false;
-                notifyIcon.Icon = new Icon("ImgArchivegreen.ico");//iatray.Properties.Resources1.iagreen;
+                IntPtr ImgArchiveGreenHicon = Resource.iagreen.GetHicon();
+                notifyIcon.Icon = Icon.FromHandle(ImgArchiveGreenHicon);
             }
         }
 

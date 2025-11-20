@@ -55,7 +55,7 @@ namespace iabase
 
         private void update()
         {
-            
+
             fileList.sortFile();
             fileList.ReadImportListFile();
             fileList.save();
@@ -128,11 +128,11 @@ namespace iabase
                 count++;
             }
         }
-        
-        
 
 
-        
+
+
+
 
         private void CreateLocalAppPath()
         {
@@ -154,11 +154,11 @@ namespace iabase
             }
         }
 
-       
-        
+
+
         private void listViewImportFiles_Click(object sender, EventArgs e)
         {
-            
+
             if (listViewImportFiles.SelectedIndices.Count != 1)
             {
                 return;
@@ -174,14 +174,18 @@ namespace iabase
                 }
                 return;
             }
-           
+
         }
 
         private void buttonStart_Click(object sender, EventArgs e)
         {
-            if (fileList.CurrentItemIndex == -1)
+            if (ImportOutputHandler.m_running == true)
             {
-                MessageBox.Show("No items to run", "ImaArchive", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                return;
+            }
+            if (fileList.setCurrent() == false)
+            {
+                MessageBox.Show("No images to import, Use the add folders button to select folders with images you wish to import into the archive.", "ImaArchive", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 return;
             }
             int size = listViewImportFiles.Items.Count;
@@ -232,11 +236,13 @@ namespace iabase
             public static ImportQueueForm m_folderImportForm;
             public static bool m_running = false;
             public static List<string> m_warningsList;
+            public static List<string> m_errorsList;
             public ImportOutputHandler()
             {
                 m_warnings = 0;
                 m_errors = 0;
                 m_warningsList = new List<string>();
+                m_errorsList = new List<string>();
             }
 
             public override void HandleOutput(string s)
@@ -311,6 +317,12 @@ namespace iabase
                     m_warningsList.Add(m_output);
                     //m_folderImportForm.labelOutput.Text = s;
                 }
+                if (msg.Equals("[   ERROR  ]") == true)
+                {
+                    m_errors++;
+                    m_errorsList.Add(m_output);
+                    //m_folderImportForm.labelOutput.Text = s;
+                }
             }
         }
 
@@ -367,16 +379,16 @@ namespace iabase
             labelOutput.Text = "";
             item.SubItems[2].Text = "Complete";
             fileList.setCurrentItemIndexStatus(QueueStatus.Complete);
-           
+
         }
 
-        
+
 
         private bool setNextCurrent()
         {
             if (fileList.setNextCurrent() == false)
             {
-                MessageBox.Show("No items to run", "ImaArchive", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                //MessageBox.Show("No items to run", "ImaArchive", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 return false;
             }
             Debug.WriteLine("currentItemIndex: " + fileList.CurrentItemIndex);
@@ -453,7 +465,10 @@ namespace iabase
             (new WarningsForm(ImportOutputHandler.m_warningsList)).ShowDialog();
         }
 
-
+        private void buttonErrors_Click(object sender, EventArgs e)
+        {
+            (new ErrorsForm(ImportOutputHandler.m_errorsList)).ShowDialog();
+        }
 
         private void buttonAddfolders_Click(object sender, EventArgs e)
         {
@@ -513,6 +528,6 @@ namespace iabase
 
         }
 
-        
+       
     }
 }

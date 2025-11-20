@@ -36,10 +36,10 @@ namespace iaforms
                         XmlNode childNode = childNodeList.Item(j);
                         if (childNode.Name == "Tags")
                         {
-                            //hashTagString = childNode.InnerText;
-                            hashTagString = "#np_angefuchs #universe #longexposure #milkyway #reels #nikon #stars #nights_dreamworld #milkywayshooters #visualambassadors #aurora #unknownperspectives #nightshooters #moon_of_the_day #nightsky #space #astrophoto #astrophotography #galaxy #canon #cosmos #cinematagraphy #moon #love #moonlight #night";
-                      
-                            var hashs = hashTagString.Split(
+                            hashTagString = childNode.InnerText;
+                            hashTagString = "#np_angefuchs #universe #longexposure"; // #milkyway #reels #nikon #stars #nights_dreamworld #milkywayshooters #visualambassadors #aurora #unknownperspectives #nightshooters #moon_of_the_day #nightsky #space #astrophoto #astrophotography #galaxy #canon #cosmos #cinematagraphy #moon #love #moonlight #night";
+                            IsChanged = true; // DEBUG ONLY
+                                  var hashs = hashTagString.Split(
                                 ' ',
                                 StringSplitOptions.TrimEntries
                             );
@@ -191,26 +191,32 @@ namespace iaforms
             {
                 return;
             }
+            hashTagString = "";
+            bool first = true;
+            for (int i = 0; i < tagListBox.Items.Count; i++)
+            {
+                string item = tagListBox.Items[i].ToString();
+                string charStr = item.Substring(0, 1);
+
+                if (!charStr.Equals("#"))
+                {
+                    item = '#' + item;
+                }
+                if (!first)
+                {
+                    hashTagString += " ";
+
+                }
+                first = false;
+                hashTagString += item;
+            }
+
+
             XmlNodeList nodeList = document.GetElementsByTagName("Tags");
             for (int i = 0; i < nodeList.Count; ++i)
             {
-                //Debug.Write(nodeList.Item(i).Name);
-                XmlNode node = nodeList.Item(i);
-                if (node.HasChildNodes)
-                {
-                    XmlNodeList childNodeList = node.ChildNodes;
-                    for (int j = 0; j < childNodeList.Count; j++)
-                    {
-                        XmlNode childNode = childNodeList.Item(j);
-                        childNode.InnerText = hashTagString;
-                        char[] separators = new char[] { ' ', '.' };
-                        string[] subs = hashTagString.Split(separators, StringSplitOptions.RemoveEmptyEntries);
-                        foreach (var sub in subs)
-                        {
-                            tagListBox.Items.Add(sub);
-                        }
-                    }
-                }
+                XmlNode childNode = nodeList.Item(0);
+                childNode.InnerText = hashTagString;
 
             }
             /*
@@ -235,6 +241,6 @@ namespace iaforms
             */
         }
 
-        public string HashTagString() { return hashTagString; }
+        public string HashTagString { get { return hashTagString; } }
     }
 }

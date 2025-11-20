@@ -19,11 +19,19 @@ namespace iaimport
             string file = "";
             RegSetting regSetting = new RegSetting();
             regSetting.ReadRegister();
-            String workPath = regSetting.TempPath;
+            String workPath = regSetting.InstallPath;
             String exePath = regSetting.IaexePath;
             String userPath = regSetting.UserPath;
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+            string test = exePath + "\\iavault.exe";
+            if (File.Exists(test) == false)
+            {
+                MessageBox.Show(
+                        "Fatal - Cannot find ImgArchive command line tool: \"iavault.exe\" Please install the command line tools",
+                        "ImgArchive", MessageBoxButtons.OK, MessageBoxIcon.Stop);
+                return;
+            }
             bool single = FileArg(args, ref file);
             if (file.Length == 0)
             {

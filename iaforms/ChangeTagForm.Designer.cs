@@ -40,18 +40,18 @@ namespace iaforms
             // tagListBox
             // 
             tagListBox.FormattingEnabled = true;
-            tagListBox.Location = new Point(14, 28);
-            tagListBox.Margin = new Padding(3, 4, 3, 4);
+            tagListBox.Location = new Point(20, 46);
+            tagListBox.Margin = new Padding(4, 6, 4, 6);
             tagListBox.Name = "tagListBox";
-            tagListBox.Size = new Size(133, 229);
+            tagListBox.Size = new Size(188, 379);
             tagListBox.TabIndex = 27;
             // 
             // buttonAdd
             // 
-            buttonAdd.Location = new Point(174, 28);
-            buttonAdd.Margin = new Padding(3, 4, 3, 4);
+            buttonAdd.Location = new Point(249, 46);
+            buttonAdd.Margin = new Padding(4, 6, 4, 6);
             buttonAdd.Name = "buttonAdd";
-            buttonAdd.Size = new Size(87, 26);
+            buttonAdd.Size = new Size(124, 44);
             buttonAdd.TabIndex = 28;
             buttonAdd.Text = "Add";
             buttonAdd.UseVisualStyleBackColor = true;
@@ -59,10 +59,10 @@ namespace iaforms
             // 
             // buttonEdit
             // 
-            buttonEdit.Location = new Point(174, 61);
-            buttonEdit.Margin = new Padding(3, 4, 3, 4);
+            buttonEdit.Location = new Point(249, 101);
+            buttonEdit.Margin = new Padding(4, 6, 4, 6);
             buttonEdit.Name = "buttonEdit";
-            buttonEdit.Size = new Size(87, 26);
+            buttonEdit.Size = new Size(124, 44);
             buttonEdit.TabIndex = 29;
             buttonEdit.Text = "Edit";
             buttonEdit.UseVisualStyleBackColor = true;
@@ -70,10 +70,10 @@ namespace iaforms
             // 
             // buttonDelete
             // 
-            buttonDelete.Location = new Point(174, 94);
-            buttonDelete.Margin = new Padding(3, 4, 3, 4);
+            buttonDelete.Location = new Point(249, 156);
+            buttonDelete.Margin = new Padding(4, 6, 4, 6);
             buttonDelete.Name = "buttonDelete";
-            buttonDelete.Size = new Size(87, 26);
+            buttonDelete.Size = new Size(124, 44);
             buttonDelete.TabIndex = 30;
             buttonDelete.Text = "Delete";
             buttonDelete.UseVisualStyleBackColor = true;
@@ -82,10 +82,10 @@ namespace iaforms
             // buttonOk
             // 
             buttonOk.DialogResult = DialogResult.OK;
-            buttonOk.Location = new Point(174, 274);
-            buttonOk.Margin = new Padding(3, 4, 3, 4);
+            buttonOk.Location = new Point(249, 456);
+            buttonOk.Margin = new Padding(4, 6, 4, 6);
             buttonOk.Name = "buttonOk";
-            buttonOk.Size = new Size(87, 26);
+            buttonOk.Size = new Size(124, 44);
             buttonOk.TabIndex = 31;
             buttonOk.Text = "&Ok";
             buttonOk.UseVisualStyleBackColor = true;
@@ -94,19 +94,19 @@ namespace iaforms
             // buttonCancel
             // 
             buttonCancel.DialogResult = DialogResult.Cancel;
-            buttonCancel.Location = new Point(80, 274);
-            buttonCancel.Margin = new Padding(3, 4, 3, 4);
+            buttonCancel.Location = new Point(114, 456);
+            buttonCancel.Margin = new Padding(4, 6, 4, 6);
             buttonCancel.Name = "buttonCancel";
-            buttonCancel.Size = new Size(87, 26);
+            buttonCancel.Size = new Size(124, 44);
             buttonCancel.TabIndex = 32;
             buttonCancel.Text = "&Cancel";
             buttonCancel.UseVisualStyleBackColor = true;
             // 
             // ChangeTagForm
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(283, 315);
+            ClientSize = new Size(404, 525);
             Controls.Add(buttonCancel);
             Controls.Add(buttonOk);
             Controls.Add(buttonDelete);
@@ -114,7 +114,7 @@ namespace iaforms
             Controls.Add(buttonAdd);
             Controls.Add(tagListBox);
             Icon = (Icon)resources.GetObject("$this.Icon");
-            Margin = new Padding(3, 4, 3, 4);
+            Margin = new Padding(4, 6, 4, 6);
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "ChangeTagForm";

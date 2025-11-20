@@ -13,6 +13,7 @@ namespace iaforms
     {
         private XmlDocument document = null;
         bool IsChanged = true;
+
         public ChangeDetailsForm(XmlDocument doc)
         {
             InitializeComponent();
@@ -26,6 +27,7 @@ namespace iaforms
             {
                 return;
             }
+
             XmlNodeList nodeList = document.GetElementsByTagName("Details");
             for (int i = 0; i < nodeList.Count; ++i)
             {
@@ -43,6 +45,7 @@ namespace iaforms
                             node.ReplaceChild(element, childNode);
                             continue;
                         }
+
                         if (childNode.Name == "LatestRevision")
                         {
                             XmlElement element = document.CreateElement("LatestRevision");
@@ -50,68 +53,23 @@ namespace iaforms
                             node.ReplaceChild(element, childNode);
                             continue;
                         }
-                        if (childNode.Name == "Author")
-                        {
-                            XmlElement element = document.CreateElement("Author");
-                            element.InnerText = this.textBoxTitle.Text;
-                            node.ReplaceChild(element, childNode);
-                            continue;
-                            
-                        }
-                        if (childNode.Name == "HardCopyLocation")
-                        {
-                            XmlElement element = document.CreateElement("HardCopyLocation");
-                            element.InnerText = this.textBoxSubject.Text;
-                            node.ReplaceChild(element, childNode);
-                            continue;
-                            
-                        }
+
                         if (childNode.Name == "Comments")
                         {
                             XmlElement element = document.CreateElement("Comments");
                             element.InnerText = this.textBoxRatingPercent.Text;
                             node.ReplaceChild(element, childNode);
                             continue;
-                            
+
                         }
-                        if (childNode.Name == "Editor")
-                        {
-                            XmlElement element = document.CreateElement("Editor");
-                            element.InnerText = this.textBoxAuthor.Text;
-                            node.ReplaceChild(element, childNode);
-                            continue;
-                      
-                        }
-                        if (childNode.Name == "Language")
-                        {
-                            XmlElement element = document.CreateElement("Language");
-                            element.InnerText = this.textBoxCaptureDate.Text;
-                            node.ReplaceChild(element, childNode);
-                            continue;
-                            
-                        }
-                        if (childNode.Name == "Category")
-                        {
-                            XmlElement element = document.CreateElement("Category");
-                            element.InnerText = this.textBoxRating.Text;
-                            node.ReplaceChild(element, childNode);
-                            continue;
-                        
-                        }
-                        if (childNode.Name == "Type")
-                        {
-                            XmlElement element = document.CreateElement("Type");
-                            element.InnerText = this.textBoxComment.Text;
-                            node.ReplaceChild(element, childNode);
-                            continue;
-                          
-                        }
-                       
+
+
                     }
                 }
             }
             //document.Save("c:\\test1.xml");
         }
+
         private void LoadDetails()
         {
             XmlNodeList nodeList = document.GetElementsByTagName("Description");
@@ -130,35 +88,94 @@ namespace iaforms
                             this.textBoxLable.Text = childNode.InnerText;
                             continue;
                         }
-                        if (childNode.Name == "Title")
-                        {
-                            this.textBoxTitle.Text = childNode.InnerText;
-                            continue;
-                        }
+
                         if (childNode.Name == "Description")
                         {
                             this.textBoxDescription.Text = childNode.InnerText;
                             continue;
                         }
-                        if (childNode.Name == "Subject")
-                        {
-                            this.textBoxSubject.Text = childNode.InnerText;
-                            continue;
-                        }
+
                         if (childNode.Name == "Rating")
                         {
-                            this.textBoxRating.Text = childNode.InnerText;
-                            continue;
-                        }
-                        if (childNode.Name == "RatingPercent")
-                        {
-                            this.textBoxRatingPercent.Text = childNode.InnerText;
+                            this.numericUpDownRating.Text = childNode.InnerText;
                             continue;
                         }
 
-                        if (childNode.Name == "CaptureDate")
+                        if (childNode.Name == "RatingPercent")
                         {
-                            this.textBoxCaptureDate.Text = childNode.InnerText;
+                            this.numericUpDownRatingPercent.Text = childNode.InnerText;
+                            continue;
+                        }
+
+
+                    }
+                }
+            }
+
+            nodeList = document.GetElementsByTagName("Origin");
+            for (int i = 0; i < nodeList.Count; ++i)
+            {
+                //Debug.Write(nodeList.Item(i).Name);
+                XmlNode node = nodeList.Item(i);
+                if (node.HasChildNodes)
+                {
+                    XmlNodeList childNodeList = node.ChildNodes;
+                    for (int j = 0; j < childNodeList.Count; j++)
+                    {
+                        XmlNode childNode = childNodeList.Item(j);
+                        if (childNode.Name == "Comment")
+                        {
+                            this.textBoxComment.Text = childNode.InnerText;
+                            continue;
+                        }
+
+                        if (childNode.Name == "Author")
+                        {
+                            this.textBoxAuthor.Text = childNode.InnerText;
+                            continue;
+                        }
+
+                        if (childNode.Name == "Copyright")
+                        {
+                            this.textBoxCopyright.Text = childNode.InnerText;
+                            continue;
+                        }
+                    }
+                }
+            }
+
+            nodeList = document.GetElementsByTagName("Location");
+            for (int i = 0; i < nodeList.Count; ++i)
+            {
+                //Debug.Write(nodeList.Item(i).Name);
+                XmlNode node = nodeList.Item(i);
+                if (node.HasChildNodes)
+                {
+                    XmlNodeList childNodeList = node.ChildNodes;
+                    for (int j = 0; j < childNodeList.Count; j++)
+                    {
+                        XmlNode childNode = childNodeList.Item(j);
+                        if (childNode.Name == "Latitude")
+                        {
+                            this.textBoxLatitude.Text = childNode.InnerText;
+                            continue;
+                        }
+
+                        if (childNode.Name == "Longitude")
+                        {
+                            this.textBoxLongitude.Text = childNode.InnerText;
+                            continue;
+                        }
+
+                        if (childNode.Name == "Location")
+                        {
+                            this.textBoxLocation.Text = childNode.InnerText;
+                            continue;
+                        }
+
+                        if (childNode.Name == "Scene")
+                        {
+                            this.textBoxScene.Text = childNode.InnerText;
                             continue;
                         }
                     }
@@ -193,49 +210,75 @@ namespace iaforms
             */
         }
 
-        private void textBoxImageDate_TextChanged(object sender, EventArgs e)
+
+
+        // New
+
+        private void textBoxLable_TextChanged(object sender, EventArgs e)
         {
             IsChanged = true;
         }
 
-        private void textBoxAuthor_TextChanged(object sender, EventArgs e)
+        private void textBoxDescription_TextChanged(object sender, EventArgs e)
         {
             IsChanged = true;
         }
 
-        private void textBoxLatestRevision_TextChanged(object sender, EventArgs e)
+        private void numericUpDownRating_ValueChanged(object sender, EventArgs e)
         {
             IsChanged = true;
         }
 
-        private void textBoxHardCopyLocation_TextChanged(object sender, EventArgs e)
+        private void numericUpDownRatingPercent_ValueChanged(object sender, EventArgs e)
         {
             IsChanged = true;
         }
 
-        private void textBoxCategory_TextChanged(object sender, EventArgs e)
+        private void textBoxAuthor_TextChanged_1(object sender, EventArgs e)
         {
             IsChanged = true;
         }
 
-        private void textBoxComments_TextChanged(object sender, EventArgs e)
+        private void textBoxCopyright_TextChanged(object sender, EventArgs e)
         {
             IsChanged = true;
         }
 
-        private void textBoxeditor_TextChanged(object sender, EventArgs e)
+        private void textBoxComment_TextChanged(object sender, EventArgs e)
         {
             IsChanged = true;
         }
 
-        private void textBoxLanguage_TextChanged(object sender, EventArgs e)
+        private void textBoxLatitude_TextChanged(object sender, EventArgs e)
         {
             IsChanged = true;
         }
 
-        private void textBoxType_TextChanged(object sender, EventArgs e)
+        private void textBoxLongitude_TextChanged(object sender, EventArgs e)
         {
             IsChanged = true;
         }
+
+        private void textBoxScene_TextChanged(object sender, EventArgs e)
+        {
+            IsChanged = true;
+        }
+
+        private void textBoxLocation_TextChanged(object sender, EventArgs e)
+        {
+            IsChanged = true;
+        }
+        
+        public string Lable { get { return textBoxLable.Text; } }
+        public string Description { get { return textBoxDescription.Text; } }
+        public string Rating { get { return numericUpDownRating.Text; } }
+        public string RatingPercent { get { return numericUpDownRatingPercent.Text; } }
+        public string Author { get { return textBoxAuthor.Text; } }
+        public string Copyright { get { return textBoxCopyright.Text; } }
+        public string Comment { get { return textBoxComment.Text; } }
+        public string Latitude { get { return textBoxLatitude.Text; } }
+        public string Longitude { get { return textBoxLongitude.Text; } }
+        public string Scene { get { return  textBoxScene.Text; } }
+        public string Location { get { return textBoxLocation.Text; } }
     }
 }

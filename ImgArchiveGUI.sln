@@ -17,12 +17,28 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "iaimport", "iaimport\iaimport.csproj", "{1574A268-5A2E-490D-A61C-A18E6201004E}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "iaprop", "iaprop\iaprop.csproj", "{B3529AF4-73A3-4B04-B4F8-B6252DC2757F}"
+	ProjectSection(ProjectDependencies) = postProject
+		{2732ABD1-5198-94BB-6D8B-C0A2436150CF} = {2732ABD1-5198-94BB-6D8B-C0A2436150CF}
+	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Wizard", "Wizard\Wizard.csproj", "{94955608-38E0-43BE-AE73-0C16012E7445}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "iawizard", "iawizard\iawizard.csproj", "{45C223C0-4AD8-4093-A445-BBF0025BED90}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "iaadmingui", "iaadmingui\iaadmingui.csproj", "{EBCF89A6-8B9C-4860-A8C8-B30E73BD01F8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "iachkout", "iachkout\iachkout.csproj", "{B6C2F31B-CDF9-4618-8939-8F9E2F83EF18}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "iachkin", "iachkin\iachkin.csproj", "{F9D7E3FF-F543-4AC4-8C4F-54C74C398722}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "iaexport", "iaexport\iaexport.csproj", "{8FF5AC7C-4070-4E87-9EA7-88C764868DE4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "iaget", "iaget\iaget.csproj", "{2A6FC30C-8AF5-493D-8159-DB5C2074CAF8}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}"
+	ProjectSection(SolutionItems) = preProject
+		readme.txt = readme.txt
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -66,6 +82,22 @@ Global
 		{EBCF89A6-8B9C-4860-A8C8-B30E73BD01F8}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{EBCF89A6-8B9C-4860-A8C8-B30E73BD01F8}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{EBCF89A6-8B9C-4860-A8C8-B30E73BD01F8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B6C2F31B-CDF9-4618-8939-8F9E2F83EF18}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B6C2F31B-CDF9-4618-8939-8F9E2F83EF18}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B6C2F31B-CDF9-4618-8939-8F9E2F83EF18}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B6C2F31B-CDF9-4618-8939-8F9E2F83EF18}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F9D7E3FF-F543-4AC4-8C4F-54C74C398722}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F9D7E3FF-F543-4AC4-8C4F-54C74C398722}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F9D7E3FF-F543-4AC4-8C4F-54C74C398722}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F9D7E3FF-F543-4AC4-8C4F-54C74C398722}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8FF5AC7C-4070-4E87-9EA7-88C764868DE4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8FF5AC7C-4070-4E87-9EA7-88C764868DE4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8FF5AC7C-4070-4E87-9EA7-88C764868DE4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8FF5AC7C-4070-4E87-9EA7-88C764868DE4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2A6FC30C-8AF5-493D-8159-DB5C2074CAF8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2A6FC30C-8AF5-493D-8159-DB5C2074CAF8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2A6FC30C-8AF5-493D-8159-DB5C2074CAF8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2A6FC30C-8AF5-493D-8159-DB5C2074CAF8}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

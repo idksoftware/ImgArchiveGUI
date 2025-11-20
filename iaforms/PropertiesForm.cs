@@ -1,3 +1,4 @@
+using iaforms.Properties;
 using IWshRuntimeLibrary;
 using System;
 using System.Collections.Generic;
@@ -21,6 +22,13 @@ namespace iaforms
 
     public partial class PropertiesForm : Form
     {
+        enum CheckedStatus : ushort
+        {
+            CheckedOut,
+            CheckedIn,
+            Changed
+        }
+        CheckedStatus checkedStatus = CheckedStatus.CheckedIn;
         public XMLPropertiesReader xmlPropertiesReader = null;
         public ImageProperties imageProperties = null;
         public XmlDocument document = null;
@@ -29,6 +37,9 @@ namespace iaforms
         string keywordString;
         string m_exePath;
         string m_workingPath;
+        string m_userspacePath;
+        private string m_workspacePath;
+
 
         string fName;
         string fpath;
@@ -39,27 +50,37 @@ namespace iaforms
         string m_value;
         bool m_workerCompleted;
         ShellTasks shellTasks = new ShellTasks();
+        const string emptystring = "-------------";
 
-        public PropertiesForm(string exe, string working, string fn)
+        public PropertiesForm(string exe, string working, string fn, string workspacePath, string userspacePath)
         {
             InitializeComponent();
             m_exePath = exe;
-            m_exePath = "C:\\Development\\ImgArchive\\x64\\Debug";
             m_workingPath = working;
+            m_userspacePath = userspacePath;
+            m_workspacePath = workspacePath;
+
             fName = Path.GetFileName(fn);
             fpath = Path.GetDirectoryName(fn);
             filename = fpath + "\\.imga\\metadata\\" + fName + ".xml";
             address = Path.GetFileName(fpath) + "\\" + fName;
+
+            CheckStatusObject.read(address.Substring(0, 10), workspacePath);
+            SetCheckedImageIndex(CheckStatusObject.findIsCheckout(address.Substring(0, 10), fName));
+            
             imageFilename = fn;
             ShellTaskProps.setup(m_exePath, m_workingPath);
 
 
             backgroundWorkerChangeProps.RunWorkerAsync(50000);
 
-            FileInfo fileInfo = new FileInfo(filename);
+            
             string name = Path.GetFileNameWithoutExtension(filename);
 
             this.Text = name + " Properties";
+            FileInfo fileInfo = new FileInfo(filename);
+            Debug.WriteLine(filename);
+
             if (fileInfo.Exists == false)
             {
                 MessageBox.Show("File \"" + fileInfo.Name + "\" not found", "ImgAchive Properties");
@@ -101,7 +122,29 @@ namespace iaforms
 
         }
 
-
+        private void SetCheckedImageIndex(CheckedType checkedType)
+        {
+            switch (checkedType)
+            {
+                case CheckedType.checkedIn:
+                    pictureBoxCheckStatus.Image = Resources.chkedout; // yellow
+                    labelCheckedStatus.Text = "Checked-in";
+                    break;
+                case CheckedType.checkedOut:
+                    pictureBoxCheckStatus.Image = Resources.chkedin; // green
+                    labelCheckedStatus.Text = "Checked-out";
+                    break;
+                case CheckedType.EditedChkOut:
+                    pictureBoxCheckStatus.Image = Resources.changed;
+                    labelCheckedStatus.Text = "Changed and Checked-out";
+                    break;
+                case CheckedType.EditedChkIn:
+                    pictureBoxCheckStatus.Image = Resources.added;
+                    labelCheckedStatus.Text = "Changed and NOT Checked-out";
+                    break;
+            }
+ 
+        }
         public static Image resizeImage(Image imgToResize, Size size)
         {
             int sourceWidth = imgToResize.Width;
@@ -142,7 +185,14 @@ namespace iaforms
             labelTitleCamera.Text = imageProperties.filePath + '\\' + imageProperties.filename;
             labelTitleIPTC.Text = imageProperties.filePath + '\\' + imageProperties.filename;
             labelNumber.Text = imageProperties.number;
-            string version = (Int16.Parse(imageProperties.version) == 0) ? "Inital" : imageProperties.version;
+            string version;
+            if (imageProperties.version.Length != 0)
+            {
+                version = (Int16.Parse(imageProperties.version) == 0) ? "Inital" : imageProperties.version;
+            } else
+            {
+                version = "Unknown";
+            }
             labelRevision.Text = version;
             // Jounal
             //labelTimesBackedUp.Text = imageProperties.timesBackedUp;
@@ -194,121 +244,159 @@ namespace iaforms
             exifContainer.DateAdded = imageProperties.dateAdded;
 
             // Details
-            labelTitle.Text = imageProperties.title;
+            labelTitle.Text = string.IsNullOrEmpty(imageProperties.title) ? emptystring : imageProperties.title;
             exifContainer.Title = imageProperties.title;
-            labelDescription.Text = imageProperties.description;
+            labelDescription.Text = string.IsNullOrEmpty(imageProperties.description) ? emptystring : imageProperties.description;
             exifContainer.Description = imageProperties.description;
-            labelSubject.Text = imageProperties.subject;
+            labelSubject.Text = string.IsNullOrEmpty(imageProperties.subject) ? emptystring : imageProperties.subject;
             exifContainer.Subject = imageProperties.subject;
 
 
-            labelLabel.Text = imageProperties.label;
+            labelLabel.Text = string.IsNullOrEmpty(imageProperties.label) ? emptystring : imageProperties.label;
             exifContainer.Label = imageProperties.label;
-            labelRating.Text = imageProperties.rating;
+            labelRating.Text = string.IsNullOrEmpty(imageProperties.rating) ? emptystring : imageProperties.rating;
             exifContainer.Rating = imageProperties.rating;
-            labelRatingPercent.Text = imageProperties.ratingPercent;
+            labelRatingPercent.Text = string.IsNullOrEmpty(imageProperties.ratingPercent) ? emptystring : imageProperties.ratingPercent;
             exifContainer.RatingPercent = imageProperties.ratingPercent;
-            labelComments.Text = imageProperties.comments;
+            labelComments.Text = string.IsNullOrEmpty(imageProperties.comments) ? emptystring : imageProperties.comments;
             exifContainer.Comment = imageProperties.comments;
 
             //labelHeight.Text = imageProperties.editor;
             //labelrunit.Text = imageProperties.language;
-            labelAuthor.Text = imageProperties.author;
+            //labelAuthor.Text = string.IsNullOrEmpty(imageProperties.author) ? emptystring : imageProperties.author;
             //labelTitle.Text = imageProperties.keywords;
             //labeType.Text = imageProperties.type;
             //labelTitle.Text = imageProperties.tags;
 
 
-            labelWidth.Text = imageProperties.width;
+            labelWidth.Text = string.IsNullOrEmpty(imageProperties.width) ? emptystring : imageProperties.width;
             exifContainer.Width = imageProperties.width;
-            labelHeight.Text = imageProperties.height;
+            labelHeight.Text = string.IsNullOrEmpty(imageProperties.height) ? emptystring : imageProperties.height;
             exifContainer.Height = imageProperties.height;
             ViewOrientation vo;
             Enum.TryParse(imageProperties.viewRotation, out vo);
             labelViewRotation.Text = exifContainer.GetOrientationText(vo);
             exifContainer.Orientation = labelViewRotation.Text;
-            labelBitsPerSample.Text = imageProperties.bitsPerSample;
+
+            labelBitsPerSample.Text = string.IsNullOrEmpty(imageProperties.bitsPerSample) ? emptystring : imageProperties.bitsPerSample;
             exifContainer.CompressedBitsPerPixel = imageProperties.bitsPerSample;
-            labelXResolution.Text = imageProperties.xresolution;
+            exifContainer.BitsPerSample = imageProperties.bitsPerSample;
+
+            labelXResolution.Text = string.IsNullOrEmpty(imageProperties.xresolution) ? emptystring : imageProperties.xresolution;
             exifContainer.XResolution = imageProperties.width;
-            labelYResolution.Text = imageProperties.yresolution;
+
+            labelYResolution.Text = string.IsNullOrEmpty(imageProperties.yresolution) ? emptystring : imageProperties.yresolution;
             exifContainer.YResolution = imageProperties.height;
-            labelResolutionUnit.Text = imageProperties.resolutionUnit;
+
+            labelResolutionUnit.Text = string.IsNullOrEmpty(imageProperties.resolutionUnit) ? emptystring : imageProperties.resolutionUnit;
             exifContainer.ResolutionUnit = imageProperties.resolutionUnit;
-            labelCompression.Text = imageProperties.compression;
+
+            labelCompression.Text = string.IsNullOrEmpty(imageProperties.compression) ? emptystring : imageProperties.compression;
             exifContainer.Compression = imageProperties.compression;
 
-            labelCameraMaker.Text = imageProperties.maker;
+
+            labelCameraMaker.Text = string.IsNullOrEmpty(imageProperties.maker) ? emptystring : imageProperties.maker;
             exifContainer.Make = imageProperties.maker;
-            labelCameraModel.Text = imageProperties.model;
+
+            labelCameraModel.Text = string.IsNullOrEmpty(imageProperties.model) ? emptystring : imageProperties.model;
             exifContainer.Model = imageProperties.model;
-            labelExposureTime.Text = imageProperties.exposureTime;
+
+            labelExposureTime.Text = string.IsNullOrEmpty(imageProperties.exposureTime) ? emptystring : imageProperties.exposureTime;
             exifContainer.ExposureTime = imageProperties.exposureTime;
-            labelAperture.Text = imageProperties.aperture;
+
+            labelAperture.Text = string.IsNullOrEmpty(imageProperties.aperture) ? emptystring : imageProperties.aperture;
             exifContainer.F_Number = imageProperties.aperture;
-            labelISORating.Text = imageProperties.isoSpeedRating;
+
+            labelISORating.Text = string.IsNullOrEmpty(imageProperties.isoSpeedRating) ? emptystring : imageProperties.isoSpeedRating;
             exifContainer.ISOSpeedRating = imageProperties.isoSpeedRating;
-            labelExposureBias.Text = imageProperties.exposureBias;
+
+            labelExposureBias.Text = string.IsNullOrEmpty(imageProperties.exposureBias) ? emptystring : imageProperties.exposureBias;
             exifContainer.ExposureBiasValue = imageProperties.exposureBias;
-            labelExposureProgram.Text = imageProperties.exposureProgram;
+
+            labelExposureProgram.Text = string.IsNullOrEmpty(imageProperties.exposureProgram) ? emptystring : imageProperties.exposureProgram;
             exifContainer.ExposureProgram = imageProperties.exposureProgram;
-            labelSubjectDistance.Text = imageProperties.subjectDistance;
+
+            labelSubjectDistance.Text = string.IsNullOrEmpty(imageProperties.subjectDistance) ? emptystring : imageProperties.subjectDistance;
             exifContainer.SubjectDistance = imageProperties.subjectDistance;
-            labelFocalLength.Text = imageProperties.focalLength;
+
+            labelFocalLength.Text = string.IsNullOrEmpty(imageProperties.focalLength) ? emptystring : imageProperties.focalLength;
             exifContainer.FocalLength = imageProperties.focalLength;
-            labelFocalLenghtIn35mm.Text = imageProperties.focalLenghtIn35mm;
+
+            labelFocalLenghtIn35mm.Text = string.IsNullOrEmpty(imageProperties.focalLenghtIn35mm) ? emptystring : imageProperties.focalLenghtIn35mm;
             exifContainer.FocalLength35 = imageProperties.focalLenghtIn35mm;
-            labelFlash.Text = imageProperties.flash;
+
+            labelFlash.Text = string.IsNullOrEmpty(imageProperties.flash) ? emptystring : imageProperties.flash;
             exifContainer.Flash = imageProperties.flash;
-            labelMeteringMode.Text = imageProperties.meteringMode;
+
+            labelMeteringMode.Text = string.IsNullOrEmpty(imageProperties.meteringMode) ? emptystring : imageProperties.meteringMode;
             exifContainer.MeteringMode = imageProperties.meteringMode;
-            labelDigitalZoom.Text = imageProperties.digitalZoom;
+
+            labelDigitalZoom.Text = string.IsNullOrEmpty(imageProperties.digitalZoom) ? emptystring : imageProperties.digitalZoom;
             exifContainer.DigitalZoomRatio = imageProperties.digitalZoom;
 
+
+
             exifContainer.UserComment = imageProperties.comments;
-            labelComments.Text = imageProperties.comments;
+            labelComments.Text = string.IsNullOrEmpty(imageProperties.comments) ? emptystring : imageProperties.comments;
             exifContainer.Author = imageProperties.author;
-            labelAuthor.Text = imageProperties.author;
+            labelAuthor.Text = string.IsNullOrEmpty(imageProperties.author) ? emptystring : imageProperties.author;
             exifContainer.CaptureDate = imageProperties.captureDate;
-            labelCaptureDate.Text = imageProperties.captureDate;
+            labelCaptureDate.Text = string.IsNullOrEmpty(imageProperties.captureDate) ? emptystring : imageProperties.captureDate;
             exifContainer.SubsetTimeOriginal = imageProperties.subsetTimeOriginal;
             // missing?
+            labelCopyright.Text = string.IsNullOrEmpty(imageProperties.copyright) ? emptystring : imageProperties.captureDate;
             exifContainer.Copyright = imageProperties.copyright;
-            labelCopyright.Text = imageProperties.copyright;
-            exifContainer.BitsPerSample = imageProperties.bitsPerSample;
-            labelBitsPerSample.Text = imageProperties.bitsPerSample;
+            
+            
+            
 
 
-            labelLightSource.Text = imageProperties.lightSource;
+            labelLightSource.Text = string.IsNullOrEmpty(imageProperties.lightSource) ? emptystring : imageProperties.lightSource;
             exifContainer.LightSource = imageProperties.lightSource;
-            labelColorSpace.Text = imageProperties.colorSpace;
+
+            labelColorSpace.Text = string.IsNullOrEmpty(imageProperties.colorSpace) ? emptystring : imageProperties.colorSpace;
             exifContainer.ColorSpace = imageProperties.colorSpace;
-            labelWhiteBalance.Text = imageProperties.whiteBalance;
+
+            labelWhiteBalance.Text = string.IsNullOrEmpty(imageProperties.whiteBalance) ? emptystring : imageProperties.whiteBalance;
             exifContainer.WhiteBalance = imageProperties.whiteBalance;
-            labelSceneCaptureType.Text = imageProperties.sceneCaptureType;
+
+            labelSceneCaptureType.Text = string.IsNullOrEmpty(imageProperties.sceneCaptureType) ? emptystring : imageProperties.sceneCaptureType;
             exifContainer.SceneCaptureType = imageProperties.sceneCaptureType;
-            labelContrast.Text = imageProperties.contrast;
+
+            labelContrast.Text = string.IsNullOrEmpty(imageProperties.contrast) ? emptystring : imageProperties.contrast;
             exifContainer.Contrast = imageProperties.contrast;
-            labelSaturation.Text = imageProperties.saturation;
+
+            labelSaturation.Text = string.IsNullOrEmpty(imageProperties.saturation) ? emptystring : imageProperties.saturation;
             exifContainer.Saturation = imageProperties.saturation;
-            labelSharpness.Text = imageProperties.sharpness;
+
+            labelSharpness.Text = string.IsNullOrEmpty(imageProperties.sharpness) ? emptystring : imageProperties.sharpness;
             exifContainer.Sharpness = imageProperties.sharpness;
-            labelBrightnessValue.Text = imageProperties.brightnessValue;
+            // Ordinarily it is given in the range of - 99.99 to 99.99.Note
+            labelBrightnessValue.Text = string.IsNullOrEmpty(imageProperties.brightnessValue) ? emptystring : imageProperties.brightnessValue;
             exifContainer.BrightnessValue = imageProperties.brightnessValue;
-            labelSubjectDistanceRange.Text = imageProperties.subjectDistanceRange;
+
+            labelSubjectDistanceRange.Text = string.IsNullOrEmpty(imageProperties.subjectDistanceRange) ? emptystring : imageProperties.subjectDistanceRange;
             exifContainer.SubjectDistanceRange = imageProperties.subjectDistanceRange;
-            labelMaxAperture.Text = imageProperties.maxAperture;
+
+            labelMaxAperture.Text = string.IsNullOrEmpty(imageProperties.maxAperture) ? emptystring : imageProperties.maxAperture;
             exifContainer.MaxApertureValue = imageProperties.maxAperture;
-            labelCompressedBitsPerPixel.Text = imageProperties.compressedBitsPerPixel;
+
+            labelCompressedBitsPerPixel.Text = string.IsNullOrEmpty(imageProperties.compressedBitsPerPixel) ? emptystring : imageProperties.compressedBitsPerPixel;
             exifContainer.CompressedBitsPerPixel = imageProperties.compressedBitsPerPixel;
-            labelFlashEnergy.Text = imageProperties.flashEnergy;
+
+            labelFlashEnergy.Text = string.IsNullOrEmpty(imageProperties.flashEnergy) ? emptystring : imageProperties.flashEnergy;
             exifContainer.FlashEnergy = imageProperties.flashEnergy;
-            labelExifVersion.Text = imageProperties.exifVersion;
+
+            labelExifVersion.Text = string.IsNullOrEmpty(imageProperties.exifVersion) ? emptystring : imageProperties.exifVersion;
             exifContainer.ExifVersion = imageProperties.exifVersion;
-            labelSoftware.Text = imageProperties.software;
+
+            labelSoftware.Text = string.IsNullOrEmpty(imageProperties.software) ? emptystring : imageProperties.software;
             exifContainer.Software = imageProperties.software;
-            labelPhotometricInterpretation.Text = imageProperties.photometricInterpretation;
+
+            labelPhotometricInterpretation.Text = string.IsNullOrEmpty(imageProperties.photometricInterpretation) ? emptystring : imageProperties.photometricInterpretation;
             exifContainer.PhotometricInterpretation = imageProperties.photometricInterpretation;
+
+            labelGpsTimeStamp.Text = string.IsNullOrEmpty(imageProperties.gpsTimeStamp) ? emptystring : imageProperties.gpsTimeStamp;
 
             exifContainer.Latitude = imageProperties.latitude;
             exifContainer.Longitude = imageProperties.longitude;
@@ -335,6 +423,46 @@ namespace iaforms
         <Website/>
         </IPTC>
              */
+            
+           
+
+           
+            //labelExposureProgram.Text = imageProperties.metering;
+            //labelShutter.Text = imageProperties.shutter;
+            //labelExposureTime.Text = imageProperties.aperture;
+            //labelAperture.Text = imageProperties.modeExp;
+            //labelISORating.Text = imageProperties.focalLength;
+            //labelExposureBias.Text = imageProperties.flashMode;
+
+            // Location
+            labelLatitude.Text = string.IsNullOrEmpty(imageProperties.latitude) ? emptystring : imageProperties.latitude;
+            labelLongitude.Text = string.IsNullOrEmpty(imageProperties.longitude) ? emptystring : imageProperties.longitude;
+            labelLocation.Text = string.IsNullOrEmpty(imageProperties.location) ? emptystring : imageProperties.location;
+            labelScene.Text = string.IsNullOrEmpty(imageProperties.scene) ? emptystring : imageProperties.scene;
+            exifContainer.Latitude = imageProperties.latitude;
+            exifContainer.Longitude = imageProperties.longitude;
+            exifContainer.Location = imageProperties.location;
+            exifContainer.Scene = imageProperties.scene;
+            // IPTC
+
+            labelSourceUrl.Text = string.IsNullOrEmpty(imageProperties.sourceUrl) ? emptystring : imageProperties.sourceUrl;
+            labelUsageRights.Text = string.IsNullOrEmpty(imageProperties.usageRights) ? emptystring : imageProperties.usageRights;
+            labelCopyrightUrl.Text = string.IsNullOrEmpty(imageProperties.copyrightUrl) ? emptystring : imageProperties.copyrightUrl;
+            labelHeadline.Text = string.IsNullOrEmpty(imageProperties.headline) ? emptystring : imageProperties.headline;
+            labelCategory.Text = string.IsNullOrEmpty(imageProperties.category) ? emptystring : imageProperties.category;
+            labelSource.Text = string.IsNullOrEmpty(imageProperties.source) ? emptystring : imageProperties.source;
+            labelInstructions.Text = string.IsNullOrEmpty(imageProperties.instructions) ? emptystring : imageProperties.instructions;
+            labelCreator.Text = string.IsNullOrEmpty(imageProperties.creator) ? emptystring : imageProperties.creator;
+            labelJobTitle.Text = string.IsNullOrEmpty(imageProperties.jobTitle) ? emptystring : imageProperties.jobTitle;
+            labelLocationAddress.Text = string.IsNullOrEmpty(imageProperties.address) ? emptystring : imageProperties.address;
+            labelCity.Text = string.IsNullOrEmpty(imageProperties.city) ? emptystring : imageProperties.city;
+            labelState.Text = string.IsNullOrEmpty(imageProperties.state) ? emptystring : imageProperties.state;
+            labelPostCode.Text = string.IsNullOrEmpty(imageProperties.postalCode) ? emptystring : imageProperties.postalCode;
+            labelCountry.Text = string.IsNullOrEmpty(imageProperties.country) ? emptystring : imageProperties.country;
+            labelPhone.Text = string.IsNullOrEmpty(imageProperties.phone) ? emptystring : imageProperties.phone;
+            labelEmail.Text = string.IsNullOrEmpty(imageProperties.email) ? emptystring : imageProperties.email;
+            labelWebsite.Text = string.IsNullOrEmpty(imageProperties.website) ? emptystring : imageProperties.website;
+
             exifContainer.SourceUrl = imageProperties.sourceUrl;
             exifContainer.UsageRights = imageProperties.usageRights;
             exifContainer.CopyrightUrl = imageProperties.copyrightUrl;
@@ -353,41 +481,6 @@ namespace iaforms
             exifContainer.Email = imageProperties.email;
             exifContainer.Website = imageProperties.website;
 
-            labelGpsTimeStamp.Text = imageProperties.gpsTimeStamp;
-
-            labelCameraMaker.Text = imageProperties.maker;
-            labelExposureProgram.Text = imageProperties.metering;
-            //labelShutter.Text = imageProperties.shutter;
-            labelExposureTime.Text = imageProperties.aperture;
-            labelAperture.Text = imageProperties.modeExp;
-            labelISORating.Text = imageProperties.focalLength;
-            labelExposureBias.Text = imageProperties.flashMode;
-
-            // Location
-            labelLatitude.Text = imageProperties.latitude;
-            labelLongitude.Text = imageProperties.longitude;
-            labelLocation.Text = imageProperties.location;
-            labelScene.Text = imageProperties.scene;
-
-            // IPTC
-
-            labelSourceUrl.Text = imageProperties.sourceUrl;
-            labelUsageRights.Text = imageProperties.usageRights;
-            labelCopyrightUrl.Text = imageProperties.copyrightUrl;
-            labelHeadline.Text = imageProperties.headline;
-            labelCategory.Text = imageProperties.category;
-            labelSource.Text = imageProperties.source;
-            labelInstructions.Text = imageProperties.instructions;
-            labelCreator.Text = imageProperties.creator;
-            labelJobTitle.Text = imageProperties.jobTitle;
-            labelLocationAddress.Text = imageProperties.address;
-            labelCity.Text = imageProperties.city;
-            labelState.Text = imageProperties.state;
-            labelPostCode.Text = imageProperties.postalCode;
-            labelCountry.Text = imageProperties.country;
-            labelPhone.Text = imageProperties.phone;
-            labelEmail.Text = imageProperties.email;
-            labelWebsite.Text = imageProperties.website;
 
             exifContainer.Make = "-----";
 
@@ -419,7 +512,7 @@ namespace iaforms
                 //document = newDocument;
                 tagListBox.Items.Clear();
                 //LoadTagList();
-                string hashTagString = ""; // form.HashTagString;
+                hashTagString = form.HashTagString;
                 //UpdateTagList();
                 char[] separators = new char[] { ' ', '.' };
                 string[] subs = hashTagString.Split(separators, StringSplitOptions.RemoveEmptyEntries);
@@ -427,6 +520,8 @@ namespace iaforms
                 {
                     tagListBox.Items.Add(sub);
                 }
+                ShellTaskProps shellTaskTags = new ShellTaskProps("Tags", hashTagString, address);
+                shellTasks.addTask(shellTaskTags);
             }
             else
             {
@@ -505,6 +600,7 @@ namespace iaforms
                 }
 
             }
+            
         }
 
         private void LoadKeywordList()
@@ -561,15 +657,7 @@ namespace iaforms
             if (form.DialogResult == DialogResult.OK)
             {
                 document = newDocument;
-                labelViewRotation.Text = form.ImageDate;
-                labelViewRotation.Text = form.Author;
-                labelRating.Text = form.LatestRevision;
-                //labelHardcopyLocation.Text = form.HardCopyLocation;
-                labelCategory.Text = form.Category;
-                labelComments.Text = form.Comments;
-                labelHeight.Text = form.Editor;
-                //labelrunit.Text = form.Language;
-                //labeType.Text = form.Type;
+               
 
                 //LoadKeywordList();
             }
@@ -642,7 +730,8 @@ namespace iaforms
             String workPath = regSetting.TempPath;
             String exePath = regSetting.IaexePath;
             GetAddress(fpath, out address);
-            (new LogForm(address, fName, exePath, workPath)).Show();
+            (new LogForm(address, fName, m_exePath, m_workingPath, m_userspacePath)).Show();
+            // public LogForm(String p, string f, string e, string w, string u)
         }
 
         private void buttonDone_Click(object sender, EventArgs e)
@@ -995,7 +1084,15 @@ namespace iaforms
 
         private void buttonDetails_Click(object sender, EventArgs e)
         {
+            XmlDocument newDocument = (XmlDocument)document.Clone();
+            ChangeDetailsForm form = new ChangeDetailsForm(newDocument);
+            form.ShowDialog();
+            if (form.DialogResult == DialogResult.OK)
+            {
+                document = newDocument;
+                
 
+            }
         }
 
         private void buttonImage_Click(object sender, EventArgs e)
@@ -1006,6 +1103,23 @@ namespace iaforms
         private void buttonLocation_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void SetCheckedStatus()
+        {
+            checkedStatus = CheckedStatus.CheckedOut;
+            switch (checkedStatus)
+            {
+                case CheckedStatus.CheckedOut:
+                    pictureBoxCheckStatus.Image = Resources.red64;
+                    break;
+                case CheckedStatus.CheckedIn:
+                    pictureBoxCheckStatus.Image = Resources.yellow;
+                    break;
+                default:
+                    pictureBoxCheckStatus.Image = Resources.green64;
+                    break;
+            }
         }
     }
 }

@@ -4,6 +4,9 @@
     <Compile Update="BulkMetadataForm.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="ErrorsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="FolderImportForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -16,5 +19,10 @@
     <Compile Update="WarningsForm.cs">
       <SubType>Form</SubType>
     </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Update="Properties\Resources.resx">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
   </ItemGroup>
 </Project>

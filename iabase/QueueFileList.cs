@@ -116,7 +116,14 @@ namespace iabase
             List<QueueItem> fileIistDone = new List<QueueItem>();
             List<QueueItem> fileIistPending = new List<QueueItem>();
             QueueItem queueItemCurrent = null;
-
+			if (!File.Exists(filePath))
+			{
+				using (FileStream fs = File.Create(filePath))
+				{
+					Console.WriteLine("File created successfully.");
+				}
+				return;
+			}
             string[] lines = File.ReadAllLines(filePath);
             foreach (string ln in lines)
             {
@@ -186,6 +193,21 @@ namespace iabase
                 count++;
             }
             return -1;
+        }
+
+        public bool setCurrent()
+        {
+            int count = 0;
+            foreach (QueueItem item in this)
+            {
+                if (item.Status == QueueStatus.Current)
+                {
+                    CurrentItemIndex = count;
+                    return true;
+                }
+                count++;
+            }
+            return false;
         }
 
         public bool setNextCurrent()

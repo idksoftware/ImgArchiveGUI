@@ -31,43 +31,55 @@ namespace iaprop
         {
             components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainPropertiesForm));
-            listViewImportFiles = new System.Windows.Forms.ListView();
-            columnHeaderImage = new System.Windows.Forms.ColumnHeader();
-            columnHeaderDateModified = new System.Windows.Forms.ColumnHeader();
-            columnHeaderType = new System.Windows.Forms.ColumnHeader();
-            columnHeaderSize = new System.Windows.Forms.ColumnHeader();
-            columnHeaderFolder = new System.Windows.Forms.ColumnHeader();
-            imageListStatus = new System.Windows.Forms.ImageList(components);
-            groupBoxImport = new System.Windows.Forms.GroupBox();
-            buttonSelectImages = new System.Windows.Forms.Button();
-            buttonLog = new System.Windows.Forms.Button();
-            buttonProperties = new System.Windows.Forms.Button();
-            buttonImport = new System.Windows.Forms.Button();
-            pictureBox1 = new System.Windows.Forms.PictureBox();
-            Titlelabel = new System.Windows.Forms.Label();
-            openPropertiesFileDialog = new System.Windows.Forms.OpenFileDialog();
+            listViewImportFiles = new ListView();
+            columnHeaderImage = new ColumnHeader();
+            columnStatus = new ColumnHeader();
+            columnHeaderDateModified = new ColumnHeader();
+            columnHeaderType = new ColumnHeader();
+            columnHeaderSize = new ColumnHeader();
+            columnHeaderFolder = new ColumnHeader();
+            contextMenuStripPropListBox = new ContextMenuStrip(components);
+            toolStripMenuItemProp = new ToolStripMenuItem();
+            toolStripMenuItemCheckin = new ToolStripMenuItem();
+            toolStripMenuItemCheckout = new ToolStripMenuItem();
+            imageListStatus = new ImageList(components);
+            groupBoxImport = new GroupBox();
+            buttonPictureImages = new Button();
+            buttonWorkspace = new Button();
+            buttonLog = new Button();
+            buttonProperties = new Button();
+            buttonImport = new Button();
+            pictureBox1 = new PictureBox();
+            Titlelabel = new Label();
+            openPropertiesFileDialog = new OpenFileDialog();
+            contextMenuStripPropListBox.SuspendLayout();
             groupBoxImport.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
             // listViewImportFiles
             // 
-            listViewImportFiles.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            listViewImportFiles.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { columnHeaderImage, columnHeaderDateModified, columnHeaderType, columnHeaderSize, columnHeaderFolder });
-            listViewImportFiles.Location = new System.Drawing.Point(17, 50);
-            listViewImportFiles.Margin = new System.Windows.Forms.Padding(60, 47, 60, 70);
+            listViewImportFiles.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            listViewImportFiles.Columns.AddRange(new ColumnHeader[] { columnHeaderImage, columnStatus, columnHeaderDateModified, columnHeaderType, columnHeaderSize, columnHeaderFolder });
+            listViewImportFiles.ContextMenuStrip = contextMenuStripPropListBox;
+            listViewImportFiles.Location = new Point(14, 42);
+            listViewImportFiles.Margin = new Padding(50, 39, 50, 58);
             listViewImportFiles.Name = "listViewImportFiles";
-            listViewImportFiles.Size = new System.Drawing.Size(1386, 734);
+            listViewImportFiles.Size = new Size(1156, 612);
             listViewImportFiles.SmallImageList = imageListStatus;
             listViewImportFiles.TabIndex = 0;
             listViewImportFiles.UseCompatibleStateImageBehavior = false;
-            listViewImportFiles.View = System.Windows.Forms.View.Details;
+            listViewImportFiles.View = View.Details;
             listViewImportFiles.DoubleClick += buttonProperties_Click;
             // 
             // columnHeaderImage
             // 
             columnHeaderImage.Text = "Image";
             columnHeaderImage.Width = 150;
+            // 
+            // columnStatus
+            // 
+            columnStatus.Text = "Status";
             // 
             // columnHeaderDateModified
             // 
@@ -77,65 +89,106 @@ namespace iaprop
             // columnHeaderType
             // 
             columnHeaderType.Text = "Type";
-            columnHeaderType.Width = 120;
             // 
             // columnHeaderSize
             // 
             columnHeaderSize.Text = "Size";
-            columnHeaderSize.Width = 100;
+            columnHeaderSize.Width = 80;
             // 
             // columnHeaderFolder
             // 
             columnHeaderFolder.Text = "Folder";
             columnHeaderFolder.Width = 250;
             // 
+            // contextMenuStripPropListBox
+            // 
+            contextMenuStripPropListBox.ImageScalingSize = new Size(24, 24);
+            contextMenuStripPropListBox.Items.AddRange(new ToolStripItem[] { toolStripMenuItemProp, toolStripMenuItemCheckin, toolStripMenuItemCheckout });
+            contextMenuStripPropListBox.Name = "contextMenuStripPropListBox";
+            contextMenuStripPropListBox.Size = new Size(241, 133);
+            contextMenuStripPropListBox.Text = "Properties";
+            // 
+            // toolStripMenuItemProp
+            // 
+            toolStripMenuItemProp.Name = "toolStripMenuItemProp";
+            toolStripMenuItemProp.Size = new Size(240, 32);
+            toolStripMenuItemProp.Text = "Properties";
+            toolStripMenuItemProp.Click += toolStripMenuItemProp_Click;
+            // 
+            // toolStripMenuItemCheckin
+            // 
+            toolStripMenuItemCheckin.Name = "toolStripMenuItemCheckin";
+            toolStripMenuItemCheckin.Size = new Size(240, 32);
+            toolStripMenuItemCheckin.Text = "Check-in";
+            toolStripMenuItemCheckin.Click += toolStripMenuItemCheckin_Click;
+            // 
+            // toolStripMenuItemCheckout
+            // 
+            toolStripMenuItemCheckout.Name = "toolStripMenuItemCheckout";
+            toolStripMenuItemCheckout.Size = new Size(240, 32);
+            toolStripMenuItemCheckout.Text = "Check-out";
+            toolStripMenuItemCheckout.Click += toolStripMenuItemCheckout_Click;
+            // 
             // imageListStatus
             // 
-            imageListStatus.ColorDepth = System.Windows.Forms.ColorDepth.Depth8Bit;
-            imageListStatus.ImageStream = (System.Windows.Forms.ImageListStreamer)resources.GetObject("imageListStatus.ImageStream");
-            imageListStatus.TransparentColor = System.Drawing.Color.Transparent;
+            imageListStatus.ColorDepth = ColorDepth.Depth8Bit;
+            imageListStatus.ImageStream = (ImageListStreamer)resources.GetObject("imageListStatus.ImageStream");
+            imageListStatus.TransparentColor = Color.Transparent;
             imageListStatus.Images.SetKeyName(0, "chkedin.bmp");
             imageListStatus.Images.SetKeyName(1, "chkedout.bmp");
             imageListStatus.Images.SetKeyName(2, "changed.bmp");
             // 
             // groupBoxImport
             // 
-            groupBoxImport.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
-            groupBoxImport.Controls.Add(buttonSelectImages);
+            groupBoxImport.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            groupBoxImport.Controls.Add(buttonPictureImages);
+            groupBoxImport.Controls.Add(buttonWorkspace);
             groupBoxImport.Controls.Add(buttonLog);
             groupBoxImport.Controls.Add(buttonProperties);
             groupBoxImport.Controls.Add(listViewImportFiles);
             groupBoxImport.Controls.Add(buttonImport);
-            groupBoxImport.Location = new System.Drawing.Point(17, 121);
-            groupBoxImport.Margin = new System.Windows.Forms.Padding(5, 7, 5, 7);
+            groupBoxImport.Location = new Point(14, 101);
+            groupBoxImport.Margin = new Padding(4, 6, 4, 6);
             groupBoxImport.Name = "groupBoxImport";
-            groupBoxImport.Padding = new System.Windows.Forms.Padding(5, 7, 5, 7);
-            groupBoxImport.RightToLeft = System.Windows.Forms.RightToLeft.No;
-            groupBoxImport.Size = new System.Drawing.Size(1424, 899);
+            groupBoxImport.Padding = new Padding(4, 6, 4, 6);
+            groupBoxImport.RightToLeft = RightToLeft.No;
+            groupBoxImport.Size = new Size(1188, 749);
             groupBoxImport.TabIndex = 9;
             groupBoxImport.TabStop = false;
             groupBoxImport.Text = "Selected items for Import";
             // 
-            // buttonSelectImages
+            // buttonPictureImages
             // 
-            buttonSelectImages.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
-            buttonSelectImages.Location = new System.Drawing.Point(1016, 805);
-            buttonSelectImages.Margin = new System.Windows.Forms.Padding(5, 7, 5, 7);
-            buttonSelectImages.Name = "buttonSelectImages";
-            buttonSelectImages.Size = new System.Drawing.Size(190, 61);
-            buttonSelectImages.TabIndex = 10;
-            buttonSelectImages.Text = "Select Images";
-            buttonSelectImages.UseVisualStyleBackColor = true;
-            buttonSelectImages.Visible = false;
-            buttonSelectImages.Click += buttonSelectImages_Click;
+            buttonPictureImages.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            buttonPictureImages.Location = new Point(564, 671);
+            buttonPictureImages.Margin = new Padding(4, 6, 4, 6);
+            buttonPictureImages.Name = "buttonPictureImages";
+            buttonPictureImages.Size = new Size(208, 51);
+            buttonPictureImages.TabIndex = 11;
+            buttonPictureImages.Text = "picture Images";
+            buttonPictureImages.UseVisualStyleBackColor = true;
+            buttonPictureImages.Click += buttonPictureImages_Click;
+            // 
+            // buttonWorkspace
+            // 
+            buttonWorkspace.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            buttonWorkspace.Location = new Point(798, 671);
+            buttonWorkspace.Margin = new Padding(4, 6, 4, 6);
+            buttonWorkspace.Name = "buttonWorkspace";
+            buttonWorkspace.Size = new Size(208, 51);
+            buttonWorkspace.TabIndex = 10;
+            buttonWorkspace.Text = "workspace Images";
+            buttonWorkspace.UseVisualStyleBackColor = true;
+            buttonWorkspace.Visible = false;
+            buttonWorkspace.Click += buttonWorkspaceImages_Click;
             // 
             // buttonLog
             // 
-            buttonLog.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
-            buttonLog.Location = new System.Drawing.Point(254, 805);
-            buttonLog.Margin = new System.Windows.Forms.Padding(5, 7, 5, 7);
+            buttonLog.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            buttonLog.Location = new Point(212, 671);
+            buttonLog.Margin = new Padding(4, 6, 4, 6);
             buttonLog.Name = "buttonLog";
-            buttonLog.Size = new System.Drawing.Size(190, 61);
+            buttonLog.Size = new Size(158, 51);
             buttonLog.TabIndex = 9;
             buttonLog.Text = "Log";
             buttonLog.UseVisualStyleBackColor = true;
@@ -143,11 +196,11 @@ namespace iaprop
             // 
             // buttonProperties
             // 
-            buttonProperties.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
-            buttonProperties.Location = new System.Drawing.Point(11, 805);
-            buttonProperties.Margin = new System.Windows.Forms.Padding(5, 7, 5, 7);
+            buttonProperties.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            buttonProperties.Location = new Point(9, 671);
+            buttonProperties.Margin = new Padding(4, 6, 4, 6);
             buttonProperties.Name = "buttonProperties";
-            buttonProperties.Size = new System.Drawing.Size(190, 61);
+            buttonProperties.Size = new Size(158, 51);
             buttonProperties.TabIndex = 8;
             buttonProperties.Text = "Properties";
             buttonProperties.UseVisualStyleBackColor = true;
@@ -155,11 +208,11 @@ namespace iaprop
             // 
             // buttonImport
             // 
-            buttonImport.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
-            buttonImport.Location = new System.Drawing.Point(1234, 805);
-            buttonImport.Margin = new System.Windows.Forms.Padding(5, 7, 5, 7);
+            buttonImport.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            buttonImport.Location = new Point(1028, 671);
+            buttonImport.Margin = new Padding(4, 6, 4, 6);
             buttonImport.Name = "buttonImport";
-            buttonImport.Size = new System.Drawing.Size(172, 61);
+            buttonImport.Size = new Size(142, 51);
             buttonImport.TabIndex = 6;
             buttonImport.Text = "Done";
             buttonImport.UseVisualStyleBackColor = true;
@@ -167,24 +220,24 @@ namespace iaprop
             // 
             // pictureBox1
             // 
-            pictureBox1.Image = (System.Drawing.Image)resources.GetObject("pictureBox1.Image");
-            pictureBox1.InitialImage = (System.Drawing.Image)resources.GetObject("pictureBox1.InitialImage");
-            pictureBox1.Location = new System.Drawing.Point(17, 22);
-            pictureBox1.Margin = new System.Windows.Forms.Padding(5, 7, 5, 7);
+            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
+            pictureBox1.InitialImage = (Image)resources.GetObject("pictureBox1.InitialImage");
+            pictureBox1.Location = new Point(14, 18);
+            pictureBox1.Margin = new Padding(4, 6, 4, 6);
             pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new System.Drawing.Size(64, 70);
+            pictureBox1.Size = new Size(52, 58);
             pictureBox1.TabIndex = 16;
             pictureBox1.TabStop = false;
             // 
             // Titlelabel
             // 
             Titlelabel.AutoSize = true;
-            Titlelabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
-            Titlelabel.ForeColor = System.Drawing.SystemColors.Highlight;
-            Titlelabel.Location = new System.Drawing.Point(91, 22);
-            Titlelabel.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            Titlelabel.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            Titlelabel.ForeColor = SystemColors.Highlight;
+            Titlelabel.Location = new Point(76, 18);
+            Titlelabel.Margin = new Padding(2, 0, 2, 0);
             Titlelabel.Name = "Titlelabel";
-            Titlelabel.Size = new System.Drawing.Size(245, 32);
+            Titlelabel.Size = new Size(214, 29);
             Titlelabel.TabIndex = 22;
             Titlelabel.Text = "Image Properties";
             // 
@@ -194,17 +247,18 @@ namespace iaprop
             // 
             // MainPropertiesForm
             // 
-            AutoScaleDimensions = new System.Drawing.SizeF(12F, 30F);
-            AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            ClientSize = new System.Drawing.Size(1459, 1042);
+            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(1216, 868);
             Controls.Add(Titlelabel);
             Controls.Add(pictureBox1);
             Controls.Add(groupBoxImport);
-            Icon = (System.Drawing.Icon)resources.GetObject("$this.Icon");
-            Margin = new System.Windows.Forms.Padding(5, 7, 5, 7);
+            Icon = (Icon)resources.GetObject("$this.Icon");
+            Margin = new Padding(4, 6, 4, 6);
             Name = "MainPropertiesForm";
-            Text = "Properties - ImgArchive";
+            Text = "Properties - ImgArchive 1.0.0.1";
             DoubleClick += buttonProperties_Click;
+            contextMenuStripPropListBox.ResumeLayout(false);
             groupBoxImport.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
@@ -226,8 +280,14 @@ namespace iaprop
         private System.Windows.Forms.Button buttonLog;
         private System.Windows.Forms.ImageList imageListStatus;
         private System.Windows.Forms.Label Titlelabel;
-        private System.Windows.Forms.Button buttonSelectImages;
+        private System.Windows.Forms.Button buttonWorkspace;
         private System.Windows.Forms.OpenFileDialog openPropertiesFileDialog;
+        private Button buttonPictureImages;
+        private ColumnHeader columnStatus;
+        private ContextMenuStrip contextMenuStripPropListBox;
+        private ToolStripMenuItem toolStripMenuItemProp;
+        private ToolStripMenuItem toolStripMenuItemCheckin;
+        private ToolStripMenuItem toolStripMenuItemCheckout;
     }
 }
 

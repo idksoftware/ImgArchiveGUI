@@ -37,8 +37,11 @@
             propertiesToolStripMenuItem = new ToolStripMenuItem();
             statusToolStripMenuItem = new ToolStripMenuItem();
             exitToolStripMenuItem = new ToolStripMenuItem();
+            pictureToolStripMenuItem = new ToolStripMenuItem();
             cloudBackgroundWorker = new System.ComponentModel.BackgroundWorker();
             timer_background = new System.Windows.Forms.Timer(components);
+            toolStripSeparator1 = new ToolStripSeparator();
+            toolStripSeparator2 = new ToolStripSeparator();
             contextMenuStrip.SuspendLayout();
             SuspendLayout();
             // 
@@ -52,44 +55,51 @@
             // contextMenuStrip
             // 
             contextMenuStrip.ImageScalingSize = new Size(24, 24);
-            contextMenuStrip.Items.AddRange(new ToolStripItem[] { aboutToolStripMenuItem, workspaceToolStripMenuItem, propertiesToolStripMenuItem, statusToolStripMenuItem, exitToolStripMenuItem });
+            contextMenuStrip.Items.AddRange(new ToolStripItem[] { workspaceToolStripMenuItem, pictureToolStripMenuItem, toolStripSeparator2, propertiesToolStripMenuItem, statusToolStripMenuItem, aboutToolStripMenuItem, toolStripSeparator1, exitToolStripMenuItem });
             contextMenuStrip.Name = "contextMenuStrip1";
-            contextMenuStrip.Size = new Size(271, 222);
+            contextMenuStrip.Size = new Size(241, 241);
             // 
             // aboutToolStripMenuItem
             // 
             aboutToolStripMenuItem.Name = "aboutToolStripMenuItem";
-            aboutToolStripMenuItem.Size = new Size(270, 36);
+            aboutToolStripMenuItem.Size = new Size(240, 32);
             aboutToolStripMenuItem.Text = "About";
             aboutToolStripMenuItem.Click += aboutToolStripMenuItem_Click;
             // 
             // workspaceToolStripMenuItem
             // 
             workspaceToolStripMenuItem.Name = "workspaceToolStripMenuItem";
-            workspaceToolStripMenuItem.Size = new Size(270, 36);
+            workspaceToolStripMenuItem.Size = new Size(240, 32);
             workspaceToolStripMenuItem.Text = "Workspace";
             workspaceToolStripMenuItem.Click += workspaceToolStripMenuItem_Click;
             // 
             // propertiesToolStripMenuItem
             // 
             propertiesToolStripMenuItem.Name = "propertiesToolStripMenuItem";
-            propertiesToolStripMenuItem.Size = new Size(270, 36);
+            propertiesToolStripMenuItem.Size = new Size(240, 32);
             propertiesToolStripMenuItem.Text = "Properties";
             propertiesToolStripMenuItem.Click += propertiesToolStripMenuItem_Click;
             // 
             // statusToolStripMenuItem
             // 
             statusToolStripMenuItem.Name = "statusToolStripMenuItem";
-            statusToolStripMenuItem.Size = new Size(270, 36);
+            statusToolStripMenuItem.Size = new Size(240, 32);
             statusToolStripMenuItem.Text = "Status";
             statusToolStripMenuItem.Click += statusToolStripMenuItem_Click;
             // 
             // exitToolStripMenuItem
             // 
             exitToolStripMenuItem.Name = "exitToolStripMenuItem";
-            exitToolStripMenuItem.Size = new Size(270, 36);
+            exitToolStripMenuItem.Size = new Size(240, 32);
             exitToolStripMenuItem.Text = "Exit";
             exitToolStripMenuItem.Click += exitToolStripMenuItem_Click;
+            // 
+            // pictureToolStripMenuItem
+            // 
+            pictureToolStripMenuItem.Name = "pictureToolStripMenuItem";
+            pictureToolStripMenuItem.Size = new Size(240, 32);
+            pictureToolStripMenuItem.Text = "Picture";
+            pictureToolStripMenuItem.Click += pictureToolStripMenuItem_Click;
             // 
             // cloudBackgroundWorker
             // 
@@ -102,13 +112,22 @@
             timer_background.Interval = 500;
             timer_background.Tick += timer_background_Tick;
             // 
+            // toolStripSeparator1
+            // 
+            toolStripSeparator1.Name = "toolStripSeparator1";
+            toolStripSeparator1.Size = new Size(237, 6);
+            // 
+            // toolStripSeparator2
+            // 
+            toolStripSeparator2.Name = "toolStripSeparator2";
+            toolStripSeparator2.Size = new Size(237, 6);
+            // 
             // MainForm
             // 
-            AutoScaleDimensions = new SizeF(12F, 30F);
+            AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(960, 540);
+            ClientSize = new Size(800, 450);
             Icon = (Icon)resources.GetObject("$this.Icon");
-            Margin = new Padding(4);
             Name = "MainForm";
             ShowInTaskbar = false;
             Text = "ImgArchive";
@@ -129,5 +148,8 @@
         private System.Windows.Forms.Timer timer_background;
         private ToolStripMenuItem workspaceToolStripMenuItem;
         private ToolStripMenuItem statusToolStripMenuItem;
+        private ToolStripMenuItem pictureToolStripMenuItem;
+        private ToolStripSeparator toolStripSeparator2;
+        private ToolStripSeparator toolStripSeparator1;
     }
 }

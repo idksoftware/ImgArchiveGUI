@@ -28,6 +28,12 @@
     <Compile Update="ChangeIPTCForm.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="CheckinProgressForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="CheckoutProgressForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="ImagePreview.cs">
       <SubType>Form</SubType>
     </Compile>

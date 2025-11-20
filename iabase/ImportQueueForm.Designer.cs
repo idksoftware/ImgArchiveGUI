@@ -35,10 +35,10 @@
             pictureBox1 = new PictureBox();
             buttonAddfolders = new Button();
             buttonBulkMetadata = new Button();
-            button2 = new Button();
+            buttonDone = new Button();
             folderBrowserDialog = new FolderBrowserDialog();
             groupBox2 = new GroupBox();
-            button3 = new Button();
+            buttonErrors = new Button();
             buttonWarnings = new Button();
             labelFilesAndFolders = new Label();
             labelStage = new Label();
@@ -108,19 +108,19 @@
             buttonBulkMetadata.UseVisualStyleBackColor = true;
             buttonBulkMetadata.Click += buttonBulkMetadata_Click;
             // 
-            // button2
+            // buttonDone
             // 
-            button2.DialogResult = DialogResult.Cancel;
-            button2.Location = new Point(695, 872);
-            button2.Name = "button2";
-            button2.Size = new Size(124, 43);
-            button2.TabIndex = 19;
-            button2.Text = "Cancal";
-            button2.UseVisualStyleBackColor = true;
+            buttonDone.DialogResult = DialogResult.OK;
+            buttonDone.Location = new Point(695, 872);
+            buttonDone.Name = "buttonDone";
+            buttonDone.Size = new Size(124, 43);
+            buttonDone.TabIndex = 19;
+            buttonDone.Text = "Done";
+            buttonDone.UseVisualStyleBackColor = true;
             // 
             // groupBox2
             // 
-            groupBox2.Controls.Add(button3);
+            groupBox2.Controls.Add(buttonErrors);
             groupBox2.Controls.Add(buttonWarnings);
             groupBox2.Controls.Add(labelFilesAndFolders);
             groupBox2.Controls.Add(labelStage);
@@ -138,15 +138,16 @@
             groupBox2.TabStop = false;
             groupBox2.Text = "Import Queue";
             // 
-            // button3
+            // buttonErrors
             // 
-            button3.Location = new Point(416, 658);
-            button3.Name = "button3";
-            button3.Size = new Size(163, 43);
-            button3.TabIndex = 24;
-            button3.Text = "Errors";
-            button3.UseVisualStyleBackColor = true;
-            button3.Visible = false;
+            buttonErrors.Location = new Point(416, 658);
+            buttonErrors.Name = "buttonErrors";
+            buttonErrors.Size = new Size(163, 43);
+            buttonErrors.TabIndex = 24;
+            buttonErrors.Text = "Errors";
+            buttonErrors.UseVisualStyleBackColor = true;
+            buttonErrors.Visible = false;
+            buttonErrors.Click += buttonErrors_Click;
             // 
             // buttonWarnings
             // 
@@ -285,7 +286,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(846, 928);
             Controls.Add(groupBox2);
-            Controls.Add(button2);
+            Controls.Add(buttonDone);
             Controls.Add(buttonAddfolders);
             Controls.Add(buttonBulkMetadata);
             Controls.Add(label8);
@@ -310,7 +311,7 @@
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.Button buttonBulkMetadata;
         private System.Windows.Forms.Button buttonAddfolders;
-        private System.Windows.Forms.Button button2;
+        private System.Windows.Forms.Button buttonDone;
         private System.Windows.Forms.FolderBrowserDialog folderBrowserDialog;
         private System.Windows.Forms.GroupBox groupBox2;
         private System.Windows.Forms.Label label2;
@@ -327,7 +328,7 @@
         private System.Windows.Forms.Label labelOutput;
         private System.Windows.Forms.Label labelStage;
         private System.Windows.Forms.Label labelFilesAndFolders;
-        private System.Windows.Forms.Button button3;
+        private System.Windows.Forms.Button buttonErrors;
         private System.Windows.Forms.Button buttonWarnings;
         private ColumnHeader columnHeaderStatus;
     }

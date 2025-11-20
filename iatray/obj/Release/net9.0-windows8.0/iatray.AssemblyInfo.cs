@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("iatray")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3adbde94a0dc2e1900e9dee0d0f70e90596d4a45")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+03e16ea701a7200f27ede13ff7248a0fb5dbbfc6")]
 [assembly: System.Reflection.AssemblyProductAttribute("iatray")]
 [assembly: System.Reflection.AssemblyTitleAttribute("iatray")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

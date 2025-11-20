@@ -9,11 +9,16 @@
     <ApplicationIcon>ImgArchive.ico</ApplicationIcon>
   </PropertyGroup>
 
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <Optimize>False</Optimize>
+  </PropertyGroup>
+
   <ItemGroup>
     <Content Include="ImgArchive.ico" />
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\iabase\iabase.csproj" />
     <ProjectReference Include="..\iaforms\iaforms.csproj" />
   </ItemGroup>
 

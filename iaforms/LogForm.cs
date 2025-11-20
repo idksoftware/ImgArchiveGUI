@@ -13,7 +13,7 @@ namespace iaforms
 {
     public partial class LogForm : Form
     {
-        ImageLogs m_imageLogs;
+        ImageLog m_imageLog;
 
         public delegate void ProgressEventHandler();
         public static ProgressEventHandler ProgressChanged;
@@ -24,15 +24,18 @@ namespace iaforms
 
         String m_path;
         string m_file;
+        private string m_userPath;
 
         enum Event
         {
             ERROR = 1,
-		    ADDED,
-		    CHECKOUT,
-		    CHECKIN,
-		    UNCHECKOUT,
-		    EXPORT
+            ADDED,
+            CHECKOUT,
+            CHECKIN,
+            UNCHECKOUT,
+            DELETED,
+            UNDELETED,
+            EXPORT
         };
 
         static string EventString(Event evt)
@@ -44,12 +47,14 @@ namespace iaforms
                 case Event.CHECKOUT: return "Checked-out";
                 case Event.CHECKIN: return "Checked-in";
                 case Event.UNCHECKOUT: return "Unchecked-out";
+                case Event.DELETED: return "Deleted";
+                case Event.UNDELETED: return "Undeleted";
                 case Event.EXPORT: return "Exportsd";
             }
             return "Error";
         }
 
-        private static Event EventEnum(string evt)
+        static Event EventEnum(string evt)
         {
             if (evt.Equals("error", StringComparison.OrdinalIgnoreCase)) {
                 return Event.ERROR;
@@ -66,18 +71,64 @@ namespace iaforms
             else if (evt.Equals("unchecked-out", StringComparison.OrdinalIgnoreCase)) {
                 return Event.UNCHECKOUT;
             }
+            else if (evt.Equals("Deleted", StringComparison.OrdinalIgnoreCase))
+            {
+                return Event.DELETED;
+            }
+            else if (evt.Equals("Undeleted", StringComparison.OrdinalIgnoreCase))
+            {
+                return Event.UNDELETED;
+            }
             else if (evt.Equals("exportsd", StringComparison.OrdinalIgnoreCase)) {
                 return Event.EXPORT;
             }
-
+            
             return Event.ERROR;
         }
+
+
+        public LogForm(String p, string f, string e, string w, string u)
+        {
+            m_exePath = e;
+            m_workingPath = w;
+            m_path = p;
+            m_file = f;
+            m_userPath = u;
+
+            InitializeComponent();
+            this.labelDate.Text = m_path;
+            this.labelImageName.Text = m_file;
+            //m_imageLogs = new ImageLogs();
+            // Usering iavault   ProgressData();
+            string logPath = m_userPath;
+            logPath += "/.imga/hst/";
+            string year = m_path.Substring(0, 4);
+            logPath += year + "\\" + m_path + "\\" + m_file + ".hst";
+            LoadItems(logPath);
+            AddItems();
+        }
+
+        void LoadItems(string path)
+        {
+            //char[] delims = new[] { '\r', '\n' };
+            //string[] strings = m_output.Split(delims, StringSplitOptions.RemoveEmptyEntries);
+            /*
+            XMLLogReader xmlLogReader = new XMLLogReader(m_output);
+            xmlLogReader.Process();
+            m_imageLogs = xmlLogReader.ImageLogs;
+            */
+            CSVLogFileReader reader = new CSVLogFileReader();
+            reader.read(path);
+            m_imageLog = reader.getImageLog();
+        }
+
+        // These are the BMP Numbers 
         private int Event2BMP(Event evt)
         {
             switch (evt)
             {
                 case Event.ERROR: return 5;
-                case Event.ADDED: return 9;
+                case Event.ADDED: return 0;
                 case Event.CHECKOUT: return 1;
                 case Event.CHECKIN: return 2;
                 case Event.UNCHECKOUT: return 3;
@@ -85,47 +136,21 @@ namespace iaforms
             }
             return 5;
         }
-
-        public LogForm(String p, string f, string e, string w)
-        {
-            m_exePath = e;
-            m_workingPath = w;
-            m_path = p;
-            m_file = f;
-            InitializeComponent();
-            //his.labelDate.Text = m_path;
-            this.labelImageName.Text = m_file;
-            m_imageLogs = new ImageLogs();
-            ProgressData();
-            LoadItems();
-            AddItems();
-        }
-
-        void LoadItems()
-        {
-            //char[] delims = new[] { '\r', '\n' };
-            //string[] strings = m_output.Split(delims, StringSplitOptions.RemoveEmptyEntries);
-            XMLLogReader xmlLogReader = new XMLLogReader(m_output);
-            xmlLogReader.Process();
-            m_imageLogs = xmlLogReader.ImageLogs;
-            
-        }
-
         public void AddItems()
         {
             int itemNumber = 1;
-            int count = m_imageLogs.Count;
-            ImageLog imageLog = m_imageLogs[0];
-            foreach (ImageEvent item in imageLog.events)
+            //int count = m_imageLog.Count;
+            //ImageLog imageLog = m_imageLogs[0];
+            foreach (ImageEvent item in m_imageLog.events)
             {
                 ListViewItem lvi = new ListViewItem(itemNumber.ToString());
-                
-                EventEnum(item.evt);
-                lvi.ImageIndex = Event2BMP((Event)EventEnum(item.evt));
+
+                lvi.ImageIndex = Event2BMP((Event)int.Parse(item.evt));
                 lvi.SubItems.Add(item.dateAdded);
                 string verStr = (item.version == 0) ? "Initial" : item.version.ToString();
                 lvi.SubItems.Add(verStr);
-                lvi.SubItems.Add(item.evt);
+                string eventString = EventString((Event)int.Parse(item.evt));
+                lvi.SubItems.Add(eventString);
                 lvi.SubItems.Add(item.comment);
                 eventItems.Items.Add(lvi);
                 itemNumber++;
@@ -163,7 +188,7 @@ namespace iaforms
 
             string fileAddress = m_path + '/' + m_file;
             //launchCommandLine.FilePath = fileAddress;
-            launchCommandLine.Arguments = "log --scope=\"" + fileAddress + "\" --format-type=xml --quiet";
+            launchCommandLine.Arguments = "log --scope=\"" + fileAddress + "\" --format-type=xml";
             Debug.WriteLine("Arguments:" + launchCommandLine.Arguments);
             await launchCommandLine.LaunchCommand();
 

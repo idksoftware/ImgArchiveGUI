@@ -10,6 +10,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 
 namespace iaprop
 {
@@ -19,18 +20,24 @@ namespace iaprop
         string exePath;
         string workPath;
         private string userPath;
+        private string workspacePath;
+        private string picturePath;
         String chkinFilePath;
         IDictionary<string, DateTime> chkinTimes = new Dictionary<string, DateTime>();
-        public MainPropertiesForm(string file, string e, string w, string u)
+        public MainPropertiesForm(string file, string e, string w, string u, string ws, string ps)
         {
+
             exePath = e;
             workPath = w;
-            userPath = u; 
+            workspacePath = ws;
+            picturePath = ps;
+            userPath = u;
+
             InitializeComponent();
             if (file == null || file.Length == 0)
             {
                 m_allowImagesSelection = true;
-                buttonSelectImages.Visible = true;
+                buttonWorkspace.Visible = true;
             }
             List<FileInfo> fileIist = new List<FileInfo>();
             //string box_msg = file;
@@ -45,27 +52,8 @@ namespace iaprop
 
             foreach (FileInfo item in fileIist)
             {
-                ListViewItem lvi = new ListViewItem(item.Name);
-                DateTime lastmodified = item.LastWriteTime;
-                string dateString = lastmodified.ToString("HH:mm MM/dd/yyyy");
-                lvi.ImageIndex = 0;
-                DateTime dt;
-                if (chkinTimes.TryGetValue(item.Name, out dt))
-                {
-                    if (DateTime.Compare(lastmodified, dt) > 0)
-                    {
-                        lvi.ImageIndex = 2;
-                    }
-                    else
-                    {
-                        lvi.ImageIndex = 1;
-                    }
-                }
-                lvi.SubItems.Add(dateString);
-                lvi.SubItems.Add(item.Extension);
-                lvi.SubItems.Add(item.Length.ToString());
-                lvi.SubItems.Add(item.DirectoryName);
-                listViewImportFiles.Items.Add(lvi);
+                addItem(item);
+
             }
         }
         public bool ReadImportListFile(string path, List<FileInfo> fileIist)
@@ -123,23 +111,7 @@ namespace iaprop
         }
         private void buttonProperties_Click(object sender, EventArgs e)
         {
-            ListView.SelectedListViewItemCollection selectedList = listViewImportFiles.SelectedItems;
-
-            foreach (ListViewItem item in selectedList)
-            {
-                string file = item.SubItems[0].Text;
-                string path = item.SubItems[4].Text;
-                //string fullPath = path + "\\.imga\\metadata\\" + file + ".xml";
-                string year = path.Substring(0, 4);
-                string fullPath = userPath;
-                fullPath += "\\Workspace\\";
-                fullPath += year;
-                fullPath += "\\";
-                fullPath += path + "\\" + file;
-               
-                (new PropertiesForm(exePath, workPath, fullPath)).Show();
-                //frm.Show();
-            }
+            selectProperties();
         }
 
         private void buttonImport_Click(object sender, EventArgs e)
@@ -156,28 +128,74 @@ namespace iaprop
 
             address = path.Substring(addressPart.Length + 1, 10);
         }
+
         private void buttonLog_Click(object sender, EventArgs e)
         {
             //XMLLogReader xmlLogReader = new XMLLogReader("C:\\temp\\imga\\test.xml");
-
             //xmlLogReader.Process();
 
             ListView.SelectedListViewItemCollection selectedList = listViewImportFiles.SelectedItems;
 
             foreach (ListViewItem item in selectedList)
             {
-                string address;
-                string file = item.SubItems[0].Text;
-                string path = item.SubItems[4].Text;
 
-                GetAddress(path, out address);
+                string file = item.SubItems[0].Text;
+                string address = item.SubItems[5].Text;
+
+                //GetAddress(path, out address);
                 (new LogForm(address, file, exePath, workPath, userPath)).Show();
                 //frm.S
 
             }
         }
 
-        private void buttonSelectImages_Click(object sender, EventArgs e)
+        private void buttonPictureImages_Click(object sender, EventArgs e)
+        {
+            openPropertiesFileDialog.InitialDirectory = picturePath;
+            SelectImages_Click();
+        }
+
+        private void buttonWorkspaceImages_Click(object sender, EventArgs e)
+        {
+            openPropertiesFileDialog.InitialDirectory = workspacePath;
+            SelectImages_Click();
+        }
+
+        private int GetCheckedImageIndex(CheckedType checkedType)
+        {
+            switch (checkedType)
+            {
+                // Checked out color must repond to the colour in the shell extention i.e. green is checked out.
+                case CheckedType.checkedIn:
+                    return 1;
+                case CheckedType.checkedOut:
+                    return 0;
+                case CheckedType.EditedChkOut:
+                    return 2;
+                case CheckedType.EditedChkIn:
+                    return 2;
+            }
+            return 0;
+        }
+
+        private string GetCheckedImageStatus(CheckedType checkedType)
+        {
+            switch (checkedType)
+            {
+                // Checked out color must repond to the colour in the shell extention i.e. green is checked out.
+                case CheckedType.checkedIn:
+                    return "Checked-In";
+                case CheckedType.checkedOut:
+                    return "Checked-Out";
+                case CheckedType.EditedChkOut:
+                    return "Edited Chk-Out";
+                case CheckedType.EditedChkIn:
+                    return "Edited Chk-In";
+            }
+            return "Unknown";
+        }
+
+        private void SelectImages_Click()
         {
             if (openPropertiesFileDialog.ShowDialog() == DialogResult.OK)
             {
@@ -190,31 +208,144 @@ namespace iaprop
                 {
                     Debug.WriteLine(file);
                     FileInfo item = new FileInfo(file);
-                    ListViewItem lvi = new ListViewItem(item.Name);
-                    DateTime lastmodified = item.LastWriteTime;
-                    string dateString = lastmodified.ToString("HH:mm MM/dd/yyyy");
-                    lvi.ImageIndex = 0;
-                    DateTime dt;
-                    if (chkinTimes.TryGetValue(item.Name, out dt))
-                    {
-                        if (DateTime.Compare(lastmodified, dt) > 0)
-                        {
-                            lvi.ImageIndex = 2;
-                        }
-                        else
-                        {
-                            lvi.ImageIndex = 1;
-                        }
-                    }
-                    lvi.SubItems.Add(dateString);
-                    lvi.SubItems.Add(item.Extension);
-                    lvi.SubItems.Add(item.Length.ToString());
-                    DirectoryInfo dir = new DirectoryInfo(item.DirectoryName);
-                    lvi.SubItems.Add(dir.Name);
-                    listViewImportFiles.Items.Add(lvi);
+                    addItem(item);
+
                 }
 
             }
+        }
+
+        private void addItem(FileInfo item)
+        {
+            ListViewItem lvi = new ListViewItem(item.Name);
+            DateTime lastmodified = item.LastWriteTime;
+            string dateString = lastmodified.ToString("HH:mm MM/dd/yyyy");
+            DirectoryInfo dir = new DirectoryInfo(item.DirectoryName);
+            CheckStatusObject.read(dir.Name, workspacePath);
+
+
+            lvi.ImageIndex = GetCheckedImageIndex(CheckStatusObject.findIsCheckout(dir.Name, item.Name));
+            lvi.SubItems.Add(GetCheckedImageStatus(CheckStatusObject.findIsCheckout(dir.Name, item.Name)));
+            lvi.SubItems.Add(dateString);
+            lvi.SubItems.Add(item.Extension);
+            lvi.SubItems.Add(item.Length.ToString());
+            lvi.SubItems.Add(dir.Name);
+            lvi.SubItems.Add(item.FullName);
+            listViewImportFiles.Items.Add(lvi);
+        }
+
+        private void toolStripMenuItemProp_Click(object sender, EventArgs e)
+        {
+            selectProperties();
+        }
+
+        private async void toolStripMenuItemCheckin_Click(object sender, EventArgs e)
+        {
+            List<string> files = new List<string>();
+            ListView.SelectedListViewItemCollection selectedList = listViewImportFiles.SelectedItems;
+
+            foreach (ListViewItem item in selectedList)
+            {
+                string fullpath;
+                if (item.SubItems.Count == 7)
+                {
+                    string file = item.SubItems[0].Text;
+                    string path = item.SubItems[5].Text;
+                    fullpath = item.SubItems[6].Text;
+                }
+                else
+                {
+                    return;
+                }
+                files.Add(fullpath);
+                //frm.Show();
+            }
+
+            //(new CheckoutProgressForm(files, exePath, workPath)).Show();
+            var progressForm = new CheckinProgressForm(files, exePath, workPath);
+
+#pragma warning disable WFO5002 // Type is for evaluation purposes only and is subject to change or removal in future updates. Suppress this diagnostic to proceed.
+            var progressFormTask = progressForm.ShowDialogAsync();
+#pragma warning restore WFO5002 // Type is for evaluation purposes only and is subject to change or removal in future updates. Suppress this diagnostic to proceed.
+
+            var data = await progressForm.ProgressData();
+
+            await progressFormTask;
+        }
+
+        private async void toolStripMenuItemCheckout_Click(object sender, EventArgs e)
+        {
+            List<string> files = new List<string>();
+            ListView.SelectedListViewItemCollection selectedList = listViewImportFiles.SelectedItems;
+
+            foreach (ListViewItem item in selectedList)
+            {
+                string fullpath;
+                if (item.SubItems.Count == 7)
+                {
+                    string file = item.SubItems[0].Text;
+                    string path = item.SubItems[5].Text;
+                    fullpath = item.SubItems[6].Text;
+                }
+                else
+                {
+                    return;
+                }
+                files.Add(fullpath);
+                //frm.Show();
+            }
+
+            //(new CheckoutProgressForm(files, exePath, workPath)).Show();
+            var progressForm = new CheckoutProgressForm(files, exePath, workPath);
+
+#pragma warning disable WFO5002 // Type is for evaluation purposes only and is subject to change or removal in future updates. Suppress this diagnostic to proceed.
+            var progressFormTask = progressForm.ShowDialogAsync();
+#pragma warning restore WFO5002 // Type is for evaluation purposes only and is subject to change or removal in future updates. Suppress this diagnostic to proceed.
+
+            var data = await progressForm.ProgressData();
+
+            await progressFormTask;
+        }
+
+        private void selectProperties()
+        {
+            ListView.SelectedListViewItemCollection selectedList = listViewImportFiles.SelectedItems;
+
+            foreach (ListViewItem item in selectedList)
+            {
+                string fullpath;
+                if (item.SubItems.Count == 7)
+                {
+                    string file = item.SubItems[0].Text;
+                    string path = item.SubItems[5].Text;
+                    fullpath = item.SubItems[6].Text;
+                }
+                else
+                {
+                    return;
+                }
+                (new PropertiesForm(exePath, workPath, fullpath, workspacePath, userPath)).Show();
+                //frm.Show();
+            }
+        }
+
+    }
+    internal static class DialogExt
+    {
+        public static async Task<DialogResult> ShowDialogAsync(this CheckoutProgressForm @this)
+        {
+            await Task.Yield();
+            if (@this.IsDisposed)
+                return DialogResult.OK;
+            return @this.ShowDialog();
+        }
+
+        public static async Task<DialogResult> ShowDialogAsync(this CheckinProgressForm @this)
+        {
+            await Task.Yield();
+            if (@this.IsDisposed)
+                return DialogResult.OK;
+            return @this.ShowDialog();
         }
     }
 }

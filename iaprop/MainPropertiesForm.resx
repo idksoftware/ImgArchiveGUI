@@ -117,6 +117,9 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <metadata name="contextMenuStripPropListBox.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>473, 17</value>
+  </metadata>
   <metadata name="imageListStatus.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>17, 17</value>
   </metadata>
@@ -125,7 +128,7 @@
         AAEAAAD/////AQAAAAAAAAAMAgAAAEZTeXN0ZW0uV2luZG93cy5Gb3JtcywgQ3VsdHVyZT1uZXV0cmFs
         LCBQdWJsaWNLZXlUb2tlbj1iNzdhNWM1NjE5MzRlMDg5BQEAAAAmU3lzdGVtLldpbmRvd3MuRm9ybXMu
         SW1hZ2VMaXN0U3RyZWFtZXIBAAAABERhdGEHAgIAAAAJAwAAAA8DAAAA5goAAAJNU0Z0AUkBTAIBAQMB
-        AAEgAQABIAEAARABAAEQAQAE/wEJAQAI/wFCAU0BNgEEBgABNgEEAgABKAMAAUADAAEQAwABAQEAAQgG
+        AAGIAQABiAEAARABAAEQAQAE/wEJAQAI/wFCAU0BNgEEBgABNgEEAgABKAMAAUADAAEQAwABAQEAAQgG
         AAEEGAABgAIAAYADAAKAAQABgAMAAYABAAGAAQACgAIAA8ABAAHAAdwBwAEAAfABygGmAQABMwUAATMB
         AAEzAQABMwEAAjMCAAMWAQADHAEAAyIBAAMpAQADVQEAA00BAANCAQADOQEAAYABfAH/AQACUAH/AQAB
         kwEAAdYBAAH/AewBzAEAAcYB1gHvAQAB1gLnAQABkAGpAa0CAAH/ATMDAAFmAwABmQMAAcwCAAEzAwAC
@@ -178,7 +181,7 @@
   <data name="pictureBox1.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        wAAADsABataJCQAAAPdJREFUWEftk0EOwzAIBPOn3iv1kIf3NX1GKh9ckRFgILZ6yUhWioFd7KTbdnMz
+        vAAADrwBlbxySQAAAPdJREFUWEftk0EOwzAIBPOn3iv1kIf3NX1GKh9ckRFgILZ6yUhWioFd7KTbdnMz
         4P18HFysWc5M4/31yevMGqCZpweYbX55AH4Lo5h7Wt5FK6aIFTPXTq/pmVjFlgFzMu7Xz7yLVsw9L5aG
         8jc1TbRi7nkxT81aF6vYMmMsn22l/gXWxNHY2uuD9NwSpIE8uTbcEvoA8sQcgj3T4PXy+pe+AktY3kD4
         I8ziidLcqy3jidLcqy0xEqT5qD4FhaOLOiWiYjSP9ISICtE82ueSEaF5plclK0DzbP+JigDNs/0/qs00
@@ -188,7 +191,7 @@
   <data name="pictureBox1.InitialImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        wAAADsABataJCQAAAPdJREFUWEftk0EOwzAIBPOn3iv1kIf3NX1GKh9ckRFgILZ6yUhWioFd7KTbdnMz
+        vAAADrwBlbxySQAAAPdJREFUWEftk0EOwzAIBPOn3iv1kIf3NX1GKh9ckRFgILZ6yUhWioFd7KTbdnMz
         4P18HFysWc5M4/31yevMGqCZpweYbX55AH4Lo5h7Wt5FK6aIFTPXTq/pmVjFlgFzMu7Xz7yLVsw9L5aG
         8jc1TbRi7nkxT81aF6vYMmMsn22l/gXWxNHY2uuD9NwSpIE8uTbcEvoA8sQcgj3T4PXy+pe+AktY3kD4
         I8ziidLcqy3jidLcqy0xEqT5qD4FhaOLOiWiYjSP9ISICtE82ueSEaF5plclK0DzbP+JigDNs/0/qs00

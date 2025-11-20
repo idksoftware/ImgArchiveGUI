@@ -8,6 +8,16 @@ namespace iaforms
     
     // add --source-path="Z:\Pictures/Photos/LightRoom backup/temp/DCIM/100D3200" --events
     // C:\development\sia\SimpleArchive\Release
+    public abstract class LaunchHandler
+    {
+        string m_output;
+        LaunchHandler(string output)
+        {
+            m_output = output;
+        }
+        public abstract string Parse();
+
+    }
     public class LaunchCommandLine
     {
         string m_exename = "iavault.exe";
@@ -21,9 +31,9 @@ namespace iaforms
         public enum ExitCode
         {
             Success = 0,
-            Warnings = -1,
-            Errors = -2,
-            Fatal = -3
+            Warnings = 1,
+            Errors = 2,
+            Fatal = 3
         };
 
         private static int elapsedTime;
@@ -114,13 +124,8 @@ namespace iaforms
             }
         }
 
-        public string Output
-        {
-            get
-            {
-                return output;
-            }
-        }
+        public string Output { get => output; }
+           
 
         public int ElapsedTime
         {
@@ -159,7 +164,10 @@ namespace iaforms
         {
             exitCode = (ExitCode)ec;
         }
-        
+
+        private void processReturnCode(string output, LaunchHandler handler)
+        {
+        }
         private void processReturnCode(string output)
         {
             char[] delims = new[] { '\r', '\n' };
