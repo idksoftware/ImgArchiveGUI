@@ -368,7 +368,7 @@ namespace iaadmingui
 
         private async void GetProperties()
         {
-            IDK.Gui.LaunchAdmin launchCommand = IDK.Gui.LaunchAdmin.Instance;
+            iawizardlib.LaunchAdmin launchCommand = iawizardlib.LaunchAdmin.Instance;
             launchCommand.ExePath = UpdateChanges.ExePath;
             launchCommand.Path = UpdateChanges.WorkingPath;
             switch (level)
@@ -388,7 +388,7 @@ namespace iaadmingui
 
             await launchCommand.LaunchCommand();
             string output = launchCommand.Output;
-            if (launchCommand.ProcessExitCode == IDK.Gui.LaunchAdmin.ExitCode.Fatal)
+            if (launchCommand.ProcessExitCode == iawizardlib.LaunchAdmin.ExitCode.Fatal)
             {
                 string box_msg = output;
 
@@ -409,7 +409,7 @@ namespace iaadmingui
 
         private async void updateProperty(string prop, string value)
         {
-            IDK.Gui.LaunchAdmin launchCommand = IDK.Gui.LaunchAdmin.Instance;
+            iawizardlib.LaunchAdmin launchCommand = iawizardlib.LaunchAdmin.Instance;
             launchCommand.ExePath = UpdateChanges.ExePath;
             launchCommand.Path = UpdateChanges.WorkingPath;
             launchCommand.Arguments = "template --level=current --set " + prop + "=\"" + value + "\" --format-type=xml --silent";
@@ -417,7 +417,7 @@ namespace iaadmingui
 
             await launchCommand.LaunchCommand();
             string output = launchCommand.Output;
-            if (launchCommand.ProcessExitCode == IDK.Gui.LaunchAdmin.ExitCode.Fatal)
+            if (launchCommand.ProcessExitCode == iawizardlib.LaunchAdmin.ExitCode.Fatal)
             {
                 string box_msg = output;
 

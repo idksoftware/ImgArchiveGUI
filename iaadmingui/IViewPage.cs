@@ -24,7 +24,7 @@ namespace iaadmingui
         public string Output {  get { return m_output; } }
         public async void UpdateArchive(string arg)
         {
-            IDK.Gui.LaunchAdmin launchCommand = IDK.Gui.LaunchAdmin.Instance;
+            iawizardlib.LaunchAdmin launchCommand = iawizardlib.LaunchAdmin.Instance;
             launchCommand.Arguments = arg;
             launchCommand.ExePath = UpdateChanges.ExePath;
             launchCommand.Path = UpdateChanges.WorkingPath;
@@ -32,20 +32,20 @@ namespace iaadmingui
 
             await launchCommand.LaunchCommand();
             string output = launchCommand.Output;
-            IDK.Gui.LaunchAdmin.ExitCode exitCode = launchCommand.ProcessExitCode;
+            iawizardlib.LaunchAdmin.ExitCode exitCode = launchCommand.ProcessExitCode;
             string exitText = "Ok";
             bool fatal = false;
             switch (exitCode)
             {
-                case IDK.Gui.LaunchAdmin.ExitCode.Success:
+                case iawizardlib.LaunchAdmin.ExitCode.Success:
                     return;
-                case IDK.Gui.LaunchAdmin.ExitCode.Warnings:
+                case iawizardlib.LaunchAdmin.ExitCode.Warnings:
                     exitText = "Command returned Warning";
                     break;
-                case IDK.Gui.LaunchAdmin.ExitCode.Errors:
+                case iawizardlib.LaunchAdmin.ExitCode.Errors:
                     exitText = "Command returned Errors";
                     break;
-                case IDK.Gui.LaunchAdmin.ExitCode.Fatal:
+                case iawizardlib.LaunchAdmin.ExitCode.Fatal:
                     exitText = "Command returned Fatal";
                     fatal = true;
                     break;
@@ -72,7 +72,7 @@ namespace iaadmingui
 
         public async void PropertiesCommand(String args)
         {
-            IDK.Gui.LaunchAdmin launchCommand = IDK.Gui.LaunchAdmin.Instance;
+            iawizardlib.LaunchAdmin launchCommand = iawizardlib.LaunchAdmin.Instance;
             launchCommand.ExePath = UpdateChanges.ExePath;
             launchCommand.Path = UpdateChanges.WorkingPath;
             launchCommand.Arguments = args;
@@ -80,7 +80,7 @@ namespace iaadmingui
 
             await launchCommand.LaunchCommand();
             m_output = launchCommand.Output;
-            if (launchCommand.ProcessExitCode == IDK.Gui.LaunchAdmin.ExitCode.Fatal)
+            if (launchCommand.ProcessExitCode == iawizardlib.LaunchAdmin.ExitCode.Fatal)
             {
                 string box_msg = m_output;
 

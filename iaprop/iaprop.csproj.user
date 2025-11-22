@@ -7,8 +7,5 @@
     <Compile Update="MainPropertiesForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="New folder\LogForm.cs">
-      <SubType>Form</SubType>
-    </Compile>
   </ItemGroup>
 </Project>

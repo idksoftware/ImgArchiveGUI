@@ -59,7 +59,7 @@ namespace iaadmingui
         }
         private async void GetProperties()
         {
-            IDK.Gui.LaunchAdmin launchCommand = IDK.Gui.LaunchAdmin.Instance;
+            iawizardlib.LaunchAdmin launchCommand = iawizardlib.LaunchAdmin.Instance;
             launchCommand.ExePath = UpdateChanges.ExePath;
             launchCommand.Path = UpdateChanges.WorkingPath;
             launchCommand.Arguments = "show --silent --allowed=all --format-type=xml";
@@ -67,7 +67,7 @@ namespace iaadmingui
 
             await launchCommand.LaunchCommand();
             string output = launchCommand.Output;
-            if (launchCommand.ProcessExitCode == IDK.Gui.LaunchAdmin.ExitCode.Fatal)
+            if (launchCommand.ProcessExitCode == iawizardlib.LaunchAdmin.ExitCode.Fatal)
             {
                 string box_msg = output;
 
@@ -233,7 +233,7 @@ namespace iaadmingui
             string arguments = "allow --add=\"" + lvi.SubItems[1].Text + ',' + lvi.SubItems[2].Text + ',' + lvi.SubItems[3].Text + ',' + lvi.SubItems[4].Text + "\""
                                                             + " --format-type=xml";
 
-            IDK.Gui.LaunchAdmin launchCommand = IDK.Gui.LaunchAdmin.Instance;
+            iawizardlib.LaunchAdmin launchCommand = iawizardlib.LaunchAdmin.Instance;
             launchCommand.ExePath = UpdateChanges.ExePath;
             launchCommand.Path = UpdateChanges.WorkingPath;
             launchCommand.Arguments = arguments;
@@ -241,7 +241,7 @@ namespace iaadmingui
 
             await launchCommand.LaunchCommand();
             string output = launchCommand.Output;
-            if (launchCommand.ProcessExitCode == IDK.Gui.LaunchAdmin.ExitCode.Fatal)
+            if (launchCommand.ProcessExitCode == iawizardlib.LaunchAdmin.ExitCode.Fatal)
             {
                 string box_msg = output;
 
@@ -260,7 +260,7 @@ namespace iaadmingui
             string arguments = "allow --edit=" + lvi.SubItems[1].Text + ',' + lvi.SubItems[2].Text + ',' + lvi.SubItems[3].Text + ',' + lvi.SubItems[4].Text
                                                             + " --format-type=xml";
 
-            IDK.Gui.LaunchAdmin launchCommand = IDK.Gui.LaunchAdmin.Instance;
+            iawizardlib.LaunchAdmin launchCommand = iawizardlib.LaunchAdmin.Instance;
             launchCommand.ExePath = UpdateChanges.ExePath;
             launchCommand.Path = UpdateChanges.WorkingPath;
             launchCommand.Arguments = arguments;
@@ -268,7 +268,7 @@ namespace iaadmingui
 
             await launchCommand.LaunchCommand();
             string output = launchCommand.Output;
-            if (launchCommand.ProcessExitCode == IDK.Gui.LaunchAdmin.ExitCode.Fatal)
+            if (launchCommand.ProcessExitCode == iawizardlib.LaunchAdmin.ExitCode.Fatal)
             {
                 string box_msg = output;
 
@@ -288,7 +288,7 @@ namespace iaadmingui
 
 
 
-            IDK.Gui.LaunchAdmin launchCommand = IDK.Gui.LaunchAdmin.Instance;
+            iawizardlib.LaunchAdmin launchCommand = iawizardlib.LaunchAdmin.Instance;
             launchCommand.ExePath = UpdateChanges.ExePath;
             launchCommand.Path = UpdateChanges.WorkingPath;
             launchCommand.Arguments = arguments;
@@ -296,7 +296,7 @@ namespace iaadmingui
 
             await launchCommand.LaunchCommand();
             string output = launchCommand.Output;
-            if (launchCommand.ProcessExitCode == IDK.Gui.LaunchAdmin.ExitCode.Fatal)
+            if (launchCommand.ProcessExitCode == iawizardlib.LaunchAdmin.ExitCode.Fatal)
             {
                 string box_msg = output;
                 string box_title = "ImgArchive Error";

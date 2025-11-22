@@ -10,7 +10,7 @@ using System.Windows.Forms;
 using System.Diagnostics;
 using System.IO;
 using iaforms;
-using IDK.Gui;
+using iawizardlib;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Button;
 
 
@@ -142,8 +142,9 @@ namespace iaadmingui
                         "ImgArchive", MessageBoxButtons.OK, MessageBoxIcon.Stop);
                 return;
             }
-            
-            WizardForm form = new WizardForm();
+
+
+            iawizardlib.WizardForm form = new iawizardlib.WizardForm();
             form.ExePath = exePath;
             form.WorkingPath = workPath;
             form.Show();
