@@ -172,6 +172,9 @@ namespace iawizardlib
             folderBrowser = new FolderBrowserDialog();
             timerProcess = new System.Windows.Forms.Timer(components);
             ImgArchiveWizard = new Wizard();
+            wpFinish = new WizardPage();
+            infoContainerOptionsPage = new InfoContainer();
+            label9 = new Label();
             wpApply = new WizardPage();
             buttonApply = new Button();
             groupBox5 = new GroupBox();
@@ -194,9 +197,6 @@ namespace iawizardlib
             label16 = new Label();
             groupBox4 = new GroupBox();
             header7 = new Header();
-            wpFinish = new WizardPage();
-            infoContainerOptionsPage = new InfoContainer();
-            label9 = new Label();
             wpUserSpace = new WizardPage();
             checkBoxEnableAutoCheckout = new CheckBox();
             checkBoxWorkspaceOn = new CheckBox();
@@ -272,11 +272,11 @@ namespace iawizardlib
             label25 = new Label();
             header9 = new Header();
             ImgArchiveWizard.SuspendLayout();
+            wpFinish.SuspendLayout();
+            infoContainerOptionsPage.SuspendLayout();
             wpApply.SuspendLayout();
             groupBox5.SuspendLayout();
             groupBox3.SuspendLayout();
-            wpFinish.SuspendLayout();
-            infoContainerOptionsPage.SuspendLayout();
             wpUserSpace.SuspendLayout();
             wpDerivativeBackups.SuspendLayout();
             wpMasterBackups.SuspendLayout();
@@ -297,12 +297,12 @@ namespace iawizardlib
             // 
             // ImgArchiveWizard
             // 
+            ImgArchiveWizard.Controls.Add(WelcomePage);
             ImgArchiveWizard.Controls.Add(wpFinish);
             ImgArchiveWizard.Controls.Add(wpApply);
             ImgArchiveWizard.Controls.Add(wpUserSpace);
             ImgArchiveWizard.Controls.Add(wpDerivativeBackups);
             ImgArchiveWizard.Controls.Add(wpMasterBackups);
-            ImgArchiveWizard.Controls.Add(WelcomePage);
             ImgArchiveWizard.Controls.Add(wpSummary);
             ImgArchiveWizard.Controls.Add(FMMRegistration);
             ImgArchiveWizard.Dock = DockStyle.Fill;
@@ -314,6 +314,38 @@ namespace iawizardlib
             ImgArchiveWizard.TabIndex = 0;
             ImgArchiveWizard.CloseFromCancel += wizard1_CloseFromCancel;
             ImgArchiveWizard.Load += ImgArchiveWizard_Load;
+            // 
+            // wpFinish
+            // 
+            wpFinish.Controls.Add(infoContainerOptionsPage);
+            wpFinish.Dock = DockStyle.Fill;
+            wpFinish.IsFinishPage = false;
+            wpFinish.Location = new Point(0, 0);
+            wpFinish.Name = "wpFinish";
+            wpFinish.Size = new Size(803, 537);
+            wpFinish.TabIndex = 8;
+            // 
+            // infoContainerOptionsPage
+            // 
+            infoContainerOptionsPage.BackColor = Color.White;
+            infoContainerOptionsPage.Controls.Add(label9);
+            infoContainerOptionsPage.Dock = DockStyle.Fill;
+            infoContainerOptionsPage.Image = (Image)resources.GetObject("infoContainerOptionsPage.Image");
+            infoContainerOptionsPage.Location = new Point(0, 0);
+            infoContainerOptionsPage.Name = "infoContainerOptionsPage";
+            infoContainerOptionsPage.PageTitle = "This Completes  Setup wizard";
+            infoContainerOptionsPage.Size = new Size(803, 537);
+            infoContainerOptionsPage.TabIndex = 0;
+            infoContainerOptionsPage.Load += FinalPage_Load;
+            // 
+            // label9
+            // 
+            label9.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            label9.FlatStyle = FlatStyle.System;
+            label9.Location = new Point(166, 181);
+            label9.Name = "label9";
+            label9.Size = new Size(598, 112);
+            label9.TabIndex = 12;
             // 
             // wpApply
             // 
@@ -557,38 +589,6 @@ namespace iawizardlib
             header7.Size = new Size(803, 99);
             header7.TabIndex = 41;
             header7.Title = "Summary";
-            // 
-            // wpFinish
-            // 
-            wpFinish.Controls.Add(infoContainerOptionsPage);
-            wpFinish.Dock = DockStyle.Fill;
-            wpFinish.IsFinishPage = false;
-            wpFinish.Location = new Point(0, 0);
-            wpFinish.Name = "wpFinish";
-            wpFinish.Size = new Size(803, 537);
-            wpFinish.TabIndex = 8;
-            // 
-            // infoContainerOptionsPage
-            // 
-            infoContainerOptionsPage.BackColor = Color.White;
-            infoContainerOptionsPage.Controls.Add(label9);
-            infoContainerOptionsPage.Dock = DockStyle.Fill;
-            infoContainerOptionsPage.Image = (Image)resources.GetObject("infoContainerOptionsPage.Image");
-            infoContainerOptionsPage.Location = new Point(0, 0);
-            infoContainerOptionsPage.Name = "infoContainerOptionsPage";
-            infoContainerOptionsPage.PageTitle = "This Completes  Setup wizard";
-            infoContainerOptionsPage.Size = new Size(803, 537);
-            infoContainerOptionsPage.TabIndex = 0;
-            infoContainerOptionsPage.Load += FinalPage_Load;
-            // 
-            // label9
-            // 
-            label9.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            label9.FlatStyle = FlatStyle.System;
-            label9.Location = new Point(166, 181);
-            label9.Name = "label9";
-            label9.Size = new Size(598, 112);
-            label9.TabIndex = 12;
             // 
             // wpUserSpace
             // 
@@ -1358,13 +1358,13 @@ namespace iawizardlib
             Text = "ImgArchive 1.0 - Setup Wizard";
             Load += Form1_Load;
             ImgArchiveWizard.ResumeLayout(false);
+            wpFinish.ResumeLayout(false);
+            infoContainerOptionsPage.ResumeLayout(false);
             wpApply.ResumeLayout(false);
             groupBox5.ResumeLayout(false);
             groupBox5.PerformLayout();
             groupBox3.ResumeLayout(false);
             groupBox3.PerformLayout();
-            wpFinish.ResumeLayout(false);
-            infoContainerOptionsPage.ResumeLayout(false);
             wpUserSpace.ResumeLayout(false);
             wpUserSpace.PerformLayout();
             wpDerivativeBackups.ResumeLayout(false);
