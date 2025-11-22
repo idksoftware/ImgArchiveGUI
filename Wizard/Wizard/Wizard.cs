@@ -184,8 +184,7 @@ namespace IDK.Gui.Wizard
 		/// Gets/Sets the activePage in the wizard
 		/// </summary>
 		[Category("Wizard")]
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-        internal int PageIndex
+		internal int PageIndex
 		{
 			get
 			{

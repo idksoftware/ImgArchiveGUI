@@ -18,7 +18,8 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\iaforms\iaforms.csproj" />
-    <ProjectReference Include="..\Wizard\Wizard.csproj" />
+    <ProjectReference Include="..\iawizardlib\iawizardlib.csproj" />
+    <ProjectReference Include="..\wizard\wizard.csproj" />
     <PackageReference Include="Microsoft.CSharp" Version="4.7.0" />
     <PackageReference Include="System.Data.DataSetExtensions" Version="4.5.0" />
   </ItemGroup>

@@ -41,45 +41,42 @@ namespace IDK.Gui.Wizard
 			base.Dispose( disposing );
 		}
 
-		#region Designer generated code
-		/// <summary>
-		/// Required method for Designer support - do not modify
-		/// the contents of this method with the code editor.
-		/// </summary>
-		private void InitializeComponent()
-		{
-			this.lblDescription = new System.Windows.Forms.Label();
-			this.SuspendLayout();
-			// 
-			// lblDescription
-			// 
-			this.lblDescription.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-				| System.Windows.Forms.AnchorStyles.Left) 
-				| System.Windows.Forms.AnchorStyles.Right)));
-			this.lblDescription.FlatStyle = System.Windows.Forms.FlatStyle.System;
-			this.lblDescription.Font = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((System.Byte)(0)));
-			this.lblDescription.Location = new System.Drawing.Point(172, 56);
-			this.lblDescription.Name = "lblDescription";
-			this.lblDescription.Size = new System.Drawing.Size(304, 328);
-			this.lblDescription.TabIndex = 8;
-			this.lblDescription.Text = "This wizard enables you to...";
-			// 
-			// InfoPage
-			// 
-			this.Controls.Add(this.lblDescription);
-			this.Name = "InfoPage";
-			this.Controls.SetChildIndex(this.lblDescription, 0);
-			this.ResumeLayout(false);
+        #region Designer generated code
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            lblDescription = new Label();
+            SuspendLayout();
+            // 
+            // lblDescription
+            // 
+            lblDescription.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            lblDescription.FlatStyle = FlatStyle.System;
+            lblDescription.Font = new Font("Tahoma", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblDescription.Location = new Point(216, 132);
+            lblDescription.Name = "lblDescription";
+            lblDescription.Size = new Size(260, 328);
+            lblDescription.TabIndex = 8;
+            lblDescription.Text = "This wizard enables you to...";
+            // 
+            // InfoPage
+            // 
+            Controls.Add(lblDescription);
+            Name = "InfoPage";
+            Controls.SetChildIndex(lblDescription, 0);
+            ResumeLayout(false);
 
-		}
-		#endregion
+        }
+        #endregion
 
-		/// <summary>
-		/// Gets/Sets the text on the info page
-		/// </summary>
-		[Category("Appearance")]
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-        public string PageText
+        /// <summary>
+        /// Gets/Sets the text on the info page
+        /// </summary>
+        [Category("Appearance")]
+		public string PageText
 		{
 			get
 			{

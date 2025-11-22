@@ -5,7 +5,7 @@ using System.ComponentModel;
 using System.Windows.Forms;
 using System.Diagnostics;
 using System.Threading.Tasks;
-using iaforms;
+//using iaforms;
 
 namespace IDK.Gui
 {
@@ -14,7 +14,6 @@ namespace IDK.Gui
     {
         [Category("Appearance")]
         [Browsable(true), EditorBrowsable(EditorBrowsableState.Always)]
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public bool ReadOnly { get; set; }
 
         protected override void OnClick(EventArgs e)

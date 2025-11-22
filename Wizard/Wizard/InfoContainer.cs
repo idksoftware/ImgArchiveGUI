@@ -45,56 +45,54 @@ namespace IDK.Gui.Wizard
 			base.Dispose( disposing );
 		}
 
-		#region Component Designer generated code
-		/// <summary> 
-		/// Required method for Designer support - do not modify 
-		/// the contents of this method with the code editor.
-		/// </summary>
-		private void InitializeComponent()
-		{
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(InfoContainer));
-            this.lblTitle = new System.Windows.Forms.Label();
-            this.picImage = new System.Windows.Forms.PictureBox();
-            ((System.ComponentModel.ISupportInitialize)(this.picImage)).BeginInit();
-            this.SuspendLayout();
+        #region Component Designer generated code
+        /// <summary> 
+        /// Required method for Designer support - do not modify 
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            lblTitle = new Label();
+            picImage = new PictureBox();
+            ((ISupportInitialize)picImage).BeginInit();
+            SuspendLayout();
             // 
             // lblTitle
             // 
-            this.lblTitle.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.lblTitle.FlatStyle = System.Windows.Forms.FlatStyle.System;
-            this.lblTitle.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTitle.Location = new System.Drawing.Point(172, 4);
-            this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(304, 107);
-            this.lblTitle.TabIndex = 7;
-            this.lblTitle.Text = "Welcome to the ImgArchive  Setup wizard";
+            lblTitle.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            lblTitle.FlatStyle = FlatStyle.System;
+            lblTitle.Font = new Font("Tahoma", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTitle.Location = new Point(172, 4);
+            lblTitle.Name = "lblTitle";
+            lblTitle.Size = new Size(304, 107);
+            lblTitle.TabIndex = 7;
+            lblTitle.Text = "Welcome to the ImgArchive  Setup wizard";
             // 
             // picImage
             // 
-            this.picImage.Dock = System.Windows.Forms.DockStyle.Left;
-            this.picImage.Image = ((System.Drawing.Image)(resources.GetObject("picImage.Image")));
-            this.picImage.Location = new System.Drawing.Point(0, 0);
-            this.picImage.Name = "picImage";
-            this.picImage.Size = new System.Drawing.Size(186, 415);
-            this.picImage.TabIndex = 0;
-            this.picImage.TabStop = false;
+            picImage.Dock = DockStyle.Left;
+            picImage.Image = wizard.Properties.Resources.disks;
+            picImage.Location = new Point(0, 0);
+            picImage.Name = "picImage";
+            picImage.Size = new Size(186, 701);
+            picImage.TabIndex = 0;
+            picImage.TabStop = false;
             // 
             // InfoContainer
             // 
-            this.BackColor = System.Drawing.Color.White;
-            this.Controls.Add(this.lblTitle);
-            this.Controls.Add(this.picImage);
-            this.Name = "InfoContainer";
-            this.Size = new System.Drawing.Size(480, 415);
-            this.Load += new System.EventHandler(this.InfoContainer_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.picImage)).EndInit();
-            this.ResumeLayout(false);
+            BackColor = Color.White;
+            Controls.Add(lblTitle);
+            Controls.Add(picImage);
+            Name = "InfoContainer";
+            Size = new Size(480, 701);
+            Load += InfoContainer_Load;
+            ((ISupportInitialize)picImage).EndInit();
+            ResumeLayout(false);
 
-		}
-		#endregion
+        }
+        #endregion
 
-		private void InfoContainer_Load(object sender, System.EventArgs e)
+        private void InfoContainer_Load(object sender, System.EventArgs e)
 		{
 			//Handle really irating resize that doesn't take account of Anchor
 			lblTitle.Left = picImage.Width+8;
@@ -105,8 +103,7 @@ namespace IDK.Gui.Wizard
 		/// Get/Set the title for the info page
 		/// </summary>
 		[Category("Appearance")]
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-        public string PageTitle
+		public string PageTitle
 		{
 			get
 			{
@@ -123,8 +120,7 @@ namespace IDK.Gui.Wizard
 		/// Gets/Sets the Icon
 		/// </summary>
 		[Category("Appearance")]
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-        public Image Image
+		public Image Image
 		{
 			get
 			{

@@ -64,6 +64,8 @@ namespace iaget
                     else
                     {
                         string year = m_dateDtring.Substring(0, 4);
+                        labelYear.Text = year;
+
                     }
                     int monthPos = m_dateDtring.IndexOf('-', yearPos+1);
                     if (monthPos - yearPos < 3)
@@ -76,7 +78,7 @@ namespace iaget
                     }
                     if (m_dateDtring.Length - monthPos < 3)
                     {
-                        checkBoxAllDays.Checked = false;
+                        checkBoxAllDays.Checked = true;
                     }
                     else
                     {

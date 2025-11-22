@@ -4,7 +4,7 @@ using System.Text;
 
 namespace IDK.Gui
 {
-    class DefaultParameters
+    public class DefaultParameters
     {
         private String m_name;
         private String m_company;

@@ -86,8 +86,7 @@ namespace IDK.Gui.Wizard
 
 
 		[Category("Wizard")]
-        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-        public bool IsFinishPage
+		public bool IsFinishPage
 		{
 			get
 			{
