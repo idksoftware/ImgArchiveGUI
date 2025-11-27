@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Net.Mime.MediaTypeNames;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace iaget
@@ -26,7 +27,7 @@ namespace iaget
         private int m_endMonth;
         private int m_endYear;
 
-        private string m_dateDtring;
+        private string m_dataString;
 
        
         public EditDateForm(string dateString)
@@ -37,12 +38,12 @@ namespace iaget
 
             if (!string.IsNullOrEmpty(dateString))
             {
-                m_dateDtring = dateString;
+                m_dataString = dateString;
                 if (dateString.Length == 10)
                 {
-                    string year = m_dateDtring.Substring(0, 4);
-                    string month = m_dateDtring.Substring(5, 2);
-                    string day = m_dateDtring.Substring(8, 2);
+                    string year = m_dataString.Substring(0, 4);
+                    string month = m_dataString.Substring(5, 2);
+                    string day = m_dataString.Substring(8, 2);
 
                     DateTime date = new DateTime(int.Parse(year), int.Parse(month), int.Parse(day), 0, 0, 0);
                     setDate(date);
@@ -54,54 +55,78 @@ namespace iaget
                     setEndDate(today);
 
                 }
+
+                /*
+                  numericUpDownYear.Value = m_year;
+                   numericUpDownMonth.Value = m_month;
+                   numericUpDownDay.Value = m_day;
+                 */
                 else if (dateString.Length < 10) // must cantain stars
                 {
-                    int yearPos = m_dateDtring.IndexOf('-', 0);
+                    monthCalendarStart.SetDate(today.AddDays(-1));
+                    setStartDate(today.AddDays(-1));
+                    monthCalendarEnd.SetDate(today);
+                    setEndDate(today);
+                    /*
+                    int yearPos = m_dataString.IndexOf('-', 0);
                     if (yearPos < 4)
                     {
                         checkBoxAllYears.Checked = false;
                     }
                     else
                     {
-                        string year = m_dateDtring.Substring(0, 4);
+                        string year = m_dataString.Substring(0, 4);
                         labelYear.Text = year;
+                        numericUpDownYear.Value = Convert.ToInt32(year);
 
                     }
-                    int monthPos = m_dateDtring.IndexOf('-', yearPos+1);
+
+                    int monthPos = m_dataString.IndexOf('-', yearPos + 1);
                     if (monthPos - yearPos < 3)
                     {
                         checkBoxAllMonths.Checked = true;
                     }
                     else
                     {
-                        string month = m_dateDtring.Substring(monthPos, 2);
+                        string month = m_dataString.Substring(monthPos, 2);
+                        numericUpDownMonth.Value = Convert.ToInt32(month);
                     }
-                    if (m_dateDtring.Length - monthPos < 3)
+
+                    if (m_dataString.Length - monthPos < 3)
                     {
                         checkBoxAllDays.Checked = true;
                     }
                     else
                     {
-                        string month = m_dateDtring.Substring(monthPos, 2);
+                        string day = m_dataString.Substring(monthPos, 2);
+                        numericUpDownDay.Value = Convert.ToInt32(day);
                     }
+                    */
 
-                } else if (dateString.Length == 21)
+                }
+                else if (dateString.Length == 21)
                 {
-                    string syear = m_dateDtring.Substring(0, 4);
-                    string smonth = m_dateDtring.Substring(5, 2);
-                    string sday = m_dateDtring.Substring(8, 2);
+                    string syear = m_dataString.Substring(0, 4);
+                    string smonth = m_dataString.Substring(5, 2);
+                    string sday = m_dataString.Substring(8, 2);
 
                     DateTime sdate = new DateTime(int.Parse(syear), int.Parse(smonth), int.Parse(sday), 0, 0, 0);
                     setStartDate(sdate);
 
-                    string eyear = m_dateDtring.Substring(11, 4);
-                    string emonth = m_dateDtring.Substring(16, 2);
-                    string eday = m_dateDtring.Substring(19, 2);
+                    string eyear = m_dataString.Substring(11, 4);
+                    string emonth = m_dataString.Substring(16, 2);
+                    string eday = m_dataString.Substring(19, 2);
 
                     DateTime edate = new DateTime(int.Parse(eyear), int.Parse(emonth), int.Parse(eday), 0, 0, 0);
                     setEndDate(edate);
 
                     // defaults
+                    setDate(today);
+                }
+                else if (dateString.Length < 21)
+                {
+                    setStartDate(today);
+                    setEndDate(today);
                     setDate(today);
                 }
             }
@@ -121,6 +146,7 @@ namespace iaget
             monthCalendarEnd.MaxSelectionCount = 1;
 
         }
+
 
 
         private void setDate(DateTime date)
@@ -213,12 +239,31 @@ namespace iaget
             setDate(startDate);
         }
 
+        private DateTime monthCalendarDate(int year, int month, int day)
+        {
+            DateTime today = monthCalendar.TodayDate;
+            if (year == 0)
+            {
+                year = today.Year;
+            }
+            if (month == 0)
+            {
+                month = today.Month;
+            }
+            if (day == 0)
+            {
+                day = today.Day;
+            }
+            DateTime date = new DateTime(year, month, day, 0, 0, 0);
+            return date;
+        }
+
+
         private void numericUpDownYear_ValueChanged(object sender, EventArgs e)
         {
             m_year = Convert.ToInt32(numericUpDownYear.Value);
             labelYear.Text = m_year.ToString("0000");
-            DateTime date = new DateTime(m_year, m_month, m_day, 0, 0, 0);
-
+            DateTime date = monthCalendarDate(m_year, m_month, m_day);
             monthCalendar.SetDate(date);
         }
 
@@ -548,27 +593,69 @@ namespace iaget
             {
                 if (checkBoxAllYears.Checked)
                 {
-                    m_dateDtring = "*" + "-" + "*" + "-" + "*";
-                    //m_dateDtring = "All-Dates";
+                    m_dataString = "*" + "-" + "*" + "-" + "*";
+                    //m_dataString = "All-Dates";
                 } else if (checkBoxAllMonths.Checked)
                 {
-                    m_dateDtring = m_year.ToString("0000") + "-" + "*" + "-" + "*";
+                    m_dataString = m_year.ToString("0000") + "-" + "*" + "-" + "*";
                 }
                 else if (checkBoxAllDays.Checked)
                 {
-                    m_dateDtring = m_year.ToString("0000") + "-" + m_month.ToString("00") + "-" + "*";
+                    m_dataString = m_year.ToString("0000") + "-" + m_month.ToString("00") + "-" + "*";
                 }
                 else
                 {
 
-                    m_dateDtring = m_year.ToString("0000") + "-" + m_month.ToString("00") + "-" + m_day.ToString("00");
+                    m_dataString = m_year.ToString("0000") + "-" + m_month.ToString("00") + "-" + m_day.ToString("00");
                 }
             }
             else
             {
-                m_dateDtring = m_startYear.ToString("0000") + "-" + m_startMonth.ToString("00") + "-" + m_startDay.ToString("00")
-                               + "+" + m_endYear.ToString("0000") + "-" + m_endMonth.ToString("00") + "-" + m_endDay.ToString("00");
+                string startDateString;
+                string endDateString;
+                if (checkBoxStartYear.Checked)
+                {
+                    startDateString = "*" + "-" + "*" + "-" + "*";
+                    //m_dataString = "All-Dates";
+                }
+                else if (checkBoxStartMonth.Checked)
+                {
+                    startDateString = m_year.ToString("0000") + "-" + "*" + "-" + "*";
+                }
+                else if (checkBoxStartDay.Checked)
+                {
+                    startDateString = m_year.ToString("0000") + "-" + m_month.ToString("00") + "-" + "*";
+                }
+                else
+                {
+
+                    startDateString = m_year.ToString("0000") + "-" + m_month.ToString("00") + "-" + m_day.ToString("00");
+                }
+
+                if (checkBoxEndYear.Checked)
+                {
+                    endDateString = "*" + "-" + "*" + "-" + "*";
+                    //m_dataString = "All-Dates";
+                }
+                else if (checkBoxEndMonth.Checked)
+                {
+                    endDateString = m_year.ToString("0000") + "-" + "*" + "-" + "*";
+                }
+                else if (checkBoxEndDay.Checked)
+                {
+                    endDateString = m_year.ToString("0000") + "-" + m_month.ToString("00") + "-" + "*";
+                }
+                else
+                {
+
+                    endDateString = m_year.ToString("0000") + "-" + m_month.ToString("00") + "-" + m_day.ToString("00");
+                }
+
+
+                m_dataString = startDateString + "+" + endDateString;
+
             }
+
             DialogResult = DialogResult.OK;
             Close();
         }
@@ -581,7 +668,7 @@ namespace iaget
 
         public string DateString
         {
-            get { return m_dateDtring; }
+            get { return m_dataString; }
         }
     }
 }
