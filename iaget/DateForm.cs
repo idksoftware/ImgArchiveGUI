@@ -1,5 +1,6 @@
-using System.Windows.Forms;
 using System.ComponentModel;
+using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace iaget
 {
@@ -47,10 +48,38 @@ namespace iaget
 
         }
 
-       
+
         private void label2_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private bool toogle = false;
+        private void DateStringListBox_Click(object sender, EventArgs e)
+        {
+            if (DateStringListBox.Items.Count == 1)
+            {
+                if (toogle)
+                {
+                    DateStringListBox.SelectedItems.Clear();
+                    toogle = false;
+                }
+                else
+                {
+                    toogle = true;
+                }
+
+            }
+        }
+
+        private void buttonDelete_Click(object sender, EventArgs e)
+        {
+            
+            if (DateStringListBox.SelectedItems.Count > 0)
+            {
+                foreach (string item in DateStringListBox.SelectedItems)
+                    DateStringListBox.Items.Remove(item);
+            }
         }
 
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
