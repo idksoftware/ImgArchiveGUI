@@ -31,246 +31,257 @@ namespace iaadmingui
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(UserSpaceUC));
-            this.Titlelabel = new System.Windows.Forms.Label();
-            this.groupBox5 = new System.Windows.Forms.GroupBox();
-            this.buttonWebPicturesLocation = new System.Windows.Forms.Button();
-            this.label4 = new System.Windows.Forms.Label();
-            this.textBoxWebPicturesLocation = new System.Windows.Forms.TextBox();
-            this.buttonPicturesLocation = new System.Windows.Forms.Button();
-            this.label3 = new System.Windows.Forms.Label();
-            this.textBoxPicturesLocation = new System.Windows.Forms.TextBox();
-            this.label2 = new System.Windows.Forms.Label();
-            this.buttonWorkspaceLocation = new System.Windows.Forms.Button();
-            this.textBoxWorkspaceLocation = new System.Windows.Forms.TextBox();
-            this.buttonUserSpaceLocation = new System.Windows.Forms.Button();
-            this.checkBoxWorkspaceCheckout = new System.Windows.Forms.CheckBox();
-            this.checkBoxWorkspaceEnabled = new System.Windows.Forms.CheckBox();
-            this.checkBoxWWWEnabled = new System.Windows.Forms.CheckBox();
-            this.checkBoxPicturesEnabled = new System.Windows.Forms.CheckBox();
-            this.label14 = new System.Windows.Forms.Label();
-            this.textBoxUserSpaceLocation = new System.Windows.Forms.TextBox();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.folderBrowser = new System.Windows.Forms.FolderBrowserDialog();
-            this.groupBox5.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
-            this.SuspendLayout();
+            Titlelabel = new System.Windows.Forms.Label();
+            groupBox5 = new System.Windows.Forms.GroupBox();
+            buttonWebPicturesLocation = new System.Windows.Forms.Button();
+            label4 = new System.Windows.Forms.Label();
+            textBoxWebPicturesLocation = new System.Windows.Forms.TextBox();
+            buttonPicturesLocation = new System.Windows.Forms.Button();
+            label3 = new System.Windows.Forms.Label();
+            textBoxPicturesLocation = new System.Windows.Forms.TextBox();
+            label2 = new System.Windows.Forms.Label();
+            buttonWorkspaceLocation = new System.Windows.Forms.Button();
+            textBoxWorkspaceLocation = new System.Windows.Forms.TextBox();
+            buttonUserSpaceLocation = new System.Windows.Forms.Button();
+            checkBoxWorkspaceCheckout = new System.Windows.Forms.CheckBox();
+            checkBoxWorkspaceEnabled = new System.Windows.Forms.CheckBox();
+            checkBoxWWWEnabled = new System.Windows.Forms.CheckBox();
+            checkBoxPicturesEnabled = new System.Windows.Forms.CheckBox();
+            label14 = new System.Windows.Forms.Label();
+            textBoxUserSpaceLocation = new System.Windows.Forms.TextBox();
+            pictureBox1 = new System.Windows.Forms.PictureBox();
+            folderBrowser = new System.Windows.Forms.FolderBrowserDialog();
+            label17 = new System.Windows.Forms.Label();
+            groupBox5.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
+            SuspendLayout();
             // 
             // Titlelabel
             // 
-            this.Titlelabel.AutoSize = true;
-            this.Titlelabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Titlelabel.ForeColor = System.Drawing.SystemColors.Highlight;
-            this.Titlelabel.Location = new System.Drawing.Point(88, 45);
-            this.Titlelabel.Name = "Titlelabel";
-            this.Titlelabel.Size = new System.Drawing.Size(285, 29);
-            this.Titlelabel.TabIndex = 22;
-            this.Titlelabel.Text = "User Space  Properties";
+            Titlelabel.AutoSize = true;
+            Titlelabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+            Titlelabel.ForeColor = System.Drawing.SystemColors.Highlight;
+            Titlelabel.Location = new System.Drawing.Point(78, 45);
+            Titlelabel.Name = "Titlelabel";
+            Titlelabel.Size = new System.Drawing.Size(235, 25);
+            Titlelabel.TabIndex = 22;
+            Titlelabel.Text = "User Space  Properties";
             // 
             // groupBox5
             // 
-            this.groupBox5.Controls.Add(this.buttonWebPicturesLocation);
-            this.groupBox5.Controls.Add(this.label4);
-            this.groupBox5.Controls.Add(this.textBoxWebPicturesLocation);
-            this.groupBox5.Controls.Add(this.buttonPicturesLocation);
-            this.groupBox5.Controls.Add(this.label3);
-            this.groupBox5.Controls.Add(this.textBoxPicturesLocation);
-            this.groupBox5.Controls.Add(this.label2);
-            this.groupBox5.Controls.Add(this.buttonWorkspaceLocation);
-            this.groupBox5.Controls.Add(this.textBoxWorkspaceLocation);
-            this.groupBox5.Controls.Add(this.buttonUserSpaceLocation);
-            this.groupBox5.Controls.Add(this.checkBoxWorkspaceCheckout);
-            this.groupBox5.Controls.Add(this.checkBoxWorkspaceEnabled);
-            this.groupBox5.Controls.Add(this.checkBoxWWWEnabled);
-            this.groupBox5.Controls.Add(this.checkBoxPicturesEnabled);
-            this.groupBox5.Controls.Add(this.label14);
-            this.groupBox5.Controls.Add(this.textBoxUserSpaceLocation);
-            this.groupBox5.Location = new System.Drawing.Point(18, 129);
-            this.groupBox5.Name = "groupBox5";
-            this.groupBox5.Size = new System.Drawing.Size(1110, 646);
-            this.groupBox5.TabIndex = 45;
-            this.groupBox5.TabStop = false;
-            this.groupBox5.Text = "User Space";
+            groupBox5.Controls.Add(buttonWebPicturesLocation);
+            groupBox5.Controls.Add(label4);
+            groupBox5.Controls.Add(textBoxWebPicturesLocation);
+            groupBox5.Controls.Add(buttonPicturesLocation);
+            groupBox5.Controls.Add(label3);
+            groupBox5.Controls.Add(textBoxPicturesLocation);
+            groupBox5.Controls.Add(label2);
+            groupBox5.Controls.Add(buttonWorkspaceLocation);
+            groupBox5.Controls.Add(textBoxWorkspaceLocation);
+            groupBox5.Controls.Add(buttonUserSpaceLocation);
+            groupBox5.Controls.Add(checkBoxWorkspaceCheckout);
+            groupBox5.Controls.Add(checkBoxWorkspaceEnabled);
+            groupBox5.Controls.Add(checkBoxWWWEnabled);
+            groupBox5.Controls.Add(checkBoxPicturesEnabled);
+            groupBox5.Controls.Add(label14);
+            groupBox5.Controls.Add(textBoxUserSpaceLocation);
+            groupBox5.Location = new System.Drawing.Point(16, 129);
+            groupBox5.Name = "groupBox5";
+            groupBox5.Size = new System.Drawing.Size(987, 646);
+            groupBox5.TabIndex = 45;
+            groupBox5.TabStop = false;
+            groupBox5.Text = "User Space";
             // 
             // buttonWebPicturesLocation
             // 
-            this.buttonWebPicturesLocation.Location = new System.Drawing.Point(992, 571);
-            this.buttonWebPicturesLocation.Name = "buttonWebPicturesLocation";
-            this.buttonWebPicturesLocation.Size = new System.Drawing.Size(90, 32);
-            this.buttonWebPicturesLocation.TabIndex = 77;
-            this.buttonWebPicturesLocation.Text = "Browse";
-            this.buttonWebPicturesLocation.UseVisualStyleBackColor = true;
-            this.buttonWebPicturesLocation.Click += new System.EventHandler(this.buttonWebPicturesLocation_Click);
+            buttonWebPicturesLocation.Location = new System.Drawing.Point(882, 571);
+            buttonWebPicturesLocation.Name = "buttonWebPicturesLocation";
+            buttonWebPicturesLocation.Size = new System.Drawing.Size(80, 32);
+            buttonWebPicturesLocation.TabIndex = 77;
+            buttonWebPicturesLocation.Text = "Browse";
+            buttonWebPicturesLocation.UseVisualStyleBackColor = true;
+            buttonWebPicturesLocation.Click += buttonWebPicturesLocation_Click;
             // 
             // label4
             // 
-            this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(8, 534);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(166, 20);
-            this.label4.TabIndex = 76;
-            this.label4.Text = "Web Pictures location:";
-            this.label4.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            label4.AutoSize = true;
+            label4.Location = new System.Drawing.Point(7, 534);
+            label4.Name = "label4";
+            label4.Size = new System.Drawing.Size(155, 20);
+            label4.TabIndex = 76;
+            label4.Text = "Web Pictures location:";
+            label4.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // textBoxWebPicturesLocation
             // 
-            this.textBoxWebPicturesLocation.Location = new System.Drawing.Point(207, 534);
-            this.textBoxWebPicturesLocation.Name = "textBoxWebPicturesLocation";
-            this.textBoxWebPicturesLocation.ReadOnly = true;
-            this.textBoxWebPicturesLocation.Size = new System.Drawing.Size(872, 26);
-            this.textBoxWebPicturesLocation.TabIndex = 75;
+            textBoxWebPicturesLocation.Location = new System.Drawing.Point(184, 534);
+            textBoxWebPicturesLocation.Name = "textBoxWebPicturesLocation";
+            textBoxWebPicturesLocation.ReadOnly = true;
+            textBoxWebPicturesLocation.Size = new System.Drawing.Size(776, 27);
+            textBoxWebPicturesLocation.TabIndex = 75;
             // 
             // buttonPicturesLocation
             // 
-            this.buttonPicturesLocation.Location = new System.Drawing.Point(992, 383);
-            this.buttonPicturesLocation.Name = "buttonPicturesLocation";
-            this.buttonPicturesLocation.Size = new System.Drawing.Size(90, 32);
-            this.buttonPicturesLocation.TabIndex = 74;
-            this.buttonPicturesLocation.Text = "Browse";
-            this.buttonPicturesLocation.UseVisualStyleBackColor = true;
-            this.buttonPicturesLocation.Click += new System.EventHandler(this.buttonPicturesLocation_Click);
+            buttonPicturesLocation.Location = new System.Drawing.Point(882, 383);
+            buttonPicturesLocation.Name = "buttonPicturesLocation";
+            buttonPicturesLocation.Size = new System.Drawing.Size(80, 32);
+            buttonPicturesLocation.TabIndex = 74;
+            buttonPicturesLocation.Text = "Browse";
+            buttonPicturesLocation.UseVisualStyleBackColor = true;
+            buttonPicturesLocation.Click += buttonPicturesLocation_Click;
             // 
             // label3
             // 
-            this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(46, 351);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(129, 20);
-            this.label3.TabIndex = 73;
-            this.label3.Text = "Pictures location:";
-            this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            label3.AutoSize = true;
+            label3.Location = new System.Drawing.Point(41, 351);
+            label3.Name = "label3";
+            label3.Size = new System.Drawing.Size(121, 20);
+            label3.TabIndex = 73;
+            label3.Text = "Pictures location:";
+            label3.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // textBoxPicturesLocation
             // 
-            this.textBoxPicturesLocation.Location = new System.Drawing.Point(207, 346);
-            this.textBoxPicturesLocation.Name = "textBoxPicturesLocation";
-            this.textBoxPicturesLocation.ReadOnly = true;
-            this.textBoxPicturesLocation.Size = new System.Drawing.Size(872, 26);
-            this.textBoxPicturesLocation.TabIndex = 72;
+            textBoxPicturesLocation.Location = new System.Drawing.Point(184, 346);
+            textBoxPicturesLocation.Name = "textBoxPicturesLocation";
+            textBoxPicturesLocation.ReadOnly = true;
+            textBoxPicturesLocation.Size = new System.Drawing.Size(776, 27);
+            textBoxPicturesLocation.TabIndex = 72;
             // 
             // label2
             // 
-            this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(16, 220);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(156, 20);
-            this.label2.TabIndex = 71;
-            this.label2.Text = "Work space location:";
-            this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            label2.AutoSize = true;
+            label2.Location = new System.Drawing.Point(14, 220);
+            label2.Name = "label2";
+            label2.Size = new System.Drawing.Size(146, 20);
+            label2.TabIndex = 71;
+            label2.Text = "Work space location:";
+            label2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // buttonWorkspaceLocation
             // 
-            this.buttonWorkspaceLocation.Location = new System.Drawing.Point(992, 252);
-            this.buttonWorkspaceLocation.Name = "buttonWorkspaceLocation";
-            this.buttonWorkspaceLocation.Size = new System.Drawing.Size(90, 32);
-            this.buttonWorkspaceLocation.TabIndex = 70;
-            this.buttonWorkspaceLocation.Text = "Browse";
-            this.buttonWorkspaceLocation.UseVisualStyleBackColor = true;
-            this.buttonWorkspaceLocation.Click += new System.EventHandler(this.buttonWorkspaceLocation_Click);
+            buttonWorkspaceLocation.Location = new System.Drawing.Point(882, 252);
+            buttonWorkspaceLocation.Name = "buttonWorkspaceLocation";
+            buttonWorkspaceLocation.Size = new System.Drawing.Size(80, 32);
+            buttonWorkspaceLocation.TabIndex = 70;
+            buttonWorkspaceLocation.Text = "Browse";
+            buttonWorkspaceLocation.UseVisualStyleBackColor = true;
+            buttonWorkspaceLocation.Click += buttonWorkspaceLocation_Click;
             // 
             // textBoxWorkspaceLocation
             // 
-            this.textBoxWorkspaceLocation.Location = new System.Drawing.Point(207, 215);
-            this.textBoxWorkspaceLocation.Name = "textBoxWorkspaceLocation";
-            this.textBoxWorkspaceLocation.ReadOnly = true;
-            this.textBoxWorkspaceLocation.Size = new System.Drawing.Size(872, 26);
-            this.textBoxWorkspaceLocation.TabIndex = 69;
+            textBoxWorkspaceLocation.Location = new System.Drawing.Point(184, 215);
+            textBoxWorkspaceLocation.Name = "textBoxWorkspaceLocation";
+            textBoxWorkspaceLocation.ReadOnly = true;
+            textBoxWorkspaceLocation.Size = new System.Drawing.Size(776, 27);
+            textBoxWorkspaceLocation.TabIndex = 69;
             // 
             // buttonUserSpaceLocation
             // 
-            this.buttonUserSpaceLocation.Location = new System.Drawing.Point(992, 118);
-            this.buttonUserSpaceLocation.Name = "buttonUserSpaceLocation";
-            this.buttonUserSpaceLocation.Size = new System.Drawing.Size(90, 32);
-            this.buttonUserSpaceLocation.TabIndex = 68;
-            this.buttonUserSpaceLocation.Text = "Browse";
-            this.buttonUserSpaceLocation.UseVisualStyleBackColor = true;
-            this.buttonUserSpaceLocation.Click += new System.EventHandler(this.buttonUserSpaceLocation_Click);
+            buttonUserSpaceLocation.Location = new System.Drawing.Point(882, 118);
+            buttonUserSpaceLocation.Name = "buttonUserSpaceLocation";
+            buttonUserSpaceLocation.Size = new System.Drawing.Size(80, 32);
+            buttonUserSpaceLocation.TabIndex = 68;
+            buttonUserSpaceLocation.Text = "Browse";
+            buttonUserSpaceLocation.UseVisualStyleBackColor = true;
+            buttonUserSpaceLocation.Click += buttonUserSpaceLocation_Click;
             // 
             // checkBoxWorkspaceCheckout
             // 
-            this.checkBoxWorkspaceCheckout.AutoSize = true;
-            this.checkBoxWorkspaceCheckout.Location = new System.Drawing.Point(490, 268);
-            this.checkBoxWorkspaceCheckout.Name = "checkBoxWorkspaceCheckout";
-            this.checkBoxWorkspaceCheckout.Size = new System.Drawing.Size(192, 24);
-            this.checkBoxWorkspaceCheckout.TabIndex = 53;
-            this.checkBoxWorkspaceCheckout.Text = "Enable Auto checkout";
-            this.checkBoxWorkspaceCheckout.UseVisualStyleBackColor = true;
+            checkBoxWorkspaceCheckout.AutoSize = true;
+            checkBoxWorkspaceCheckout.Location = new System.Drawing.Point(436, 268);
+            checkBoxWorkspaceCheckout.Name = "checkBoxWorkspaceCheckout";
+            checkBoxWorkspaceCheckout.Size = new System.Drawing.Size(175, 24);
+            checkBoxWorkspaceCheckout.TabIndex = 53;
+            checkBoxWorkspaceCheckout.Text = "Enable Auto checkout";
+            checkBoxWorkspaceCheckout.UseVisualStyleBackColor = true;
             // 
             // checkBoxWorkspaceEnabled
             // 
-            this.checkBoxWorkspaceEnabled.AutoSize = true;
-            this.checkBoxWorkspaceEnabled.Location = new System.Drawing.Point(207, 268);
-            this.checkBoxWorkspaceEnabled.Name = "checkBoxWorkspaceEnabled";
-            this.checkBoxWorkspaceEnabled.Size = new System.Drawing.Size(178, 24);
-            this.checkBoxWorkspaceEnabled.TabIndex = 52;
-            this.checkBoxWorkspaceEnabled.Text = "Workspace Enabled";
-            this.checkBoxWorkspaceEnabled.UseVisualStyleBackColor = true;
+            checkBoxWorkspaceEnabled.AutoSize = true;
+            checkBoxWorkspaceEnabled.Location = new System.Drawing.Point(184, 268);
+            checkBoxWorkspaceEnabled.Name = "checkBoxWorkspaceEnabled";
+            checkBoxWorkspaceEnabled.Size = new System.Drawing.Size(161, 24);
+            checkBoxWorkspaceEnabled.TabIndex = 52;
+            checkBoxWorkspaceEnabled.Text = "Workspace Enabled";
+            checkBoxWorkspaceEnabled.UseVisualStyleBackColor = true;
             // 
             // checkBoxWWWEnabled
             // 
-            this.checkBoxWWWEnabled.AutoSize = true;
-            this.checkBoxWWWEnabled.Location = new System.Drawing.Point(212, 577);
-            this.checkBoxWWWEnabled.Name = "checkBoxWWWEnabled";
-            this.checkBoxWWWEnabled.Size = new System.Drawing.Size(143, 24);
-            this.checkBoxWWWEnabled.TabIndex = 51;
-            this.checkBoxWWWEnabled.Text = "WWW Enabled";
-            this.checkBoxWWWEnabled.UseVisualStyleBackColor = true;
+            checkBoxWWWEnabled.AutoSize = true;
+            checkBoxWWWEnabled.Location = new System.Drawing.Point(188, 577);
+            checkBoxWWWEnabled.Name = "checkBoxWWWEnabled";
+            checkBoxWWWEnabled.Size = new System.Drawing.Size(131, 24);
+            checkBoxWWWEnabled.TabIndex = 51;
+            checkBoxWWWEnabled.Text = "WWW Enabled";
+            checkBoxWWWEnabled.UseVisualStyleBackColor = true;
             // 
             // checkBoxPicturesEnabled
             // 
-            this.checkBoxPicturesEnabled.AutoSize = true;
-            this.checkBoxPicturesEnabled.Location = new System.Drawing.Point(207, 389);
-            this.checkBoxPicturesEnabled.Name = "checkBoxPicturesEnabled";
-            this.checkBoxPicturesEnabled.Size = new System.Drawing.Size(155, 24);
-            this.checkBoxPicturesEnabled.TabIndex = 50;
-            this.checkBoxPicturesEnabled.Text = "Pictures Enabled";
-            this.checkBoxPicturesEnabled.UseVisualStyleBackColor = true;
+            checkBoxPicturesEnabled.AutoSize = true;
+            checkBoxPicturesEnabled.Location = new System.Drawing.Point(184, 389);
+            checkBoxPicturesEnabled.Name = "checkBoxPicturesEnabled";
+            checkBoxPicturesEnabled.Size = new System.Drawing.Size(140, 24);
+            checkBoxPicturesEnabled.TabIndex = 50;
+            checkBoxPicturesEnabled.Text = "Pictures Enabled";
+            checkBoxPicturesEnabled.UseVisualStyleBackColor = true;
             // 
             // label14
             // 
-            this.label14.AutoSize = true;
-            this.label14.Location = new System.Drawing.Point(22, 86);
-            this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(153, 20);
-            this.label14.TabIndex = 49;
-            this.label14.Text = "User space location:";
-            this.label14.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            label14.AutoSize = true;
+            label14.Location = new System.Drawing.Point(20, 86);
+            label14.Name = "label14";
+            label14.Size = new System.Drawing.Size(141, 20);
+            label14.TabIndex = 49;
+            label14.Text = "User space location:";
+            label14.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // textBoxUserSpaceLocation
             // 
-            this.textBoxUserSpaceLocation.Location = new System.Drawing.Point(207, 82);
-            this.textBoxUserSpaceLocation.Name = "textBoxUserSpaceLocation";
-            this.textBoxUserSpaceLocation.ReadOnly = true;
-            this.textBoxUserSpaceLocation.Size = new System.Drawing.Size(872, 26);
-            this.textBoxUserSpaceLocation.TabIndex = 48;
+            textBoxUserSpaceLocation.Location = new System.Drawing.Point(184, 82);
+            textBoxUserSpaceLocation.Name = "textBoxUserSpaceLocation";
+            textBoxUserSpaceLocation.ReadOnly = true;
+            textBoxUserSpaceLocation.Size = new System.Drawing.Size(776, 27);
+            textBoxUserSpaceLocation.TabIndex = 48;
             // 
             // pictureBox1
             // 
-            this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
-            this.pictureBox1.InitialImage = ((System.Drawing.Image)(resources.GetObject("pictureBox1.InitialImage")));
-            this.pictureBox1.Location = new System.Drawing.Point(18, 29);
-            this.pictureBox1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(48, 46);
-            this.pictureBox1.TabIndex = 21;
-            this.pictureBox1.TabStop = false;
+            pictureBox1.Image = (System.Drawing.Image)resources.GetObject("pictureBox1.Image");
+            pictureBox1.InitialImage = (System.Drawing.Image)resources.GetObject("pictureBox1.InitialImage");
+            pictureBox1.Location = new System.Drawing.Point(16, 29);
+            pictureBox1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new System.Drawing.Size(43, 46);
+            pictureBox1.TabIndex = 21;
+            pictureBox1.TabStop = false;
+            // 
+            // label17
+            // 
+            label17.Location = new System.Drawing.Point(344, 45);
+            label17.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            label17.Name = "label17";
+            label17.Size = new System.Drawing.Size(621, 65);
+            label17.TabIndex = 74;
+            label17.Text = "This Sets the User Space locations and options";
             // 
             // UserSpaceUC
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.Controls.Add(this.groupBox5);
-            this.Controls.Add(this.Titlelabel);
-            this.Controls.Add(this.pictureBox1);
-            this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.Name = "UserSpaceUC";
-            this.Size = new System.Drawing.Size(1170, 923);
-            this.Load += new System.EventHandler(this.UserSpaceUC_Load);
-            this.Leave += new System.EventHandler(this.UserSpaceUC_Leave);
-            this.groupBox5.ResumeLayout(false);
-            this.groupBox5.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
-            this.ResumeLayout(false);
-            this.PerformLayout();
+            AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
+            AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            Controls.Add(label17);
+            Controls.Add(groupBox5);
+            Controls.Add(Titlelabel);
+            Controls.Add(pictureBox1);
+            Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            Name = "UserSpaceUC";
+            Size = new System.Drawing.Size(1040, 923);
+            Load += UserSpaceUC_Load;
+            Leave += UserSpaceUC_Leave;
+            groupBox5.ResumeLayout(false);
+            groupBox5.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
+            ResumeLayout(false);
+            PerformLayout();
 
         }
 
@@ -297,5 +308,6 @@ namespace iaadmingui
         private System.Windows.Forms.TextBox textBoxUserSpaceLocation;
         private System.Windows.Forms.FolderBrowserDialog folderBrowser;
         private String pathLocation = null;
+        private System.Windows.Forms.Label label17;
     }
 }
