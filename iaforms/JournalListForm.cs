@@ -1,0 +1,63 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace iaforms
+{
+    public partial class JournalListForm : Form
+    {
+
+        public JournalListForm()
+        {
+            InitializeComponent();
+        }
+
+        private void JournalListForm_Load(object sender, EventArgs e)
+        {
+            DirectoryInfo di = new DirectoryInfo("C:\\ProgramData\\IDK-Software\\ImgArchive\\system\\import");
+            //toolStripStatusCurrentPath.Text = "Current: Pictures";
+            FileInfo[] journaslInfo = di.GetFiles();
+            int size = journaslInfo.Length;
+            int count = 0;
+            foreach (FileInfo file in journaslInfo)
+            {
+                string ext = file.Extension;
+                if (ext == "log")
+                {
+                    ListItems.Items.Add(MakeItem(count++, file));
+                }
+            }
+        }
+
+        // ij20250916_0001.log
+        public ListViewItem MakeItem(int count, FileInfo item)
+        {
+            ListViewItem lvi = new ListViewItem((count).ToString());
+            lvi.ImageIndex = count;
+
+            string name = item.Name;
+            int edate = name.IndexOf("_");
+            string date = name.Substring(2,edate - 2);
+
+            lvi.SubItems.Add(formatDate(date));
+
+            lvi.SubItems.Add(name.Substring(edate + 1, 4));
+            lvi.SubItems.Add(item.Length.ToString());
+            //lvi.SubItems.Add(item.Description);
+            return lvi;
+        }
+
+        public string formatDate(string d)
+        {
+            string fd = d.Substring(0, 4) + "/" + d.Substring(4, 2) + "/" + d.Substring(6, 2);
+            d = fd;
+            return d;
+        }
+    }
+}
