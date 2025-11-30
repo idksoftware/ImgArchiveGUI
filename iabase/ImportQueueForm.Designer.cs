@@ -38,6 +38,7 @@
             buttonDone = new Button();
             folderBrowserDialog = new FolderBrowserDialog();
             groupBox2 = new GroupBox();
+            buttonJounal = new Button();
             buttonErrors = new Button();
             buttonWarnings = new Button();
             labelFilesAndFolders = new Label();
@@ -62,9 +63,10 @@
             // 
             // label8
             // 
-            label8.Location = new Point(78, 47);
+            label8.Location = new Point(62, 38);
+            label8.Margin = new Padding(2, 0, 2, 0);
             label8.Name = "label8";
-            label8.Size = new Size(485, 59);
+            label8.Size = new Size(388, 47);
             label8.TabIndex = 14;
             label8.Text = "This is use to select folders that contain images that are to be impored into the archive.";
             // 
@@ -73,26 +75,29 @@
             labelTitle.AutoSize = true;
             labelTitle.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             labelTitle.ForeColor = SystemColors.Highlight;
-            labelTitle.Location = new Point(74, 11);
+            labelTitle.Location = new Point(59, 9);
+            labelTitle.Margin = new Padding(2, 0, 2, 0);
             labelTitle.Name = "labelTitle";
-            labelTitle.Size = new Size(175, 32);
+            labelTitle.Size = new Size(144, 28);
             labelTitle.TabIndex = 13;
             labelTitle.Text = "Import Queue";
             // 
             // pictureBox1
             // 
             pictureBox1.Image = Properties.Resources.ImgArchive;
-            pictureBox1.Location = new Point(11, 11);
+            pictureBox1.Location = new Point(9, 9);
+            pictureBox1.Margin = new Padding(2);
             pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(57, 61);
+            pictureBox1.Size = new Size(46, 49);
             pictureBox1.TabIndex = 12;
             pictureBox1.TabStop = false;
             // 
             // buttonAddfolders
             // 
-            buttonAddfolders.Location = new Point(544, 872);
+            buttonAddfolders.Location = new Point(435, 772);
+            buttonAddfolders.Margin = new Padding(2);
             buttonAddfolders.Name = "buttonAddfolders";
-            buttonAddfolders.Size = new Size(124, 43);
+            buttonAddfolders.Size = new Size(99, 34);
             buttonAddfolders.TabIndex = 18;
             buttonAddfolders.Text = "Add folders";
             buttonAddfolders.UseVisualStyleBackColor = true;
@@ -100,9 +105,10 @@
             // 
             // buttonBulkMetadata
             // 
-            buttonBulkMetadata.Location = new Point(26, 874);
+            buttonBulkMetadata.Location = new Point(21, 773);
+            buttonBulkMetadata.Margin = new Padding(2);
             buttonBulkMetadata.Name = "buttonBulkMetadata";
-            buttonBulkMetadata.Size = new Size(187, 42);
+            buttonBulkMetadata.Size = new Size(150, 34);
             buttonBulkMetadata.TabIndex = 17;
             buttonBulkMetadata.Text = "Bulk Metadata";
             buttonBulkMetadata.UseVisualStyleBackColor = true;
@@ -111,15 +117,17 @@
             // buttonDone
             // 
             buttonDone.DialogResult = DialogResult.OK;
-            buttonDone.Location = new Point(695, 872);
+            buttonDone.Location = new Point(556, 772);
+            buttonDone.Margin = new Padding(2);
             buttonDone.Name = "buttonDone";
-            buttonDone.Size = new Size(124, 43);
+            buttonDone.Size = new Size(99, 34);
             buttonDone.TabIndex = 19;
             buttonDone.Text = "Done";
             buttonDone.UseVisualStyleBackColor = true;
             // 
             // groupBox2
             // 
+            groupBox2.Controls.Add(buttonJounal);
             groupBox2.Controls.Add(buttonErrors);
             groupBox2.Controls.Add(buttonWarnings);
             groupBox2.Controls.Add(labelFilesAndFolders);
@@ -129,20 +137,33 @@
             groupBox2.Controls.Add(buttonStart);
             groupBox2.Controls.Add(label2);
             groupBox2.Controls.Add(listViewImportFiles);
-            groupBox2.Location = new Point(26, 126);
+            groupBox2.Location = new Point(21, 101);
             groupBox2.Margin = new Padding(2);
             groupBox2.Name = "groupBox2";
             groupBox2.Padding = new Padding(2);
-            groupBox2.Size = new Size(793, 727);
+            groupBox2.Size = new Size(634, 655);
             groupBox2.TabIndex = 20;
             groupBox2.TabStop = false;
             groupBox2.Text = "Import Queue";
             // 
+            // buttonJounal
+            // 
+            buttonJounal.Location = new Point(333, 584);
+            buttonJounal.Margin = new Padding(2);
+            buttonJounal.Name = "buttonJounal";
+            buttonJounal.Size = new Size(130, 34);
+            buttonJounal.TabIndex = 25;
+            buttonJounal.Text = "Jounal";
+            buttonJounal.UseVisualStyleBackColor = true;
+            buttonJounal.Visible = false;
+            buttonJounal.Click += buttonJounal_Click;
+            // 
             // buttonErrors
             // 
-            buttonErrors.Location = new Point(416, 658);
+            buttonErrors.Location = new Point(333, 526);
+            buttonErrors.Margin = new Padding(2);
             buttonErrors.Name = "buttonErrors";
-            buttonErrors.Size = new Size(163, 43);
+            buttonErrors.Size = new Size(130, 34);
             buttonErrors.TabIndex = 24;
             buttonErrors.Text = "Errors";
             buttonErrors.UseVisualStyleBackColor = true;
@@ -151,9 +172,10 @@
             // 
             // buttonWarnings
             // 
-            buttonWarnings.Location = new Point(610, 658);
+            buttonWarnings.Location = new Point(488, 526);
+            buttonWarnings.Margin = new Padding(2);
             buttonWarnings.Name = "buttonWarnings";
-            buttonWarnings.Size = new Size(163, 43);
+            buttonWarnings.Size = new Size(130, 34);
             buttonWarnings.TabIndex = 23;
             buttonWarnings.Text = "Warnings";
             buttonWarnings.UseVisualStyleBackColor = true;
@@ -164,9 +186,10 @@
             // 
             labelFilesAndFolders.AutoSize = true;
             labelFilesAndFolders.Enabled = false;
-            labelFilesAndFolders.Location = new Point(22, 610);
+            labelFilesAndFolders.Location = new Point(18, 488);
+            labelFilesAndFolders.Margin = new Padding(2, 0, 2, 0);
             labelFilesAndFolders.Name = "labelFilesAndFolders";
-            labelFilesAndFolders.Size = new Size(90, 25);
+            labelFilesAndFolders.Size = new Size(77, 20);
             labelFilesAndFolders.TabIndex = 22;
             labelFilesAndFolders.Text = "initialising";
             labelFilesAndFolders.Visible = false;
@@ -175,9 +198,10 @@
             // 
             labelStage.AutoSize = true;
             labelStage.Enabled = false;
-            labelStage.Location = new Point(22, 581);
+            labelStage.Location = new Point(18, 465);
+            labelStage.Margin = new Padding(2, 0, 2, 0);
             labelStage.Name = "labelStage";
-            labelStage.Size = new Size(90, 25);
+            labelStage.Size = new Size(77, 20);
             labelStage.TabIndex = 21;
             labelStage.Text = "initialising";
             labelStage.Visible = false;
@@ -186,9 +210,10 @@
             // 
             labelOutput.AutoSize = true;
             labelOutput.Enabled = false;
-            labelOutput.Location = new Point(22, 635);
+            labelOutput.Location = new Point(18, 508);
+            labelOutput.Margin = new Padding(2, 0, 2, 0);
             labelOutput.Name = "labelOutput";
-            labelOutput.Size = new Size(90, 25);
+            labelOutput.Size = new Size(77, 20);
             labelOutput.TabIndex = 20;
             labelOutput.Text = "initialising";
             labelOutput.Visible = false;
@@ -196,9 +221,10 @@
             // 
             // buttonStop
             // 
-            buttonStop.Location = new Point(492, 562);
+            buttonStop.Location = new Point(394, 450);
+            buttonStop.Margin = new Padding(2);
             buttonStop.Name = "buttonStop";
-            buttonStop.Size = new Size(124, 43);
+            buttonStop.Size = new Size(99, 34);
             buttonStop.TabIndex = 19;
             buttonStop.Text = "Stop";
             buttonStop.UseVisualStyleBackColor = true;
@@ -206,9 +232,10 @@
             // 
             // buttonStart
             // 
-            buttonStart.Location = new Point(649, 562);
+            buttonStart.Location = new Point(519, 450);
+            buttonStart.Margin = new Padding(2);
             buttonStart.Name = "buttonStart";
-            buttonStart.Size = new Size(124, 43);
+            buttonStart.Size = new Size(99, 34);
             buttonStart.TabIndex = 18;
             buttonStart.Text = "Start";
             buttonStart.UseVisualStyleBackColor = true;
@@ -216,9 +243,10 @@
             // 
             // label2
             // 
-            label2.Location = new Point(105, 44);
+            label2.Location = new Point(84, 35);
+            label2.Margin = new Padding(2, 0, 2, 0);
             label2.Name = "label2";
-            label2.Size = new Size(485, 59);
+            label2.Size = new Size(388, 47);
             label2.TabIndex = 15;
             label2.Text = "This is use to select folders that contain images that are to be impored into the archive.";
             // 
@@ -227,11 +255,11 @@
             listViewImportFiles.Columns.AddRange(new ColumnHeader[] { columnHeaderId, columnHeaderFolder, columnHeaderStatus });
             listViewImportFiles.ContextMenuStrip = contextMenuStripImportQueue;
             listViewImportFiles.FullRowSelect = true;
-            listViewImportFiles.Location = new Point(22, 120);
+            listViewImportFiles.Location = new Point(18, 96);
             listViewImportFiles.Margin = new Padding(2);
             listViewImportFiles.MultiSelect = false;
             listViewImportFiles.Name = "listViewImportFiles";
-            listViewImportFiles.Size = new Size(752, 402);
+            listViewImportFiles.Size = new Size(602, 322);
             listViewImportFiles.StateImageList = imageListImportQueueList;
             listViewImportFiles.TabIndex = 0;
             listViewImportFiles.UseCompatibleStateImageBehavior = false;
@@ -257,13 +285,13 @@
             contextMenuStripImportQueue.ImageScalingSize = new Size(24, 24);
             contextMenuStripImportQueue.Items.AddRange(new ToolStripItem[] { toolStripMenuItemDelete });
             contextMenuStripImportQueue.Name = "contextMenuStripImportQueue";
-            contextMenuStripImportQueue.Size = new Size(149, 36);
+            contextMenuStripImportQueue.Size = new Size(133, 28);
             contextMenuStripImportQueue.ItemClicked += contextMenuStripImportQueue_ItemClicked;
             // 
             // toolStripMenuItemDelete
             // 
             toolStripMenuItemDelete.Name = "toolStripMenuItemDelete";
-            toolStripMenuItemDelete.Size = new Size(148, 32);
+            toolStripMenuItemDelete.Size = new Size(132, 24);
             toolStripMenuItemDelete.Text = "Remove";
             // 
             // imageListImportQueueList
@@ -282,9 +310,9 @@
             // 
             // ImportQueueForm
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(846, 928);
+            ClientSize = new Size(677, 818);
             Controls.Add(groupBox2);
             Controls.Add(buttonDone);
             Controls.Add(buttonAddfolders);
@@ -331,5 +359,6 @@
         private System.Windows.Forms.Button buttonErrors;
         private System.Windows.Forms.Button buttonWarnings;
         private ColumnHeader columnHeaderStatus;
+        private Button buttonJounal;
     }
 }

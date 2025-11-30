@@ -44,10 +44,25 @@
             columnHeaderVaultDate = new System.Windows.Forms.ColumnHeader();
             columnHeaderVaultIdent = new System.Windows.Forms.ColumnHeader();
             columnHeaderVaultSize = new System.Windows.Forms.ColumnHeader();
+            tabPageRbk = new System.Windows.Forms.TabPage();
+            listViewRbk = new System.Windows.Forms.ListView();
+            columnHeaderItem = new System.Windows.Forms.ColumnHeader();
+            columnHeaderDate = new System.Windows.Forms.ColumnHeader();
+            columnHeaderIdent = new System.Windows.Forms.ColumnHeader();
+            columnHeaderSize = new System.Windows.Forms.ColumnHeader();
+            columnHeaderFilename = new System.Windows.Forms.ColumnHeader();
+            tabPageFinder = new System.Windows.Forms.TabPage();
+            listViewFinder = new System.Windows.Forms.ListView();
+            columnHeaderFinderItem = new System.Windows.Forms.ColumnHeader();
+            columnHeaderFinderDate = new System.Windows.Forms.ColumnHeader();
+            columnHeaderFinderIdent = new System.Windows.Forms.ColumnHeader();
+            columnHeaderFinderFilename = new System.Windows.Forms.ColumnHeader();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             tabControlLogs.SuspendLayout();
             tabPageAdmin.SuspendLayout();
             tabPageVault.SuspendLayout();
+            tabPageRbk.SuspendLayout();
+            tabPageFinder.SuspendLayout();
             SuspendLayout();
             // 
             // Titlelabel
@@ -76,10 +91,12 @@
             // 
             tabControlLogs.Controls.Add(tabPageAdmin);
             tabControlLogs.Controls.Add(tabPageVault);
+            tabControlLogs.Controls.Add(tabPageRbk);
+            tabControlLogs.Controls.Add(tabPageFinder);
             tabControlLogs.Location = new System.Drawing.Point(16, 129);
             tabControlLogs.Name = "tabControlLogs";
             tabControlLogs.SelectedIndex = 0;
-            tabControlLogs.Size = new System.Drawing.Size(898, 661);
+            tabControlLogs.Size = new System.Drawing.Size(1005, 661);
             tabControlLogs.TabIndex = 27;
             // 
             // tabPageAdmin
@@ -167,6 +184,88 @@
             columnHeaderVaultSize.Text = "Size";
             columnHeaderVaultSize.Width = 100;
             // 
+            // tabPageRbk
+            // 
+            tabPageRbk.Controls.Add(listViewRbk);
+            tabPageRbk.Location = new System.Drawing.Point(4, 29);
+            tabPageRbk.Name = "tabPageRbk";
+            tabPageRbk.Size = new System.Drawing.Size(890, 628);
+            tabPageRbk.TabIndex = 2;
+            tabPageRbk.Text = "Cloud Logs";
+            tabPageRbk.UseVisualStyleBackColor = true;
+            // 
+            // listViewRbk
+            // 
+            listViewRbk.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { columnHeaderItem, columnHeaderDate, columnHeaderIdent, columnHeaderSize, columnHeaderFilename });
+            listViewRbk.Dock = System.Windows.Forms.DockStyle.Fill;
+            listViewRbk.FullRowSelect = true;
+            listViewRbk.Location = new System.Drawing.Point(0, 0);
+            listViewRbk.Name = "listViewRbk";
+            listViewRbk.Size = new System.Drawing.Size(890, 628);
+            listViewRbk.TabIndex = 0;
+            listViewRbk.UseCompatibleStateImageBehavior = false;
+            listViewRbk.View = System.Windows.Forms.View.Details;
+            listViewRbk.Click += listViewRbk_Click;
+            // 
+            // columnHeaderItem
+            // 
+            columnHeaderItem.Text = "Item";
+            // 
+            // columnHeaderDate
+            // 
+            columnHeaderDate.Text = "Date";
+            // 
+            // columnHeaderIdent
+            // 
+            columnHeaderIdent.Text = "Ident";
+            // 
+            // columnHeaderSize
+            // 
+            columnHeaderSize.Text = "Size";
+            // 
+            // columnHeaderFilename
+            // 
+            columnHeaderFilename.Text = "Filename";
+            // 
+            // tabPageFinder
+            // 
+            tabPageFinder.Controls.Add(listViewFinder);
+            tabPageFinder.Location = new System.Drawing.Point(4, 29);
+            tabPageFinder.Name = "tabPageFinder";
+            tabPageFinder.Size = new System.Drawing.Size(997, 628);
+            tabPageFinder.TabIndex = 3;
+            tabPageFinder.Text = "Finder Logs";
+            tabPageFinder.UseVisualStyleBackColor = true;
+            // 
+            // listViewFinder
+            // 
+            listViewFinder.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { columnHeaderFinderItem, columnHeaderFinderDate, columnHeaderFinderIdent, columnHeaderFinderFilename });
+            listViewFinder.Dock = System.Windows.Forms.DockStyle.Fill;
+            listViewFinder.FullRowSelect = true;
+            listViewFinder.Location = new System.Drawing.Point(0, 0);
+            listViewFinder.Name = "listViewFinder";
+            listViewFinder.Size = new System.Drawing.Size(997, 628);
+            listViewFinder.TabIndex = 0;
+            listViewFinder.UseCompatibleStateImageBehavior = false;
+            listViewFinder.View = System.Windows.Forms.View.Details;
+            listViewFinder.Click += listViewFinder_Click;
+            // 
+            // columnHeaderFinderItem
+            // 
+            columnHeaderFinderItem.Text = "Item";
+            // 
+            // columnHeaderFinderDate
+            // 
+            columnHeaderFinderDate.Text = "Date";
+            // 
+            // columnHeaderFinderIdent
+            // 
+            columnHeaderFinderIdent.Text = "Ident";
+            // 
+            // columnHeaderFinderFilename
+            // 
+            columnHeaderFinderFilename.Text = "Filename";
+            // 
             // LogsUC
             // 
             AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
@@ -182,6 +281,8 @@
             tabControlLogs.ResumeLayout(false);
             tabPageAdmin.ResumeLayout(false);
             tabPageVault.ResumeLayout(false);
+            tabPageRbk.ResumeLayout(false);
+            tabPageFinder.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
 
@@ -204,5 +305,18 @@
         private System.Windows.Forms.ColumnHeader columnHeaderAdminDate;
         private System.Windows.Forms.ColumnHeader columnHeaderAdminIdent;
         private System.Windows.Forms.ColumnHeader columnHeaderAdminSize;
+        private System.Windows.Forms.TabPage tabPageRbk;
+        private System.Windows.Forms.TabPage tabPageFinder;
+        private System.Windows.Forms.ListView listViewRbk;
+        private System.Windows.Forms.ListView listViewFinder;
+        private System.Windows.Forms.ColumnHeader columnHeaderItem;
+        private System.Windows.Forms.ColumnHeader columnHeaderDate;
+        private System.Windows.Forms.ColumnHeader columnHeaderIdent;
+        private System.Windows.Forms.ColumnHeader columnHeaderSize;
+        private System.Windows.Forms.ColumnHeader columnHeaderFilename;
+        private System.Windows.Forms.ColumnHeader columnHeaderFinderItem;
+        private System.Windows.Forms.ColumnHeader columnHeaderFinderDate;
+        private System.Windows.Forms.ColumnHeader columnHeaderFinderIdent;
+        private System.Windows.Forms.ColumnHeader columnHeaderFinderFilename;
     }
 }

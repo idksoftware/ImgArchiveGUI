@@ -34,6 +34,9 @@
     <Compile Update="CheckoutProgressForm.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="JournalListForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="ImagePreview.cs">
       <SubType>Form</SubType>
     </Compile>

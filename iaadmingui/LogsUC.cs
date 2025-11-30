@@ -17,6 +17,8 @@ namespace iaadmingui
     {
         List<FileInfo> vaultLogs = new List<FileInfo>();
         List<FileInfo> adminLogs = new List<FileInfo>();
+        List<FileInfo> rbkLogs = new List<FileInfo>();
+        List<FileInfo> finderLogs = new List<FileInfo>();
         public LogsUC()
         {
             InitializeComponent();
@@ -43,8 +45,8 @@ namespace iaadmingui
             int size = logInfo.Length;
             TreeNode[] yearArray = new TreeNode[size];
 
-            
-          
+
+
 
             foreach (FileInfo file in logInfo)
             {
@@ -74,7 +76,21 @@ namespace iaadmingui
                     vaultLogs.Add(file);
                 }
 
-                
+                if (logName == "iarbk")
+                {
+                    int count = listViewRbk.Items.Count;
+                    count++;
+                    listViewRbk.Items.Add(MakeItem(count, file));
+                    rbkLogs.Add(file);
+                }
+
+                if (logName == "iafinder")
+                {
+                    int count = listViewFinder.Items.Count;
+                    count++;
+                    listViewFinder.Items.Add(MakeItem(count, file));
+                    finderLogs.Add(file);
+                }
             }
 
             Trace.WriteLine("Admin logs");
@@ -99,11 +115,11 @@ namespace iaadmingui
             string name = item.Name;
             int sdate = name.IndexOf("-");
             int edate = name.IndexOf("_");
-            string date = name.Substring(sdate+1, (edate - sdate)-1);
+            string date = name.Substring(sdate + 1, (edate - sdate) - 1);
 
             lvi.SubItems.Add(formatDate(date));
-            
-            lvi.SubItems.Add(name.Substring(edate+1,4));
+
+            lvi.SubItems.Add(name.Substring(edate + 1, 4));
             lvi.SubItems.Add(item.Length.ToString());
             //lvi.SubItems.Add(item.Description);
             return lvi;
@@ -145,6 +161,36 @@ namespace iaadmingui
                 int idx = int.Parse(item.SubItems[0].Text);
                 idx--;
                 FileInfo file = vaultLogs[idx];
+
+                (new LogViewForm(file)).Show();
+                //frm.Show();
+            }
+        }
+
+        private void listViewRbk_Click(object sender, EventArgs e)
+        {
+            ListView.SelectedListViewItemCollection selectedList = listViewRbk.SelectedItems;
+
+            foreach (ListViewItem item in selectedList)
+            {
+                int idx = int.Parse(item.SubItems[0].Text);
+                idx--;
+                FileInfo file = rbkLogs[idx];
+
+                (new LogViewForm(file)).Show();
+                //frm.Show();
+            }
+        }
+
+        private void listViewFinder_Click(object sender, EventArgs e)
+        {
+            ListView.SelectedListViewItemCollection selectedList = listViewFinder.SelectedItems;
+
+            foreach (ListViewItem item in selectedList)
+            {
+                int idx = int.Parse(item.SubItems[0].Text);
+                idx--;
+                FileInfo file = finderLogs[idx];
 
                 (new LogViewForm(file)).Show();
                 //frm.Show();

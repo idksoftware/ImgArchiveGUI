@@ -34,10 +34,10 @@
             groupBox = new GroupBox();
             groupBox2 = new GroupBox();
             groupBox3 = new GroupBox();
-            button1 = new Button();
-            radioButton1 = new RadioButton();
-            radioButton3 = new RadioButton();
-            radioButton2 = new RadioButton();
+            buttonCustom = new Button();
+            radioButtonPicture = new RadioButton();
+            radioButtonCustom = new RadioButton();
+            radioButtonRAW = new RadioButton();
             label8 = new Label();
             label4 = new Label();
             label6 = new Label();
@@ -117,10 +117,10 @@
             // 
             // groupBox3
             // 
-            groupBox3.Controls.Add(button1);
-            groupBox3.Controls.Add(radioButton1);
-            groupBox3.Controls.Add(radioButton3);
-            groupBox3.Controls.Add(radioButton2);
+            groupBox3.Controls.Add(buttonCustom);
+            groupBox3.Controls.Add(radioButtonPicture);
+            groupBox3.Controls.Add(radioButtonCustom);
+            groupBox3.Controls.Add(radioButtonRAW);
             groupBox3.Location = new Point(384, 141);
             groupBox3.Name = "groupBox3";
             groupBox3.Size = new Size(261, 160);
@@ -128,49 +128,49 @@
             groupBox3.TabStop = false;
             groupBox3.Text = "Extentions";
             // 
-            // button1
+            // buttonCustom
             // 
-            button1.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            button1.Location = new Point(132, 106);
-            button1.Margin = new Padding(4, 5, 4, 5);
-            button1.Name = "button1";
-            button1.Size = new Size(99, 35);
-            button1.TabIndex = 24;
-            button1.Text = "Custom";
-            button1.UseVisualStyleBackColor = true;
+            buttonCustom.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            buttonCustom.Location = new Point(132, 106);
+            buttonCustom.Margin = new Padding(4, 5, 4, 5);
+            buttonCustom.Name = "buttonCustom";
+            buttonCustom.Size = new Size(99, 35);
+            buttonCustom.TabIndex = 24;
+            buttonCustom.Text = "Custom";
+            buttonCustom.UseVisualStyleBackColor = true;
             // 
-            // radioButton1
+            // radioButtonPicture
             // 
-            radioButton1.AutoSize = true;
-            radioButton1.Location = new Point(29, 46);
-            radioButton1.Name = "radioButton1";
-            radioButton1.Size = new Size(75, 24);
-            radioButton1.TabIndex = 87;
-            radioButton1.TabStop = true;
-            radioButton1.Text = "Picture";
-            radioButton1.UseVisualStyleBackColor = true;
+            radioButtonPicture.AutoSize = true;
+            radioButtonPicture.Location = new Point(29, 46);
+            radioButtonPicture.Name = "radioButtonPicture";
+            radioButtonPicture.Size = new Size(75, 24);
+            radioButtonPicture.TabIndex = 87;
+            radioButtonPicture.TabStop = true;
+            radioButtonPicture.Text = "Picture";
+            radioButtonPicture.UseVisualStyleBackColor = true;
             // 
-            // radioButton3
+            // radioButtonCustom
             // 
-            radioButton3.AutoSize = true;
-            radioButton3.Location = new Point(29, 106);
-            radioButton3.Name = "radioButton3";
-            radioButton3.Size = new Size(80, 24);
-            radioButton3.TabIndex = 89;
-            radioButton3.TabStop = true;
-            radioButton3.Text = "Custom";
-            radioButton3.UseVisualStyleBackColor = true;
+            radioButtonCustom.AutoSize = true;
+            radioButtonCustom.Location = new Point(29, 106);
+            radioButtonCustom.Name = "radioButtonCustom";
+            radioButtonCustom.Size = new Size(80, 24);
+            radioButtonCustom.TabIndex = 89;
+            radioButtonCustom.TabStop = true;
+            radioButtonCustom.Text = "Custom";
+            radioButtonCustom.UseVisualStyleBackColor = true;
             // 
-            // radioButton2
+            // radioButtonRAW
             // 
-            radioButton2.AutoSize = true;
-            radioButton2.Location = new Point(29, 76);
-            radioButton2.Name = "radioButton2";
-            radioButton2.Size = new Size(62, 24);
-            radioButton2.TabIndex = 88;
-            radioButton2.TabStop = true;
-            radioButton2.Text = "RAW";
-            radioButton2.UseVisualStyleBackColor = true;
+            radioButtonRAW.AutoSize = true;
+            radioButtonRAW.Location = new Point(29, 76);
+            radioButtonRAW.Name = "radioButtonRAW";
+            radioButtonRAW.Size = new Size(62, 24);
+            radioButtonRAW.TabIndex = 88;
+            radioButtonRAW.TabStop = true;
+            radioButtonRAW.Text = "RAW";
+            radioButtonRAW.UseVisualStyleBackColor = true;
             // 
             // label8
             // 
@@ -395,12 +395,12 @@
         private Label label2;
         private GroupBox groupBox1;
         private GroupBox groupBox2;
-        private RadioButton radioButton3;
-        private RadioButton radioButton2;
-        private RadioButton radioButton1;
+        private RadioButton radioButtonCustom;
+        private RadioButton radioButtonRAW;
+        private RadioButton radioButtonPicture;
         private Label label8;
         private GroupBox groupBox3;
-        private Button button1;
+        private Button buttonCustom;
         private Label label9;
         private TextBox textBox1;
     }

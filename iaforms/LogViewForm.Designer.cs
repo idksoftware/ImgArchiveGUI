@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(LogViewForm));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(JournalViewForm));
             TitleLabel = new Label();
             pictureBox1 = new PictureBox();
             buttonClose = new Button();
@@ -209,7 +209,7 @@
             Controls.Add(TitleLabel);
             Controls.Add(pictureBox1);
             Icon = (Icon)resources.GetObject("$this.Icon");
-            Name = "LogViewForm";
+            Name = "JournViewForm";
             Text = "ImgArchive - Log View";
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);

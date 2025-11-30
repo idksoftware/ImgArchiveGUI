@@ -528,6 +528,10 @@ namespace iabase
 
         }
 
-       
+        private void buttonJounal_Click(object sender, EventArgs e)
+        {
+            JournalListForm form = new JournalListForm();
+            form.ShowDialog();
+        }
     }
 }
