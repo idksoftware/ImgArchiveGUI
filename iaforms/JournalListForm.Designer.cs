@@ -72,6 +72,7 @@
             ListItems.TabIndex = 42;
             ListItems.UseCompatibleStateImageBehavior = false;
             ListItems.View = View.Details;
+            ListItems.Click += ListItems_Click;
             // 
             // ItemColumn
             // 

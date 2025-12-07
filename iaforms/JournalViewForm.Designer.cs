@@ -34,11 +34,10 @@
             buttonClose = new Button();
             listViewLogView = new ListView();
             columnHeaderItem = new ColumnHeader();
-            columnHeaderIdent = new ColumnHeader();
-            columnHeaderDate = new ColumnHeader();
-            columnHeaderTime = new ColumnHeader();
-            columnHeaderLevel = new ColumnHeader();
-            columnHeaderDiscription = new ColumnHeader();
+            columnHeaderFilename = new ColumnHeader();
+            columnHeaderResult = new ColumnHeader();
+            columnHeaderLocation = new ColumnHeader();
+            columnHeaderValidation = new ColumnHeader();
             label6 = new Label();
             label1 = new Label();
             label2 = new Label();
@@ -84,7 +83,7 @@
             // listViewLogView
             // 
             listViewLogView.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            listViewLogView.Columns.AddRange(new ColumnHeader[] { columnHeaderItem, columnHeaderIdent, columnHeaderDate, columnHeaderTime, columnHeaderLevel, columnHeaderDiscription });
+            listViewLogView.Columns.AddRange(new ColumnHeader[] { columnHeaderItem, columnHeaderFilename, columnHeaderResult, columnHeaderLocation, columnHeaderValidation });
             listViewLogView.FullRowSelect = true;
             listViewLogView.Location = new Point(27, 110);
             listViewLogView.Name = "listViewLogView";
@@ -97,29 +96,25 @@
             // 
             columnHeaderItem.Text = "Item";
             // 
-            // columnHeaderIdent
+            // columnHeaderFilename
             // 
-            columnHeaderIdent.Text = "Ident";
+            columnHeaderFilename.Text = "Filename";
+            columnHeaderFilename.Width = 350;
             // 
-            // columnHeaderDate
+            // columnHeaderResult
             // 
-            columnHeaderDate.Text = "Date";
-            columnHeaderDate.Width = 80;
+            columnHeaderResult.Text = "Result";
+            columnHeaderResult.Width = 80;
             // 
-            // columnHeaderTime
+            // columnHeaderLocation
             // 
-            columnHeaderTime.Text = "Time";
-            columnHeaderTime.Width = 80;
+            columnHeaderLocation.Text = "Location";
+            columnHeaderLocation.Width = 250;
             // 
-            // columnHeaderLevel
+            // columnHeaderValidation
             // 
-            columnHeaderLevel.Text = "Level";
-            columnHeaderLevel.Width = 100;
-            // 
-            // columnHeaderDiscription
-            // 
-            columnHeaderDiscription.Text = "Discription";
-            columnHeaderDiscription.Width = 500;
+            columnHeaderValidation.Text = "Validation";
+            columnHeaderValidation.Width = 100;
             // 
             // label6
             // 
@@ -235,5 +230,9 @@
         private System.Windows.Forms.ColumnHeader columnHeaderTime;
         private System.Windows.Forms.ColumnHeader columnHeaderLevel;
         private System.Windows.Forms.ColumnHeader columnHeaderDiscription;
+        private ColumnHeader columnHeaderFilename;
+        private ColumnHeader columnHeaderResult;
+        private ColumnHeader columnHeaderLocation;
+        private ColumnHeader columnHeaderValidation;
     }
 }

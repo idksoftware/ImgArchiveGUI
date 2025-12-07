@@ -153,9 +153,8 @@
             buttonJounal.Name = "buttonJounal";
             buttonJounal.Size = new Size(130, 34);
             buttonJounal.TabIndex = 25;
-            buttonJounal.Text = "Jounal";
+            buttonJounal.Text = "Import Jounals";
             buttonJounal.UseVisualStyleBackColor = true;
-            buttonJounal.Visible = false;
             buttonJounal.Click += buttonJounal_Click;
             // 
             // buttonErrors
@@ -297,8 +296,10 @@
             // imageListImportQueueList
             // 
             imageListImportQueueList.ColorDepth = ColorDepth.Depth32Bit;
-            imageListImportQueueList.ImageSize = new Size(16, 16);
+            imageListImportQueueList.ImageStream = (ImageListStreamer)resources.GetObject("imageListImportQueueList.ImageStream");
             imageListImportQueueList.TransparentColor = Color.Transparent;
+            imageListImportQueueList.Images.SetKeyName(0, "checkout64.bmp");
+            imageListImportQueueList.Images.SetKeyName(1, "notCheckout64.bmp");
             // 
             // backgroundWorkerImport
             // 

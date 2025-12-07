@@ -19,9 +19,12 @@ namespace iaforms
         private string m_ident;
         private string m_size;
 
-        public JournalViewForm(FileInfo file)
+        public JournalViewForm(string path, FileInfo file)
         {
             InitializeComponent();
+
+
+            FileInfo fullPath = new FileInfo(Path.Combine(path, file.Name));
 
             string name = file.Name;
             int sdate = name.IndexOf("-");
@@ -31,14 +34,14 @@ namespace iaforms
             m_date = formatDate(date);
 
             m_ident = name.Substring(edate + 1, 4);
-            m_size = file.Length.ToString();
+            m_size = fullPath.Length.ToString();
             //lvi.SubItems.Add(item.Description);
             TitleLabel.Text = "Log View - " + file.Name;
             labelDate.Text = m_date;
             labelIdent.Text = m_ident;
             labelSize.Text = m_size;
 
-            FileStream fs = file.Open(FileMode.Open);
+            FileStream fs = fullPath.Open(FileMode.Open);
 
             var fileReader = new System.IO.StreamReader(fs, System.Text.Encoding.UTF8, true, 128);
             string lineOfText;
@@ -74,29 +77,12 @@ namespace iaforms
             ListViewItem lvi = new ListViewItem((count).ToString());
             lvi.ImageIndex = count;
 
-            string name = lineOfText;
-            int ide = name.IndexOf(":");
-            string ident = name.Substring(0, ide);
-            lvi.SubItems.Add(ident);
-            int edt = name.IndexOf("[");
-            string datetime = name.Substring(ide + 2, edt - 3);
-            int dtd = datetime.IndexOf(" ");
-            string dateStr = datetime.Substring(0, dtd);
-            lvi.SubItems.Add(dateStr);
-            int enddt = (datetime.Length - dtd) - 7;
-            string timeStr = datetime.Substring(dtd + 1, enddt);
-            lvi.SubItems.Add(timeStr);
-            int sdate = name.IndexOf("[");
-            int edate = name.IndexOf("]");
-            string level = name.Substring(sdate + 1, (edate - sdate) - 1);
-            lvi.SubItems.Add(level);
-            string disc = name.Substring(edate + 1, (name.Length - edate) - 1);
-            lvi.SubItems.Add(disc);
-            //lvi.SubItems.Add(formatDate(date));
-
-            //lvi.SubItems.Add(name.Substring(edate + 1, 4));
-            //lvi.SubItems.Add(item.Length.ToString());
-            //lvi.SubItems.Add(item.Description);
+            string[] items = lineOfText.Split(',');
+            lvi.SubItems.Add(items[0]);
+            lvi.SubItems.Add(items[1]);
+            lvi.SubItems.Add(items[2]); 
+            lvi.SubItems.Add(items[3]);
+            
             return lvi;
         }
 

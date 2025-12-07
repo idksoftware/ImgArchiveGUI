@@ -42,8 +42,8 @@ namespace iabase
             m_workingPath = workingPath;
 
             InitializeComponent();
-            imageListImportQueueList.Images.Add(Image.FromFile("notCheckout64.bmp"));
-            imageListImportQueueList.Images.Add(Image.FromFile("checkout64.bmp"));
+            //imageListImportQueueList.Images.Add(Image.FromFile("notCheckout64.bmp"));
+            //imageListImportQueueList.Images.Add(Image.FromFile("checkout64.bmp"));
             CreateLocalAppPath();
             importQueueFile = currentUserpath;
             importQueueFile += "\\ImportQueue.txt";
