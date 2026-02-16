@@ -32,7 +32,7 @@ namespace iachkout
         // file option contains file with list of files so open.
         protected override void TwoArg()
         {
-            var form = new CheckOutMultiForm(file, exePath, workPath);
+            var form = new CheckOutMultiForm(file, exePath, installPath);
             form.FormClosed += new FormClosedEventHandler(FormClosed);
             Application.Run(form);
         }

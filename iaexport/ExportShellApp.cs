@@ -25,13 +25,13 @@ namespace iachkout
         // Single file 
         protected override void OneArg()
         {
-            Application.Run(new PropertiesForm(exePath, workPath, file, workspacePath, userPath));
+            Application.Run(new PropertiesForm(exePath, installPath, file, workspacePath, userPath));
         }
 
         // file option contains file with list of files so open.
         protected override void TwoArg()
         {
-            Application.Run(new ExportForm(file, exePath, workPath /*, userPath, workspacePath, picturePath*/));
+            Application.Run(new ExportForm(file, exePath, installPath /*, userPath, workspacePath, picturePath*/));
 
         }
         protected override void PathError()

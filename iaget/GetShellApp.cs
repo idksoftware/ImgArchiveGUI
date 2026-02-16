@@ -16,7 +16,7 @@ namespace iaget
         // No file so open with option to add files
         protected override void NoArg()
         {
-            var form = new MainForm(exePath, workPath);
+            var form = new MainForm(exePath, installPath);
             form.FormClosed += new FormClosedEventHandler(FormClosed);
             Application.Run(form);
         }
@@ -24,7 +24,7 @@ namespace iaget
         // Single file 
         protected override void OneArg()
         {
-            var form = new MainForm(exePath, workPath);
+            var form = new MainForm(exePath, installPath);
             form.FormClosed += new FormClosedEventHandler(FormClosed);
             Application.Run(form);
         }
@@ -32,7 +32,7 @@ namespace iaget
         // file option contains file with list of files so open.
         protected override void TwoArg()
         {
-            var form = new MainForm(exePath, workPath);
+            var form = new MainForm(exePath, installPath);
             form.FormClosed += new FormClosedEventHandler(FormClosed);
             Application.Run(form);
         }
