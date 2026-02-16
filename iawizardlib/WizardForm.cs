@@ -8,11 +8,12 @@ using System.Threading.Tasks;
 using iaforms;
 using IDK.Gui;
 using IDK.Gui.Wizard;
+using iabase;
 
 namespace iawizardlib
 {
     /// <summary>
-    /// Summary description for Form1.
+    /// Summary description for ImportFolderListForm.
     /// </summary>
     public class WizardForm : System.Windows.Forms.Form
     {

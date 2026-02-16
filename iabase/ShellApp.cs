@@ -1,4 +1,4 @@
-﻿using iaforms;
+﻿
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,7 +11,7 @@ namespace iabase
     {
         protected string tempPath;
         protected string file = "";
-        protected string workPath;
+        protected string installPath;
         protected string exePath;
         protected string userPath;
         protected string workspacePath;
@@ -23,7 +23,7 @@ namespace iabase
             RegSetting regSetting = new RegSetting();
             regSetting.ReadRegister();
             file = "";
-            workPath = regSetting.InstallPath;
+            installPath = regSetting.InstallPath;
             exePath = regSetting.ExePath;
             tempPath = regSetting.TempPath;
             userPath = regSetting.UserPath;

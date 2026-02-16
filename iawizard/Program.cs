@@ -5,6 +5,7 @@ using System.Windows.Forms;
 using IDK.Gui;
 using iaforms;
 using iawizardlib;
+using iabase;
 
 namespace iawizard
 {

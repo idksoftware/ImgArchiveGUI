@@ -19,7 +19,7 @@ namespace iaimport
             string file = "";
             RegSetting regSetting = new RegSetting();
             regSetting.ReadRegister();
-            String workPath = regSetting.InstallPath;
+            String installPath = regSetting.InstallPath;
             String exePath = regSetting.IaexePath;
             String userPath = regSetting.UserPath;
             Application.EnableVisualStyles();
@@ -39,7 +39,7 @@ namespace iaimport
                 //string box_title = "Image Archive";
                 //MessageBox.Show(box_msg, box_title);
                 //Application.Run(new FolderImportForm(exePath, workPath));
-                Application.Run(new ImportQueueForm(workPath, exePath));
+                Application.Run(new ImportQueueForm(installPath, exePath));
             }
             /*
             if (!System.IO.File.Exists(file))

@@ -881,7 +881,7 @@
             Controls.Add(buttonOk);
             Margin = new Padding(4);
             Name = "EditDateForm";
-            Text = "Form1";
+            Text = "ImportFolderListForm";
             ((System.ComponentModel.ISupportInitialize)numericUpDownDay).EndInit();
             ((System.ComponentModel.ISupportInitialize)numericUpDownMonth).EndInit();
             ((System.ComponentModel.ISupportInitialize)numericUpDownYear).EndInit();

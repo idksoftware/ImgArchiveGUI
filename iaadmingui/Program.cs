@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using iaforms;
 using System.IO;
+using iabase;
 
 namespace iaadmingui
 {

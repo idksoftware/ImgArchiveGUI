@@ -9,7 +9,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using static iaforms.ArchiveObject;
+using iabase;
 
 namespace iaadmingui
 {
