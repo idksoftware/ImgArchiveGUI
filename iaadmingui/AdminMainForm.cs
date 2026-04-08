@@ -32,9 +32,10 @@ namespace iaadmingui
         {
             RegSetting regSetting = new RegSetting();
             regSetting.ReadRegister();
-            String workPath = regSetting.TempPath;
+            String workPath = Path.GetTempPath();
+
             String exePath = regSetting.IaexePath;
-            UpdateChanges.WorkingPath = workPath;
+            UpdateChanges.WorkingPath = Path.GetTempPath();
             UpdateChanges.ExePath = exePath;
             UpdateChanges.FilePath = workPath;
 

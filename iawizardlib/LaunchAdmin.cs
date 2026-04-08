@@ -42,6 +42,7 @@ namespace iawizardlib
         string exePath;
         string filePath;
         string output;
+        string errorMessage;
         ExitCode exitCode = ExitCode.Fatal;
         // Explicit static constructor to tell C# compiler
         // not to mark type as beforefieldinit
@@ -126,6 +127,8 @@ namespace iawizardlib
             }
         }
 
+        public string ErrorMessage { get => errorMessage; }
+
         public string Output { get => output; set => output = value; }
 
         /*
@@ -171,87 +174,97 @@ namespace iawizardlib
         /// </summary>
         public async Task LaunchCommand()
         {
-
             eventHandled = new TaskCompletionSource<bool>();
 
             using (ImgaProcess = new Process())
             {
-
                 try
                 {
-
-
                     // Use ProcessStartInfo class.
                     ProcessStartInfo startInfo = new ProcessStartInfo();
-                    //startInfo.RedirectStandardOutput = true;
                     startInfo.CreateNoWindow = true;
-                    //startInfo.CreateNoWindow = false;
                     startInfo.UseShellExecute = false;
+                    startInfo.RedirectStandardOutput = true;
+                    startInfo.RedirectStandardError = true; // Set BEFORE starting process
                     startInfo.WorkingDirectory = path;
                     String command = this.ExePath + "\\iaadmin.exe";
                     startInfo.FileName = command;
                     startInfo.WindowStyle = ProcessWindowStyle.Hidden;
-                    //startInfo.Arguments = "add --source-path=\"Z:\\Pictures/Photos/LightRoom backup/temp/DCIM/100D3200\" --events";
                     startInfo.Arguments = arguments;
 
                     System.Diagnostics.Debug.WriteLine("Arguments: " + arguments);
 
-                    startInfo.RedirectStandardOutput = true;
                     Process process = Process.Start(startInfo);
                     process.EnableRaisingEvents = true;
                     process.Exited += new EventHandler(OnProcessExited);
-                    output = process.StandardOutput.ReadToEnd();
-                    //var result = Regex.Split(output, "\r\n|\r|\n");
-                    int pos = output.IndexOf("<?xml version=\"1.0\" encoding=\"UTF-8\"?>");
                     
-                    // If not quiet output console loging i.e. debug loggin on then look for xml header.
-                    if (pos != 0)
+                    // Read output asynchronously to avoid blocking
+                    //output = await process.StandardOutput.ReadToEndAsync();
+                    
+                    // Wait for process to exit properly
+                    process.WaitForExitAsync();
+                    try
                     {
-                        output = output.Substring(pos, output.Length - pos);
-                    }
-                    string isXML = output.Substring(0, 38);
-                    if (!isXML.Equals("<?xml version=\"1.0\" encoding=\"UTF-8\"?>"))
+                        output = process.StandardOutput.ReadToEnd();
+                    } catch (Exception ex)
                     {
-                        exitCode = ExitCode.Fatal;
                         return;
                     }
-                    process.StartInfo.RedirectStandardError = true;
-
-                    int ec = process.ExitCode;
-                    /*
-                    const int SLEEP_AMOUNT = 100;
-                    while (!eventHandled)
+                    // Validate output length before substring operations
+                    if (string.IsNullOrEmpty(output))
                     {
-                        elapsedTime += SLEEP_AMOUNT;
-
-                        Thread.Sleep(SLEEP_AMOUNT);
-
+                        exitCode = ExitCode.Fatal;
+                        if (StatusChanged != null)
+                        {
+                            StatusChanged(Status.Error);
+                        }
+                        return;
+                    }
+                    
+                    // Find XML header position
+                    int pos = output.IndexOf("<?xml version=\"1.0\" encoding=\"UTF-8\"?>");
+                    
+                    // If not quiet output console logging i.e. debug logging on then look for xml header.
+                    if (pos > 0 && pos < output.Length)
+                    {
+                        output = output.Substring(pos);
+                    }
+                    
+                    // Validate XML header with proper length check
+                    const string xmlHeader = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>";
+                    if (output.Length < xmlHeader.Length || !output.StartsWith(xmlHeader))
+                    {
+                        exitCode = ExitCode.Fatal;
+                        if (StatusChanged != null)
+                        {
+                            StatusChanged(Status.Error);
+                        }
+                        return;
                     }
 
-                    process.WaitForExit();
+                    System.Diagnostics.Debug.WriteLine("Output: " + output);
+                    SetProcessExitCode(process.ExitCode);
+                    
                     if (StatusChanged != null)
                     {
                         StatusChanged(Status.Completed);
                     }
-                    */
-                    System.Diagnostics.Debug.WriteLine("Output: " + output);
-                    SetProcessExitCode(ec);
                 }
                 catch (Exception ex)
                 {
+                    System.Diagnostics.Debug.WriteLine("Error in LaunchCommand: " + ex.Message);
+                    errorMessage = ex.Message;
+                    exitCode = ExitCode.Fatal;
                     if (StatusChanged != null)
                     {
                         StatusChanged(Status.Error);
                     }
                     return;
                 }
-                // Wait for Exited event, but not more than 10 seconds.
+                
+                // Wait for Exited event, but not more than 30 seconds.
                 await Task.WhenAny(eventHandled.Task, Task.Delay(30000));
-
-
             }
-
-            
         }
 
         private void SetProcessExitCode(int ec)

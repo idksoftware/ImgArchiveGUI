@@ -64,12 +64,6 @@
     <Compile Update="FolderImportForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="ImportFolderListForm.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="ImportProressDialog.cs">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Update="ImportQueueForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -86,9 +80,6 @@
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="LogViewForm.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="NetworkComputersForm.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="ProgressForm.cs">
