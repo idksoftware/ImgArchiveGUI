@@ -60,6 +60,7 @@ namespace iaforms
         XmlDocument document = new XmlDocument();
 
         TemplateObject templateObject = null;
+
         public XMLTemplate(string xmlString)
         {
             if (xmlString == null)

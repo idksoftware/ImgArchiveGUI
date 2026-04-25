@@ -397,7 +397,10 @@ namespace iaadmingui
                 MessageBox.Show(box_msg, box_title, MessageBoxButtons.OK);
                 System.Windows.Forms.Application.Exit();
             }
-            
+            if (output == null)
+            {
+                return;
+            }
             m_xmlTemplate = new XMLTemplate(output);
             m_xmlTemplate.Process();
             m_templateObject = m_xmlTemplate.TemplateObject;
