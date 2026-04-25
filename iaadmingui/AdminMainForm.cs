@@ -10,6 +10,7 @@ using System.Windows.Forms;
 using System.Diagnostics;
 using System.IO;
 using iaforms;
+using iabase;
 using iawizardlib;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.Button;
 
@@ -17,7 +18,7 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement.Button;
 namespace iaadmingui
 {
 
-    
+
 
 
     public partial class AdminMainForm : Form
@@ -31,9 +32,10 @@ namespace iaadmingui
         {
             RegSetting regSetting = new RegSetting();
             regSetting.ReadRegister();
-            String workPath = regSetting.TempPath;
+            String workPath = Path.GetTempPath();
+
             String exePath = regSetting.IaexePath;
-            UpdateChanges.WorkingPath = workPath;
+            UpdateChanges.WorkingPath = Path.GetTempPath();
             UpdateChanges.ExePath = exePath;
             UpdateChanges.FilePath = workPath;
 
@@ -70,16 +72,16 @@ namespace iaadmingui
 
         private void tabMainControl_SelectedIndexChanged(object sender, EventArgs e)
         {
-            
 
-           Debug.WriteLine("Send to debug output.");
-         
+
+            Debug.WriteLine("Send to debug output.");
+
         }
-        
-        
 
-        
-        
+
+
+
+
         // ExifTool
 
         private async void LoadExifToolItems()
@@ -153,7 +155,7 @@ namespace iaadmingui
         private void AdminMainForm_Load(object sender, EventArgs e)
         {
             SwitchView(new GeneralUC());
-            
+
             UpdateChanges.UnSavedChanges = false;
         }
 
@@ -163,7 +165,7 @@ namespace iaadmingui
             // Further initialization of v here
 
             SwitchView(v);
-            
+
         }
 
         private void SwitchView(UserControl newView)
@@ -183,9 +185,9 @@ namespace iaadmingui
             m_currentView = (IViewPage)newView;
         }
 
-       
-            
-        
+
+
+
 
         private void generalToolStripMenuItem_Click(object sender, EventArgs e)
         {
@@ -243,6 +245,14 @@ namespace iaadmingui
             SwitchView(v);
         }
 
+        private void cloudBackupToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            CloudBackupUC v = new CloudBackupUC();
+            // Further initialization of v here
+
+            SwitchView(v);
+        }
+
         private void syncToolStripMenuItem_Click(object sender, EventArgs e)
         {
             UserControl v = new SyncUC();
@@ -294,6 +304,8 @@ namespace iaadmingui
         }
 
         
+
+
 
 
 

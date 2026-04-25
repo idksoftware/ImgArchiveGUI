@@ -1,4 +1,6 @@
-﻿using iaforms;
+﻿using iabase;
+using iaforms;
+using iawizardlib;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -9,7 +11,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using static iaforms.ArchiveObject;
 
 namespace iaadmingui
 {
@@ -311,7 +312,7 @@ namespace iaadmingui
             string output = launchCommand.Output;
             if (launchCommand.ProcessExitCode == iawizardlib.LaunchAdmin.ExitCode.Fatal)
             {
-                string box_msg = output;
+                string box_msg = launchCommand.ErrorMessage;
 
                 string box_title = "ImgArchive Error";
 
@@ -333,7 +334,7 @@ namespace iaadmingui
             string arguments = "show --setting=folders --format-type=xml --silent";
             PropertiesCommand(arguments);
 
-            m_xmlFolders = new XMLFolders(Output);
+            m_xmlFolders = new XMLFolders(m_output);
             m_xmlFolders.Process();
             m_foldersObject = m_xmlFolders.Folders;
 

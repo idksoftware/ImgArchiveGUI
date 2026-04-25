@@ -54,7 +54,7 @@
             ClientSize = new Size(800, 450);
             Controls.Add(labelOutput);
             Name = "ImportStatusForm";
-            Text = "Form1";
+            Text = "ImportFolderListForm";
             Load += ImportStatusForm_Load;
             ResumeLayout(false);
             PerformLayout();

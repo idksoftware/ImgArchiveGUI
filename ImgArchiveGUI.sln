@@ -42,6 +42,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "iawizardlib", "iawizardlib\
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "wizard", "wizard\wizard.csproj", "{27CA5006-5AF4-6E12-80A6-AAB804573CDD}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "iadrvscan", "iadrvscan\iadrvscan.csproj", "{9C63FFE2-157F-070E-E957-E6D165978683}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "iascanner", "iascanner\iascanner.csproj", "{9DAF59FA-8BCB-9B77-F52A-DCDEA16866AD}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -104,6 +108,14 @@ Global
 		{27CA5006-5AF4-6E12-80A6-AAB804573CDD}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{27CA5006-5AF4-6E12-80A6-AAB804573CDD}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{27CA5006-5AF4-6E12-80A6-AAB804573CDD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9C63FFE2-157F-070E-E957-E6D165978683}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9C63FFE2-157F-070E-E957-E6D165978683}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9C63FFE2-157F-070E-E957-E6D165978683}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9C63FFE2-157F-070E-E957-E6D165978683}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9DAF59FA-8BCB-9B77-F52A-DCDEA16866AD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9DAF59FA-8BCB-9B77-F52A-DCDEA16866AD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9DAF59FA-8BCB-9B77-F52A-DCDEA16866AD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9DAF59FA-8BCB-9B77-F52A-DCDEA16866AD}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

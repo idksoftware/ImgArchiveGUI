@@ -9,7 +9,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using static iaforms.ArchiveObject;
+using iaforms;
+using iabase;
 
 namespace iaadmingui
 {
@@ -34,11 +35,11 @@ namespace iaadmingui
             textBoxDerivativeBackup1.Text = m_vaultObject.Derivative.BackupOne.Path;
             textBoxDerivativeBackup2.Text = m_vaultObject.Derivative.BackupTwo.Path;
 
-            checkBoxMasterBackup1Enabled.Checked = isEnabled(m_vaultObject.Master.BackupOne.Enabled);
-            checkBoxMasterBackup2Enabled.Checked = isEnabled(m_vaultObject.Master.BackupTwo.Enabled);
+            checkBoxMasterBackup1Enabled.Checked = ArchiveObject.isEnabled(m_vaultObject.Master.BackupOne.Enabled);
+            checkBoxMasterBackup2Enabled.Checked = ArchiveObject.isEnabled(m_vaultObject.Master.BackupTwo.Enabled);
 
-            checkBoxDerivativeBackup1.Checked = isEnabled(m_vaultObject.Derivative.BackupOne.Enabled);
-            checkBoxDerivativeBackup2.Checked = isEnabled(m_vaultObject.Derivative.BackupTwo.Enabled);
+            checkBoxDerivativeBackup1.Checked = ArchiveObject.isEnabled(m_vaultObject.Derivative.BackupOne.Enabled);
+            checkBoxDerivativeBackup2.Checked = ArchiveObject.isEnabled(m_vaultObject.Derivative.BackupTwo.Enabled);
         }
         public void Apply()
         {
@@ -105,7 +106,7 @@ namespace iaadmingui
                 m_updated = true;
             }
 
-            if (checkBoxMasterBackup1Enabled.Checked != isEnabled(m_vaultObject.Master.BackupOne.Enabled))
+            if (checkBoxMasterBackup1Enabled.Checked != ArchiveObject.isEnabled(m_vaultObject.Master.BackupOne.Enabled))
             {
                 UpdateArchive("config --master BackupOneEnabled=" + ((checkBoxMasterBackup1Enabled.Checked) ? "True" : "false")
                                                                                                 + " --format-type=xml");
@@ -116,7 +117,7 @@ namespace iaadmingui
                 }
                 m_updated = true;
             }
-            if (checkBoxMasterBackup2Enabled.Checked != isEnabled(m_vaultObject.Master.BackupTwo.Enabled))
+            if (checkBoxMasterBackup2Enabled.Checked != ArchiveObject.isEnabled(m_vaultObject.Master.BackupTwo.Enabled))
             {
                 UpdateArchive("config --master BackupTwoEnabled=" + ((checkBoxMasterBackup2Enabled.Checked) ? "True" : "false")
                                                                                                 + " --format-type=xml");
@@ -128,7 +129,7 @@ namespace iaadmingui
                 m_updated = true;
             }
 
-            if (checkBoxDerivativeBackup1.Checked != isEnabled(m_vaultObject.Derivative.BackupOne.Enabled))
+            if (checkBoxDerivativeBackup1.Checked != ArchiveObject.isEnabled(m_vaultObject.Derivative.BackupOne.Enabled))
             {
                 UpdateArchive("config --derivative BackupOneEnabled=" + ((checkBoxDerivativeBackup1.Checked) ? "True" : "false")
                                                                                                 + " --format-type=xml");
@@ -139,7 +140,7 @@ namespace iaadmingui
                 }
                 m_updated = true;
             }
-            if (checkBoxDerivativeBackup2.Checked != isEnabled(m_vaultObject.Derivative.BackupTwo.Enabled))
+            if (checkBoxDerivativeBackup2.Checked != ArchiveObject.isEnabled(m_vaultObject.Derivative.BackupTwo.Enabled))
             {
                 UpdateArchive("config --derivative BackupTwoEnabled=" + ((checkBoxDerivativeBackup2.Checked) ? "True" : "false")
                                                                                                 + " --format-type=xml");
@@ -184,20 +185,20 @@ namespace iaadmingui
                 return true;
             }
 
-            if (checkBoxMasterBackup2Enabled.Checked != isEnabled(m_vaultObject.Master.BackupOne.Enabled))
+            if (checkBoxMasterBackup2Enabled.Checked != ArchiveObject.isEnabled(m_vaultObject.Master.BackupOne.Enabled))
             {
                 return true;
             }
-            if (checkBoxMasterBackup2Enabled.Checked != isEnabled(m_vaultObject.Master.BackupOne.Enabled))
+            if (checkBoxMasterBackup2Enabled.Checked != ArchiveObject.isEnabled(m_vaultObject.Master.BackupOne.Enabled))
             {
                 return true;
             }
 
-            if (checkBoxDerivativeBackup1.Checked != isEnabled(m_vaultObject.Derivative.BackupOne.Enabled))
+            if (checkBoxDerivativeBackup1.Checked != ArchiveObject.isEnabled(m_vaultObject.Derivative.BackupOne.Enabled))
             {
                 return true;
             }
-            if (checkBoxDerivativeBackup2.Checked != isEnabled(m_vaultObject.Derivative.BackupOne.Enabled))
+            if (checkBoxDerivativeBackup2.Checked != ArchiveObject.isEnabled(m_vaultObject.Derivative.BackupOne.Enabled))
             {
                 return true;
             }

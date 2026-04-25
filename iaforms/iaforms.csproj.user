@@ -7,6 +7,12 @@
     <Compile Update="AllowItemsEditForm.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="AttachedDrivesForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BulkMetadataForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="CameraChangeForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -16,7 +22,13 @@
     <Compile Update="ChangeKeywordForm.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="ChangeKeywordStringForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="ChangeTagForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="ChangeTagStringForm.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="ChangeTitleForm.cs">
@@ -32,6 +44,27 @@
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="CheckoutProgressForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="DriveImagesForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="ImportMetadataForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="ScanDriveForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="DrivePropertiesForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="ErrorsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="FolderImportForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="ImportQueueForm.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="JournalListForm.cs">
@@ -59,6 +92,9 @@
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="TagForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="WarningsForm.cs">
       <SubType>Form</SubType>
     </Compile>
   </ItemGroup>
