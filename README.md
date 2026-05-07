@@ -3,4 +3,4 @@ These applications provide a graphical interface between ImgArchive command line
 
 [iatray application](./iatray/README.md)
 
-[iaimport application](./iaimport/README.md
+[iaimport application](./iaimport/README.md)
