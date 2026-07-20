@@ -49,14 +49,9 @@ namespace iabrowserlib
             Thread.Sleep(5000);
             InitializeComponent();
 
-
-
             workPath = w;
             exePath = e;
             installPath = i;
-
-
-
 
             statusStripBottom.LayoutStyle = ToolStripLayoutStyle.HorizontalStackWithOverflow;
             toolStripStatusCurrentAlbum.Alignment = ToolStripItemAlignment.Right;
@@ -457,16 +452,16 @@ namespace iabrowserlib
                     {
 
                         string fullXMLPath = folder.FullName + "\\" + selItem.Text;
-                        //PropertiesForm form = new PropertiesForm(fullXMLPath);
-                        //form.setPaths()
-                        //form.Show();
+                        PropertiesForm form = new PropertiesForm(exePath, workPath, fullXMLPath, m_workspacePath, m_userspacePath);
+                        form.Show();
                     }
                 }
                 else
                 {
 
                     string fullXMLPath = Path.Combine(folder.FullName, focusedItem.Text);
-                    //(new PropertiesForm(fullXMLPath)).Show();
+                    PropertiesForm form = new PropertiesForm(exePath, workPath, fullXMLPath, m_workspacePath, m_userspacePath);
+                    form.Show();
                 }
 
             }
