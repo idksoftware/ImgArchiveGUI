@@ -6,9 +6,12 @@ using System.Threading.Tasks;
 using System.Xml.Linq;
 using System.Xml.Serialization;
 using static iabrowserlib.Album;
+using iabase;
 
 namespace iabrowserlib
 {
+    
+    /*
     class AlbumInfo
     {
 
@@ -96,7 +99,7 @@ namespace iabrowserlib
             }
         }
     }
-
+    */
     /// <summary>
     /// Manages album operations including loading, adding, and retrieving album information.
     /// Handles album file I/O operations and maintains an in-memory collection of albums.
@@ -328,7 +331,7 @@ namespace iabrowserlib
     }
 
     
-
+    /*
     [XmlRoot("Collection")]
     public class AlbumCollection
     {
@@ -387,6 +390,7 @@ namespace iabrowserlib
         [XmlElement("Title")]
         public string Title { get; set; }
     }
+    */
    
 }
 

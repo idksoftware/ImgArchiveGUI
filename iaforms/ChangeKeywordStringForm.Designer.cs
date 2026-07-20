@@ -43,19 +43,20 @@
             // 
             // label2
             // 
-            label2.Location = new Point(12, 88);
+            label2.Location = new Point(10, 70);
             label2.Margin = new Padding(2, 0, 2, 0);
             label2.Name = "label2";
-            label2.Size = new Size(368, 59);
+            label2.Size = new Size(294, 47);
             label2.TabIndex = 99;
             label2.Text = "This is use to select folders that contain images that are to be impored into the archive.";
             // 
             // pictureBox4
             // 
             pictureBox4.Image = (Image)resources.GetObject("pictureBox4.Image");
-            pictureBox4.Location = new Point(12, 12);
+            pictureBox4.Location = new Point(10, 10);
+            pictureBox4.Margin = new Padding(2, 2, 2, 2);
             pictureBox4.Name = "pictureBox4";
-            pictureBox4.Size = new Size(57, 61);
+            pictureBox4.Size = new Size(46, 49);
             pictureBox4.TabIndex = 98;
             pictureBox4.TabStop = false;
             // 
@@ -64,19 +65,20 @@
             label23.AutoSize = true;
             label23.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label23.ForeColor = SystemColors.Highlight;
-            label23.Location = new Point(85, 22);
+            label23.Location = new Point(68, 18);
+            label23.Margin = new Padding(2, 0, 2, 0);
             label23.Name = "label23";
-            label23.Size = new Size(178, 29);
+            label23.Size = new Size(237, 25);
             label23.TabIndex = 97;
-            label23.Text = "Bulk Metadata";
+            label23.Text = "Change Keyword string";
             // 
             // buttonCancel
             // 
             buttonCancel.DialogResult = DialogResult.Cancel;
-            buttonCancel.Location = new Point(108, 573);
-            buttonCancel.Margin = new Padding(4, 6, 4, 6);
+            buttonCancel.Location = new Point(86, 458);
+            buttonCancel.Margin = new Padding(3, 5, 3, 5);
             buttonCancel.Name = "buttonCancel";
-            buttonCancel.Size = new Size(124, 44);
+            buttonCancel.Size = new Size(99, 35);
             buttonCancel.TabIndex = 96;
             buttonCancel.Text = "&Cancel";
             buttonCancel.UseVisualStyleBackColor = true;
@@ -85,10 +87,10 @@
             // buttonOk
             // 
             buttonOk.DialogResult = DialogResult.OK;
-            buttonOk.Location = new Point(256, 573);
-            buttonOk.Margin = new Padding(4, 6, 4, 6);
+            buttonOk.Location = new Point(205, 458);
+            buttonOk.Margin = new Padding(3, 5, 3, 5);
             buttonOk.Name = "buttonOk";
-            buttonOk.Size = new Size(124, 44);
+            buttonOk.Size = new Size(99, 35);
             buttonOk.TabIndex = 95;
             buttonOk.Text = "&Ok";
             buttonOk.UseVisualStyleBackColor = true;
@@ -96,10 +98,10 @@
             // 
             // buttonDelete
             // 
-            buttonDelete.Location = new Point(256, 272);
-            buttonDelete.Margin = new Padding(4, 6, 4, 6);
+            buttonDelete.Location = new Point(205, 218);
+            buttonDelete.Margin = new Padding(3, 5, 3, 5);
             buttonDelete.Name = "buttonDelete";
-            buttonDelete.Size = new Size(124, 44);
+            buttonDelete.Size = new Size(99, 35);
             buttonDelete.TabIndex = 94;
             buttonDelete.Text = "Delete";
             buttonDelete.UseVisualStyleBackColor = true;
@@ -107,10 +109,10 @@
             // 
             // buttonEdit
             // 
-            buttonEdit.Location = new Point(256, 217);
-            buttonEdit.Margin = new Padding(4, 6, 4, 6);
+            buttonEdit.Location = new Point(205, 174);
+            buttonEdit.Margin = new Padding(3, 5, 3, 5);
             buttonEdit.Name = "buttonEdit";
-            buttonEdit.Size = new Size(124, 44);
+            buttonEdit.Size = new Size(99, 35);
             buttonEdit.TabIndex = 93;
             buttonEdit.Text = "Edit";
             buttonEdit.UseVisualStyleBackColor = true;
@@ -118,10 +120,10 @@
             // 
             // buttonAdd
             // 
-            buttonAdd.Location = new Point(256, 162);
-            buttonAdd.Margin = new Padding(4, 6, 4, 6);
+            buttonAdd.Location = new Point(205, 130);
+            buttonAdd.Margin = new Padding(3, 5, 3, 5);
             buttonAdd.Name = "buttonAdd";
-            buttonAdd.Size = new Size(124, 44);
+            buttonAdd.Size = new Size(99, 35);
             buttonAdd.TabIndex = 92;
             buttonAdd.Text = "Add";
             buttonAdd.UseVisualStyleBackColor = true;
@@ -130,17 +132,17 @@
             // tagListBox
             // 
             tagListBox.FormattingEnabled = true;
-            tagListBox.Location = new Point(12, 162);
-            tagListBox.Margin = new Padding(4, 6, 4, 6);
+            tagListBox.Location = new Point(10, 130);
+            tagListBox.Margin = new Padding(3, 5, 3, 5);
             tagListBox.Name = "tagListBox";
-            tagListBox.Size = new Size(188, 379);
+            tagListBox.Size = new Size(151, 304);
             tagListBox.TabIndex = 91;
             // 
             // ChangeKeywordStringForm
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(414, 642);
+            ClientSize = new Size(331, 514);
             Controls.Add(label2);
             Controls.Add(pictureBox4);
             Controls.Add(label23);
@@ -150,6 +152,7 @@
             Controls.Add(buttonEdit);
             Controls.Add(buttonAdd);
             Controls.Add(tagListBox);
+            Margin = new Padding(2, 2, 2, 2);
             Name = "ChangeKeywordStringForm";
             Text = "ChangeKeywordStringForm";
             Load += ChangeKeywordStringForm_Load;

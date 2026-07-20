@@ -44,10 +44,10 @@
             // buttonCancel
             // 
             buttonCancel.DialogResult = DialogResult.Cancel;
-            buttonCancel.Location = new Point(117, 560);
-            buttonCancel.Margin = new Padding(4, 6, 4, 6);
+            buttonCancel.Location = new Point(94, 448);
+            buttonCancel.Margin = new Padding(3, 5, 3, 5);
             buttonCancel.Name = "buttonCancel";
-            buttonCancel.Size = new Size(124, 44);
+            buttonCancel.Size = new Size(99, 35);
             buttonCancel.TabIndex = 38;
             buttonCancel.Text = "&Cancel";
             buttonCancel.UseVisualStyleBackColor = true;
@@ -56,10 +56,10 @@
             // buttonOk
             // 
             buttonOk.DialogResult = DialogResult.OK;
-            buttonOk.Location = new Point(265, 560);
-            buttonOk.Margin = new Padding(4, 6, 4, 6);
+            buttonOk.Location = new Point(212, 448);
+            buttonOk.Margin = new Padding(3, 5, 3, 5);
             buttonOk.Name = "buttonOk";
-            buttonOk.Size = new Size(124, 44);
+            buttonOk.Size = new Size(99, 35);
             buttonOk.TabIndex = 37;
             buttonOk.Text = "&Ok";
             buttonOk.UseVisualStyleBackColor = true;
@@ -67,10 +67,10 @@
             // 
             // buttonDelete
             // 
-            buttonDelete.Location = new Point(265, 259);
-            buttonDelete.Margin = new Padding(4, 6, 4, 6);
+            buttonDelete.Location = new Point(212, 207);
+            buttonDelete.Margin = new Padding(3, 5, 3, 5);
             buttonDelete.Name = "buttonDelete";
-            buttonDelete.Size = new Size(124, 44);
+            buttonDelete.Size = new Size(99, 35);
             buttonDelete.TabIndex = 36;
             buttonDelete.Text = "Delete";
             buttonDelete.UseVisualStyleBackColor = true;
@@ -78,10 +78,10 @@
             // 
             // buttonEdit
             // 
-            buttonEdit.Location = new Point(265, 204);
-            buttonEdit.Margin = new Padding(4, 6, 4, 6);
+            buttonEdit.Location = new Point(212, 163);
+            buttonEdit.Margin = new Padding(3, 5, 3, 5);
             buttonEdit.Name = "buttonEdit";
-            buttonEdit.Size = new Size(124, 44);
+            buttonEdit.Size = new Size(99, 35);
             buttonEdit.TabIndex = 35;
             buttonEdit.Text = "Edit";
             buttonEdit.UseVisualStyleBackColor = true;
@@ -89,10 +89,10 @@
             // 
             // buttonAdd
             // 
-            buttonAdd.Location = new Point(265, 149);
-            buttonAdd.Margin = new Padding(4, 6, 4, 6);
+            buttonAdd.Location = new Point(212, 119);
+            buttonAdd.Margin = new Padding(3, 5, 3, 5);
             buttonAdd.Name = "buttonAdd";
-            buttonAdd.Size = new Size(124, 44);
+            buttonAdd.Size = new Size(99, 35);
             buttonAdd.TabIndex = 34;
             buttonAdd.Text = "Add";
             buttonAdd.UseVisualStyleBackColor = true;
@@ -101,18 +101,19 @@
             // tagListBox
             // 
             tagListBox.FormattingEnabled = true;
-            tagListBox.Location = new Point(21, 149);
-            tagListBox.Margin = new Padding(4, 6, 4, 6);
+            tagListBox.Location = new Point(17, 119);
+            tagListBox.Margin = new Padding(3, 5, 3, 5);
             tagListBox.Name = "tagListBox";
-            tagListBox.Size = new Size(188, 379);
+            tagListBox.Size = new Size(151, 304);
             tagListBox.TabIndex = 33;
             // 
             // pictureBox4
             // 
             pictureBox4.Image = (Image)resources.GetObject("pictureBox4.Image");
-            pictureBox4.Location = new Point(21, -1);
+            pictureBox4.Location = new Point(17, -1);
+            pictureBox4.Margin = new Padding(2, 2, 2, 2);
             pictureBox4.Name = "pictureBox4";
-            pictureBox4.Size = new Size(57, 61);
+            pictureBox4.Size = new Size(46, 49);
             pictureBox4.TabIndex = 89;
             pictureBox4.TabStop = false;
             // 
@@ -121,26 +122,27 @@
             label23.AutoSize = true;
             label23.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label23.ForeColor = SystemColors.Highlight;
-            label23.Location = new Point(94, 9);
+            label23.Location = new Point(75, 7);
+            label23.Margin = new Padding(2, 0, 2, 0);
             label23.Name = "label23";
-            label23.Size = new Size(178, 29);
+            label23.Size = new Size(202, 25);
             label23.TabIndex = 87;
-            label23.Text = "Bulk Metadata";
+            label23.Text = "Change Tags string";
             // 
             // label2
             // 
-            label2.Location = new Point(21, 75);
+            label2.Location = new Point(17, 60);
             label2.Margin = new Padding(2, 0, 2, 0);
             label2.Name = "label2";
-            label2.Size = new Size(368, 59);
+            label2.Size = new Size(294, 47);
             label2.TabIndex = 90;
             label2.Text = "This is use to select folders that contain images that are to be impored into the archive.";
             // 
             // ChangeTagStringForm
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(417, 624);
+            ClientSize = new Size(334, 499);
             Controls.Add(label2);
             Controls.Add(pictureBox4);
             Controls.Add(label23);
@@ -150,8 +152,10 @@
             Controls.Add(buttonEdit);
             Controls.Add(buttonAdd);
             Controls.Add(tagListBox);
+            Icon = (Icon)resources.GetObject("$this.Icon");
+            Margin = new Padding(2, 2, 2, 2);
             Name = "ChangeTagStringForm";
-            Text = "ChangeTagStringForm";
+            Text = "Change Tag String Form";
             Load += ChangeTagStringForm_Load;
             ((System.ComponentModel.ISupportInitialize)pictureBox4).EndInit();
             ResumeLayout(false);

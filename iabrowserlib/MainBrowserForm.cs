@@ -1018,7 +1018,20 @@ namespace iabrowserlib
 
         private void toolStripMenuItemAlbumListDetails_Click(object sender, EventArgs e)
         {
+            if (listViewAlbum.SelectedItems.Count > 0)
+            {
+                ListView.SelectedListViewItemCollection selectedList = listViewAlbum.SelectedItems;
 
+                foreach (ListViewItem item in selectedList)
+                {
+                    string title = item.SubItems[0].Text;
+                    AlbumInfo albumInfo = AlbumManager.GetAlbumInfo(title);
+
+                    // Create and show the AlbumInfoForm
+                    AlbumInfoForm form = new AlbumInfoForm(albumInfo);
+                    form.Show(); // or form.ShowDialog() for modal
+                }
+            }
         }
     }
 }
