@@ -53,8 +53,8 @@
             tableLayoutPanel.Controls.Add(textBoxDescription, 1, 4);
             tableLayoutPanel.Controls.Add(okButton, 1, 5);
             tableLayoutPanel.Dock = DockStyle.Fill;
-            tableLayoutPanel.Location = new Point(18, 21);
-            tableLayoutPanel.Margin = new Padding(6, 7, 6, 7);
+            tableLayoutPanel.Location = new Point(12, 14);
+            tableLayoutPanel.Margin = new Padding(4, 5, 4, 5);
             tableLayoutPanel.Name = "tableLayoutPanel";
             tableLayoutPanel.RowCount = 6;
             tableLayoutPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 10F));
@@ -63,18 +63,18 @@
             tableLayoutPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 10F));
             tableLayoutPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
             tableLayoutPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 10F));
-            tableLayoutPanel.Size = new Size(834, 611);
+            tableLayoutPanel.Size = new Size(556, 407);
             tableLayoutPanel.TabIndex = 0;
             // 
             // logoPictureBox
             // 
             logoPictureBox.Dock = DockStyle.Fill;
             logoPictureBox.Image = (Image)resources.GetObject("logoPictureBox.Image");
-            logoPictureBox.Location = new Point(6, 7);
-            logoPictureBox.Margin = new Padding(6, 7, 6, 7);
+            logoPictureBox.Location = new Point(4, 5);
+            logoPictureBox.Margin = new Padding(4, 5, 4, 5);
             logoPictureBox.Name = "logoPictureBox";
             tableLayoutPanel.SetRowSpan(logoPictureBox, 6);
-            logoPictureBox.Size = new Size(263, 597);
+            logoPictureBox.Size = new Size(175, 397);
             logoPictureBox.SizeMode = PictureBoxSizeMode.StretchImage;
             logoPictureBox.TabIndex = 12;
             logoPictureBox.TabStop = false;
@@ -82,11 +82,11 @@
             // labelProductName
             // 
             labelProductName.Dock = DockStyle.Fill;
-            labelProductName.Location = new Point(287, 0);
-            labelProductName.Margin = new Padding(12, 0, 6, 0);
-            labelProductName.MaximumSize = new Size(0, 39);
+            labelProductName.Location = new Point(191, 0);
+            labelProductName.Margin = new Padding(8, 0, 4, 0);
+            labelProductName.MaximumSize = new Size(0, 26);
             labelProductName.Name = "labelProductName";
-            labelProductName.Size = new Size(541, 39);
+            labelProductName.Size = new Size(361, 26);
             labelProductName.TabIndex = 19;
             labelProductName.Text = "Product Name";
             labelProductName.TextAlign = ContentAlignment.MiddleLeft;
@@ -94,11 +94,11 @@
             // labelVersion
             // 
             labelVersion.Dock = DockStyle.Fill;
-            labelVersion.Location = new Point(287, 61);
-            labelVersion.Margin = new Padding(12, 0, 6, 0);
-            labelVersion.MaximumSize = new Size(0, 39);
+            labelVersion.Location = new Point(191, 40);
+            labelVersion.Margin = new Padding(8, 0, 4, 0);
+            labelVersion.MaximumSize = new Size(0, 26);
             labelVersion.Name = "labelVersion";
-            labelVersion.Size = new Size(541, 39);
+            labelVersion.Size = new Size(361, 26);
             labelVersion.TabIndex = 0;
             labelVersion.Text = "Version";
             labelVersion.TextAlign = ContentAlignment.MiddleLeft;
@@ -106,11 +106,11 @@
             // labelCopyright
             // 
             labelCopyright.Dock = DockStyle.Fill;
-            labelCopyright.Location = new Point(287, 122);
-            labelCopyright.Margin = new Padding(12, 0, 6, 0);
-            labelCopyright.MaximumSize = new Size(0, 39);
+            labelCopyright.Location = new Point(191, 80);
+            labelCopyright.Margin = new Padding(8, 0, 4, 0);
+            labelCopyright.MaximumSize = new Size(0, 26);
             labelCopyright.Name = "labelCopyright";
-            labelCopyright.Size = new Size(541, 39);
+            labelCopyright.Size = new Size(361, 26);
             labelCopyright.TabIndex = 21;
             labelCopyright.Text = "Copyright";
             labelCopyright.TextAlign = ContentAlignment.MiddleLeft;
@@ -118,11 +118,11 @@
             // labelCompanyName
             // 
             labelCompanyName.Dock = DockStyle.Fill;
-            labelCompanyName.Location = new Point(287, 183);
-            labelCompanyName.Margin = new Padding(12, 0, 6, 0);
-            labelCompanyName.MaximumSize = new Size(0, 39);
+            labelCompanyName.Location = new Point(191, 120);
+            labelCompanyName.Margin = new Padding(8, 0, 4, 0);
+            labelCompanyName.MaximumSize = new Size(0, 26);
             labelCompanyName.Name = "labelCompanyName";
-            labelCompanyName.Size = new Size(541, 39);
+            labelCompanyName.Size = new Size(361, 26);
             labelCompanyName.TabIndex = 22;
             labelCompanyName.Text = "Company Name";
             labelCompanyName.TextAlign = ContentAlignment.MiddleLeft;
@@ -130,13 +130,13 @@
             // textBoxDescription
             // 
             textBoxDescription.Dock = DockStyle.Fill;
-            textBoxDescription.Location = new Point(287, 251);
-            textBoxDescription.Margin = new Padding(12, 7, 6, 7);
+            textBoxDescription.Location = new Point(191, 165);
+            textBoxDescription.Margin = new Padding(8, 5, 4, 5);
             textBoxDescription.Multiline = true;
             textBoxDescription.Name = "textBoxDescription";
             textBoxDescription.ReadOnly = true;
             textBoxDescription.ScrollBars = ScrollBars.Both;
-            textBoxDescription.Size = new Size(541, 291);
+            textBoxDescription.Size = new Size(361, 193);
             textBoxDescription.TabIndex = 23;
             textBoxDescription.TabStop = false;
             textBoxDescription.Text = "Description";
@@ -145,26 +145,26 @@
             // 
             okButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             okButton.DialogResult = DialogResult.Cancel;
-            okButton.Location = new Point(678, 556);
-            okButton.Margin = new Padding(6, 7, 6, 7);
+            okButton.Location = new Point(452, 370);
+            okButton.Margin = new Padding(4, 5, 4, 5);
             okButton.Name = "okButton";
-            okButton.Size = new Size(150, 48);
+            okButton.Size = new Size(100, 32);
             okButton.TabIndex = 24;
             okButton.Text = "&OK";
             // 
             // BrowserAboutBox
             // 
             AcceptButton = okButton;
-            AutoScaleDimensions = new SizeF(12F, 30F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(870, 653);
+            ClientSize = new Size(580, 435);
             Controls.Add(tableLayoutPanel);
             FormBorderStyle = FormBorderStyle.FixedDialog;
-            Margin = new Padding(6, 7, 6, 7);
+            Margin = new Padding(4, 5, 4, 5);
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "BrowserAboutBox";
-            Padding = new Padding(18, 21, 18, 21);
+            Padding = new Padding(12, 14, 12, 14);
             ShowIcon = false;
             ShowInTaskbar = false;
             StartPosition = FormStartPosition.CenterParent;

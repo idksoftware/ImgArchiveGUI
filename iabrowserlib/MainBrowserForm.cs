@@ -121,7 +121,7 @@ namespace iabrowserlib
 
 
 
-            string albumsPath = m_userspacePath + "\\.imga\\.albums";
+            string albumsPath = m_userspacePath + "\\album\\.imga\\library";
             AlbumManager albumManager = new AlbumManager(albumsPath, m_picturesPath);
             AlbumManager.LoadAlbums();
             Dictionary<string, AlbumInfo> albumList = albumManager.AlbumList;
@@ -883,7 +883,13 @@ namespace iabrowserlib
                         ext == ".tif")
                     {
                         checkIfUpToDate(image.DirectoryName, image.FullName, image.Name);
-                        IconUtils.makeThumbnails(image.DirectoryName, image.FullName, image.Name);
+
+
+
+
+
+
+                        //IconUtils.makeThumbnails(image.DirectoryName, image.FullName, image.Name);
                         string fileName = Path.GetFileNameWithoutExtension(image.FullName);
                         fileName = fileName + ".thumb.jpg";
                         string thumbPath = Path.Combine(image.DirectoryName + "\\.imga\\", fileName);
@@ -1008,6 +1014,11 @@ namespace iabrowserlib
         private void aboutToolStripMenuItem_Click(object sender, EventArgs e)
         {
             (new BrowserAboutBox()).ShowDialog();
+        }
+
+        private void toolStripMenuItemAlbumListDetails_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

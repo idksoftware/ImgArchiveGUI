@@ -90,6 +90,8 @@
             toolStripStatusCurrentPath = new ToolStripStatusLabel();
             toolStripStatusCurrentAlbum = new ToolStripStatusLabel();
             toolStripStatusCurrentGallery = new ToolStripStatusLabel();
+            contextMenuStripAlbumList = new ContextMenuStrip(components);
+            toolStripMenuItemAlbumListDetails = new ToolStripMenuItem();
             tabControlMain.SuspendLayout();
             tabPageCameraRoll.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)splitContainer2).BeginInit();
@@ -110,16 +112,18 @@
             splitContainer3.SuspendLayout();
             menuStrip1.SuspendLayout();
             statusStripBottom.SuspendLayout();
+            contextMenuStripAlbumList.SuspendLayout();
             SuspendLayout();
             // 
             // tabControlMain
             // 
+            tabControlMain.ContextMenuStrip = contextMenuStripAlbumList;
             tabControlMain.Controls.Add(tabPageCameraRoll);
             tabControlMain.Controls.Add(tabPageAlbums);
             tabControlMain.Controls.Add(tabPageGalleries);
             tabControlMain.Dock = DockStyle.Fill;
             tabControlMain.Location = new Point(0, 30);
-            tabControlMain.Margin = new Padding(4, 4, 4, 4);
+            tabControlMain.Margin = new Padding(4);
             tabControlMain.Name = "tabControlMain";
             tabControlMain.SelectedIndex = 0;
             tabControlMain.Size = new Size(989, 813);
@@ -130,9 +134,9 @@
             // 
             tabPageCameraRoll.Controls.Add(splitContainer2);
             tabPageCameraRoll.Location = new Point(4, 29);
-            tabPageCameraRoll.Margin = new Padding(4, 4, 4, 4);
+            tabPageCameraRoll.Margin = new Padding(4);
             tabPageCameraRoll.Name = "tabPageCameraRoll";
-            tabPageCameraRoll.Padding = new Padding(4, 4, 4, 4);
+            tabPageCameraRoll.Padding = new Padding(4);
             tabPageCameraRoll.Size = new Size(981, 780);
             tabPageCameraRoll.TabIndex = 0;
             tabPageCameraRoll.Text = "Camera Roll";
@@ -164,7 +168,7 @@
             treeViewPictures.Dock = DockStyle.Fill;
             treeViewPictures.ForeColor = SystemColors.ControlLightLight;
             treeViewPictures.Location = new Point(0, 0);
-            treeViewPictures.Margin = new Padding(4, 4, 4, 4);
+            treeViewPictures.Margin = new Padding(4);
             treeViewPictures.Name = "treeViewPictures";
             treeViewPictures.Size = new Size(355, 772);
             treeViewPictures.StateImageList = StateImageList;
@@ -203,7 +207,7 @@
             listViewPictures.ForeColor = SystemColors.ControlLightLight;
             listViewPictures.FullRowSelect = true;
             listViewPictures.Location = new Point(0, 0);
-            listViewPictures.Margin = new Padding(4, 4, 4, 4);
+            listViewPictures.Margin = new Padding(4);
             listViewPictures.Name = "listViewPictures";
             listViewPictures.ShowItemToolTips = true;
             listViewPictures.Size = new Size(615, 772);
@@ -283,10 +287,10 @@
             // 
             tabPageAlbums.Controls.Add(splitContainer1);
             tabPageAlbums.Location = new Point(4, 29);
-            tabPageAlbums.Margin = new Padding(4, 4, 4, 4);
+            tabPageAlbums.Margin = new Padding(4);
             tabPageAlbums.Name = "tabPageAlbums";
-            tabPageAlbums.Padding = new Padding(4, 4, 4, 4);
-            tabPageAlbums.Size = new Size(981, 782);
+            tabPageAlbums.Padding = new Padding(4);
+            tabPageAlbums.Size = new Size(981, 780);
             tabPageAlbums.TabIndex = 1;
             tabPageAlbums.Text = "Albums";
             tabPageAlbums.UseVisualStyleBackColor = true;
@@ -295,7 +299,7 @@
             // 
             splitContainer1.Dock = DockStyle.Fill;
             splitContainer1.Location = new Point(4, 4);
-            splitContainer1.Margin = new Padding(1, 1, 1, 1);
+            splitContainer1.Margin = new Padding(1);
             splitContainer1.Name = "splitContainer1";
             // 
             // splitContainer1.Panel1
@@ -305,7 +309,7 @@
             // splitContainer1.Panel2
             // 
             splitContainer1.Panel2.Controls.Add(listViewAlbumImages);
-            splitContainer1.Size = new Size(973, 774);
+            splitContainer1.Size = new Size(973, 772);
             splitContainer1.SplitterDistance = 321;
             splitContainer1.SplitterWidth = 3;
             splitContainer1.TabIndex = 0;
@@ -318,9 +322,9 @@
             listViewAlbum.Dock = DockStyle.Fill;
             listViewAlbum.ForeColor = SystemColors.HighlightText;
             listViewAlbum.Location = new Point(0, 0);
-            listViewAlbum.Margin = new Padding(1, 1, 1, 1);
+            listViewAlbum.Margin = new Padding(1);
             listViewAlbum.Name = "listViewAlbum";
-            listViewAlbum.Size = new Size(321, 774);
+            listViewAlbum.Size = new Size(321, 772);
             listViewAlbum.TabIndex = 0;
             listViewAlbum.UseCompatibleStateImageBehavior = false;
             listViewAlbum.View = View.Details;
@@ -349,9 +353,9 @@
             listViewAlbumImages.ForeColor = SystemColors.HighlightText;
             listViewAlbumImages.LargeImageList = imageListAlbumLarge;
             listViewAlbumImages.Location = new Point(0, 0);
-            listViewAlbumImages.Margin = new Padding(1, 1, 1, 1);
+            listViewAlbumImages.Margin = new Padding(1);
             listViewAlbumImages.Name = "listViewAlbumImages";
-            listViewAlbumImages.Size = new Size(649, 774);
+            listViewAlbumImages.Size = new Size(649, 772);
             listViewAlbumImages.TabIndex = 0;
             listViewAlbumImages.UseCompatibleStateImageBehavior = false;
             // 
@@ -365,9 +369,9 @@
             // 
             tabPageGalleries.Controls.Add(splitContainer3);
             tabPageGalleries.Location = new Point(4, 29);
-            tabPageGalleries.Margin = new Padding(1, 1, 1, 1);
+            tabPageGalleries.Margin = new Padding(1);
             tabPageGalleries.Name = "tabPageGalleries";
-            tabPageGalleries.Size = new Size(981, 782);
+            tabPageGalleries.Size = new Size(981, 780);
             tabPageGalleries.TabIndex = 2;
             tabPageGalleries.Text = "Galleries";
             tabPageGalleries.UseVisualStyleBackColor = true;
@@ -376,7 +380,7 @@
             // 
             splitContainer3.Dock = DockStyle.Fill;
             splitContainer3.Location = new Point(0, 0);
-            splitContainer3.Margin = new Padding(1, 1, 1, 1);
+            splitContainer3.Margin = new Padding(1);
             splitContainer3.Name = "splitContainer3";
             // 
             // splitContainer3.Panel1
@@ -386,7 +390,7 @@
             // splitContainer3.Panel2
             // 
             splitContainer3.Panel2.Controls.Add(listViewGalleriesImages);
-            splitContainer3.Size = new Size(981, 782);
+            splitContainer3.Size = new Size(981, 780);
             splitContainer3.SplitterDistance = 325;
             splitContainer3.SplitterWidth = 3;
             splitContainer3.TabIndex = 0;
@@ -399,7 +403,7 @@
             listViewGalleries.ForeColor = SystemColors.InfoText;
             listViewGalleries.Location = new Point(0, 0);
             listViewGalleries.Name = "listViewGalleries";
-            listViewGalleries.Size = new Size(325, 782);
+            listViewGalleries.Size = new Size(325, 780);
             listViewGalleries.TabIndex = 0;
             listViewGalleries.UseCompatibleStateImageBehavior = false;
             listViewGalleries.View = View.Details;
@@ -423,7 +427,7 @@
             listViewGalleriesImages.ForeColor = SystemColors.HighlightText;
             listViewGalleriesImages.Location = new Point(0, 0);
             listViewGalleriesImages.Name = "listViewGalleriesImages";
-            listViewGalleriesImages.Size = new Size(653, 782);
+            listViewGalleriesImages.Size = new Size(653, 780);
             listViewGalleriesImages.TabIndex = 0;
             listViewGalleriesImages.UseCompatibleStateImageBehavior = false;
             // 
@@ -609,6 +613,20 @@
             toolStripStatusCurrentGallery.Size = new Size(151, 20);
             toolStripStatusCurrentGallery.Text = "toolStripStatusLabel2";
             // 
+            // contextMenuStripAlbumList
+            // 
+            contextMenuStripAlbumList.ImageScalingSize = new Size(20, 20);
+            contextMenuStripAlbumList.Items.AddRange(new ToolStripItem[] { toolStripMenuItemAlbumListDetails });
+            contextMenuStripAlbumList.Name = "contextMenuStripAlbumList";
+            contextMenuStripAlbumList.Size = new Size(125, 28);
+            // 
+            // toolStripMenuItemAlbumListDetails
+            // 
+            toolStripMenuItemAlbumListDetails.Name = "toolStripMenuItemAlbumListDetails";
+            toolStripMenuItemAlbumListDetails.Size = new Size(124, 24);
+            toolStripMenuItemAlbumListDetails.Text = "Details";
+            toolStripMenuItemAlbumListDetails.Click += toolStripMenuItemAlbumListDetails_Click;
+            // 
             // MainBrowserForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -644,6 +662,7 @@
             menuStrip1.PerformLayout();
             statusStripBottom.ResumeLayout(false);
             statusStripBottom.PerformLayout();
+            contextMenuStripAlbumList.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }
@@ -713,5 +732,7 @@
         private ToolStripMenuItem fromFolderToolStripMenuItem;
         private ToolStripMenuItem helpToolStripMenuItem;
         private ToolStripMenuItem aboutToolStripMenuItem;
+        private ContextMenuStrip contextMenuStripAlbumList;
+        private ToolStripMenuItem toolStripMenuItemAlbumListDetails;
     }
 }

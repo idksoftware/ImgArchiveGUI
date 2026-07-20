@@ -52,7 +52,7 @@ namespace iaworkspacegui
 
         private void MainBrowserForm_Load(object sender, EventArgs e)
         {
-
+            InitializeComponent();
             GetUserPaths();
 
             /*
