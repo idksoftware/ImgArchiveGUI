@@ -9,6 +9,7 @@ using System.Windows.Forms.Design;
 
 namespace iabrowserlib
 { 
+    /*
     internal class Album
     {
         private static Dictionary<string, string> m_titleToFileName = new Dictionary<string, string>();
@@ -101,4 +102,5 @@ namespace iabrowserlib
 
         }
     }
+    */
 }

@@ -32,6 +32,7 @@ namespace iabrowserlib
         bool m_picturesEnabled;
         bool m_workspaceEnabled;
         string m_picturesPath;
+        string m_albumsPath;
         string m_workspacePath;
         private string m_userspacePath;
         String installPath;
@@ -121,8 +122,8 @@ namespace iabrowserlib
 
 
 
-            string albumsPath = m_userspacePath + "\\album\\.imga\\library";
-            AlbumManager albumManager = new AlbumManager(albumsPath, m_picturesPath);
+            m_albumsPath = m_userspacePath + "\\album\\.imga\\library";
+            AlbumManager albumManager = new AlbumManager(m_albumsPath, m_picturesPath);
             AlbumManager.LoadAlbums();
             Dictionary<string, AlbumInfo> albumList = albumManager.AlbumList;
             foreach (var key in albumList)
@@ -987,12 +988,14 @@ namespace iabrowserlib
 
         private void toolStripMenuItemAddAlbum_Click(object sender, EventArgs e)
         {
-            AddAlbumForm form = new AddAlbumForm();
+            AlbumInfoForm form = new AlbumInfoForm();
+            form.LibraryPath = m_albumsPath;
             DialogResult dialogResult = form.ShowDialog();
             if (dialogResult == DialogResult.OK)
             {
-                AlbumManager.Add(form.Title, form.Discription);
-                AlbumInfo albumInfo = AlbumManager.GetAlbumInfo(form.Title);
+                AlbumInfo digAlbumInfo = form.AlbumInfo;
+                AlbumManager.Add(digAlbumInfo.Title, digAlbumInfo.Discription);
+                AlbumInfo albumInfo = AlbumManager.GetAlbumInfo(digAlbumInfo.Title);
                 ListViewItem lvi = new ListViewItem(albumInfo.Title);
                 lvi.SubItems.Add(albumInfo.Size.ToString());
                 lvi.SubItems.Add("New");
@@ -1029,6 +1032,7 @@ namespace iabrowserlib
 
                     // Create and show the AlbumInfoForm
                     AlbumInfoForm form = new AlbumInfoForm(albumInfo);
+                    form.LibraryPath = m_albumsPath;
                     form.Show(); // or form.ShowDialog() for modal
                 }
             }
