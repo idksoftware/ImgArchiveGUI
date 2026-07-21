@@ -31,6 +31,8 @@
             components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainBrowserForm));
             tabControlMain = new TabControl();
+            contextMenuStripAlbumList = new ContextMenuStrip(components);
+            toolStripMenuItemAlbumListDetails = new ToolStripMenuItem();
             tabPageCameraRoll = new TabPage();
             splitContainer2 = new SplitContainer();
             treeViewPictures = new TreeView();
@@ -78,7 +80,7 @@
             toolStripMenuItemCheckBox = new ToolStripMenuItem();
             toolStripMenuItemAlbumAction = new ToolStripMenuItem();
             toolStripMenuItem1 = new ToolStripMenuItem();
-            toolStripMenuItem2 = new ToolStripMenuItem();
+            toolStripMenuItemAlbumCurrent = new ToolStripMenuItem();
             toolStripMenuItemAlbumOther = new ToolStripMenuItem();
             actionsToolStripMenuItem = new ToolStripMenuItem();
             importImagesToolStripMenuItem = new ToolStripMenuItem();
@@ -90,9 +92,8 @@
             toolStripStatusCurrentPath = new ToolStripStatusLabel();
             toolStripStatusCurrentAlbum = new ToolStripStatusLabel();
             toolStripStatusCurrentGallery = new ToolStripStatusLabel();
-            contextMenuStripAlbumList = new ContextMenuStrip(components);
-            toolStripMenuItemAlbumListDetails = new ToolStripMenuItem();
             tabControlMain.SuspendLayout();
+            contextMenuStripAlbumList.SuspendLayout();
             tabPageCameraRoll.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)splitContainer2).BeginInit();
             splitContainer2.Panel1.SuspendLayout();
@@ -112,7 +113,6 @@
             splitContainer3.SuspendLayout();
             menuStrip1.SuspendLayout();
             statusStripBottom.SuspendLayout();
-            contextMenuStripAlbumList.SuspendLayout();
             SuspendLayout();
             // 
             // tabControlMain
@@ -129,6 +129,20 @@
             tabControlMain.Size = new Size(989, 813);
             tabControlMain.TabIndex = 0;
             tabControlMain.SelectedIndexChanged += tabControlMain_SelectedIndexChanged;
+            // 
+            // contextMenuStripAlbumList
+            // 
+            contextMenuStripAlbumList.ImageScalingSize = new Size(20, 20);
+            contextMenuStripAlbumList.Items.AddRange(new ToolStripItem[] { toolStripMenuItemAlbumListDetails });
+            contextMenuStripAlbumList.Name = "contextMenuStripAlbumList";
+            contextMenuStripAlbumList.Size = new Size(125, 28);
+            // 
+            // toolStripMenuItemAlbumListDetails
+            // 
+            toolStripMenuItemAlbumListDetails.Name = "toolStripMenuItemAlbumListDetails";
+            toolStripMenuItemAlbumListDetails.Size = new Size(124, 24);
+            toolStripMenuItemAlbumListDetails.Text = "Details";
+            toolStripMenuItemAlbumListDetails.Click += toolStripMenuItemAlbumListDetails_Click;
             // 
             // tabPageCameraRoll
             // 
@@ -497,14 +511,14 @@
             // largeIconToolStripMenuItem
             // 
             largeIconToolStripMenuItem.Name = "largeIconToolStripMenuItem";
-            largeIconToolStripMenuItem.Size = new Size(196, 26);
+            largeIconToolStripMenuItem.Size = new Size(224, 26);
             largeIconToolStripMenuItem.Text = "Thumbnails";
             largeIconToolStripMenuItem.Click += largeIconToolStripMenuItem_Click;
             // 
             // detailsToolStripMenuItem
             // 
             detailsToolStripMenuItem.Name = "detailsToolStripMenuItem";
-            detailsToolStripMenuItem.Size = new Size(196, 26);
+            detailsToolStripMenuItem.Size = new Size(224, 26);
             detailsToolStripMenuItem.Text = "Details";
             detailsToolStripMenuItem.Click += detailsToolStripMenuItem_Click;
             // 
@@ -513,7 +527,7 @@
             toolStripMenuItemCheckBox.Checked = true;
             toolStripMenuItemCheckBox.CheckState = CheckState.Checked;
             toolStripMenuItemCheckBox.Name = "toolStripMenuItemCheckBox";
-            toolStripMenuItemCheckBox.Size = new Size(196, 26);
+            toolStripMenuItemCheckBox.Size = new Size(224, 26);
             toolStripMenuItemCheckBox.Text = "Selection Boxes";
             toolStripMenuItemCheckBox.Click += toolStripMenuItemCheckBox_Click;
             // 
@@ -526,21 +540,22 @@
             // 
             // toolStripMenuItem1
             // 
-            toolStripMenuItem1.DropDownItems.AddRange(new ToolStripItem[] { toolStripMenuItem2, toolStripMenuItemAlbumOther });
+            toolStripMenuItem1.DropDownItems.AddRange(new ToolStripItem[] { toolStripMenuItemAlbumCurrent, toolStripMenuItemAlbumOther });
             toolStripMenuItem1.Name = "toolStripMenuItem1";
-            toolStripMenuItem1.Size = new Size(138, 26);
+            toolStripMenuItem1.Size = new Size(224, 26);
             toolStripMenuItem1.Text = "Add to";
             // 
-            // toolStripMenuItem2
+            // toolStripMenuItemAlbumCurrent
             // 
-            toolStripMenuItem2.Name = "toolStripMenuItem2";
-            toolStripMenuItem2.Size = new Size(188, 26);
-            toolStripMenuItem2.Text = "Current Album";
+            toolStripMenuItemAlbumCurrent.Name = "toolStripMenuItemAlbumCurrent";
+            toolStripMenuItemAlbumCurrent.Size = new Size(224, 26);
+            toolStripMenuItemAlbumCurrent.Text = "Current Album";
+            toolStripMenuItemAlbumCurrent.Click += toolStripMenuItemAlbumCurrent_Click;
             // 
             // toolStripMenuItemAlbumOther
             // 
             toolStripMenuItemAlbumOther.Name = "toolStripMenuItemAlbumOther";
-            toolStripMenuItemAlbumOther.Size = new Size(188, 26);
+            toolStripMenuItemAlbumOther.Size = new Size(224, 26);
             toolStripMenuItemAlbumOther.Text = "Other ...";
             // 
             // actionsToolStripMenuItem
@@ -613,20 +628,6 @@
             toolStripStatusCurrentGallery.Size = new Size(151, 20);
             toolStripStatusCurrentGallery.Text = "toolStripStatusLabel2";
             // 
-            // contextMenuStripAlbumList
-            // 
-            contextMenuStripAlbumList.ImageScalingSize = new Size(20, 20);
-            contextMenuStripAlbumList.Items.AddRange(new ToolStripItem[] { toolStripMenuItemAlbumListDetails });
-            contextMenuStripAlbumList.Name = "contextMenuStripAlbumList";
-            contextMenuStripAlbumList.Size = new Size(125, 28);
-            // 
-            // toolStripMenuItemAlbumListDetails
-            // 
-            toolStripMenuItemAlbumListDetails.Name = "toolStripMenuItemAlbumListDetails";
-            toolStripMenuItemAlbumListDetails.Size = new Size(124, 24);
-            toolStripMenuItemAlbumListDetails.Text = "Details";
-            toolStripMenuItemAlbumListDetails.Click += toolStripMenuItemAlbumListDetails_Click;
-            // 
             // MainBrowserForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -641,6 +642,7 @@
             Text = "Image Archive - Image browser";
             Load += MainBrowserForm_Load;
             tabControlMain.ResumeLayout(false);
+            contextMenuStripAlbumList.ResumeLayout(false);
             tabPageCameraRoll.ResumeLayout(false);
             splitContainer2.Panel1.ResumeLayout(false);
             splitContainer2.Panel2.ResumeLayout(false);
@@ -662,7 +664,6 @@
             menuStrip1.PerformLayout();
             statusStripBottom.ResumeLayout(false);
             statusStripBottom.PerformLayout();
-            contextMenuStripAlbumList.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }
@@ -725,7 +726,7 @@
         private ToolStripMenuItem toolStripMenuItemNewGallery;
         private ToolStripMenuItem toolStripMenuItemAlbumAction;
         private ToolStripMenuItem toolStripMenuItem1;
-        private ToolStripMenuItem toolStripMenuItem2;
+        private ToolStripMenuItem toolStripMenuItemAlbumCurrent;
         private ToolStripMenuItem toolStripMenuItemAlbumOther;
         private ToolStripMenuItem actionsToolStripMenuItem;
         private ToolStripMenuItem importImagesToolStripMenuItem;

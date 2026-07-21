@@ -1037,5 +1037,92 @@ namespace iabrowserlib
                 }
             }
         }
+
+        private void toolStripMenuItemAlbumCurrent_Click(object sender, EventArgs e)
+        {
+            // Get checked image paths
+            List<string> checkedImagePaths = GetCheckedImagePaths();
+            
+            if (checkedImagePaths.Count == 0)
+            {
+                MessageBox.Show("No images selected. Please check the images you want to add to the album.", 
+                    "No Images Selected", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            // Get currently selected album
+            if (listViewAlbum.SelectedItems.Count == 0)
+            {
+                MessageBox.Show("No album selected. Please select an album from the Albums tab.", 
+                    "No Album Selected", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            ListView.SelectedListViewItemCollection selectedList = listViewAlbum.SelectedItems;
+            string albumTitle = selectedList[0].SubItems[0].Text;
+
+            try
+            {
+                // Add images to the album
+                foreach (string imagePath in checkedImagePaths)
+                {
+
+                    AlbumManager.AddImageToAlbum(albumTitle, imagePath);
+                }
+
+                if (AlbumManager.SaveAlbum(albumTitle) == false)
+                {
+                    MessageBox.Show("Unable to save current album.",
+                    "No Album Selected", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+                // Update album info in the list view
+                AlbumInfo albumInfo = AlbumManager.GetAlbumInfo(albumTitle);
+                selectedList[0].SubItems[1].Text = albumInfo.Size.ToString();
+                selectedList[0].SubItems[2].Text = albumInfo.LastUpdated;
+
+                // Show success message
+                MessageBox.Show($"{checkedImagePaths.Count} image(s) added to album '{albumTitle}'.", 
+                    "Images Added", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                // Refresh the album images view if this album is currently displayed
+                List<string> list = AlbumManager.getImageFileList(albumTitle);
+                processAlbumImages(list);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error adding images to album: {ex.Message}", 
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private List<string> GetCheckedImages()
+        {
+            List<string> checkedImages = new List<string>();
+    
+            foreach (ListViewItem item in listViewPictures.CheckedItems)
+            {
+                checkedImages.Add(item.Text);
+            }
+    
+            return checkedImages;
+        }
+
+        private List<string> GetCheckedImagePaths()
+        {
+            List<string> checkedImagePaths = new List<string>();
+            DirectoryInfo folder = (DirectoryInfo)treeViewPictures.SelectedNode?.Tag;
+    
+            if (folder != null)
+            {
+                foreach (ListViewItem item in listViewPictures.CheckedItems)
+                {
+                    string fullPath = Path.Combine(folder.FullName, item.Text);
+                    checkedImagePaths.Add(fullPath);
+                }
+            }
+    
+            return checkedImagePaths;
+        }
     }
 }

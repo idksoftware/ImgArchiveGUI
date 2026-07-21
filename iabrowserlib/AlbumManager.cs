@@ -98,6 +98,36 @@ namespace iabrowserlib
             return albumInfo;
         }
 
+        public static void AddImageToAlbum(string albumTitle, string imagePath)
+        {
+            AlbumInfo albumInfo = GetAlbumInfo(albumTitle);
+            if (albumInfo != null)
+            {
+                albumInfo.AddImage(imagePath);
+                albumInfo.Size = albumInfo.ImageList.Count;
+                albumInfo.LastUpdated = DateTime.Now.ToShortTimeString();
+            }
+        }
+
+        /// <summary>
+        /// Saves the specified album to an XML file.
+        /// </summary>
+        /// <param name="albumTitle">The title of the album to save.</param>
+        /// <returns>True if the album was saved successfully; false if the album was not found.</returns>
+        public static bool SaveAlbum(string albumTitle)
+        {
+            AlbumInfo albumInfo = GetAlbumInfo(albumTitle);
+            if (albumInfo == null)
+            {
+                return false;
+            }
+
+            AlbumRWritter albumRWritter = new AlbumRWritter();
+            string path = m_albumsPath + "\\" + albumInfo.Filename;
+            AlbumCollection albumCollection = albumInfo.ToAlbumCollection();
+            albumRWritter.WriteAlbum(path, albumCollection);
+            return true;
+        }
 
         /// <summary>
         /// Retrieves a list of full file paths for all images in the specified album.
@@ -188,6 +218,18 @@ namespace iabrowserlib
                 using var fileStream = new FileStream(xmlFilePath, FileMode.Open);
                 return (AlbumCollection)serializer.Deserialize(fileStream);
             }
+            /// <summary>
+            /// Writes an AlbumCollection to an XML file.
+            /// </summary>
+            /// <param name="xmlFilePath">The path where the XML file will be saved.</param>
+            /// <param name="albumCollection">The AlbumCollection to serialize.</param>
+            public void WriteAlbum(string xmlFilePath, AlbumCollection albumCollection)
+            {
+                var serializer = new XmlSerializer(typeof(AlbumCollection));
+                using var fileStream = new FileStream(xmlFilePath, FileMode.Create);
+                serializer.Serialize(fileStream, albumCollection);
+            }
+
             /// <summary>
             /// Gets or sets the heading for the album.
             /// </summary>
