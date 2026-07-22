@@ -18,6 +18,9 @@ namespace iabrowserlib
     /// </summary>
     internal class AlbumManager
     {
+        private static AlbumManager m_instance;
+        private static readonly object m_lock = new object();
+
         /// <summary>
         /// Dictionary storing album information keyed by album title.
         /// </summary>
@@ -34,11 +37,42 @@ namespace iabrowserlib
         private static string m_picturesPath;
 
         /// <summary>
+        /// Gets the singleton instance of the AlbumManager.
+        /// </summary>
+        public static AlbumManager Instance
+        {
+            get
+            {
+                if (m_instance == null)
+                {
+                    throw new InvalidOperationException("AlbumManager must be initialized before accessing Instance. Call Initialize() first.");
+                }
+                return m_instance;
+            }
+        }
+
+        /// <summary>
+        /// Initializes the AlbumManager singleton with specified paths.
+        /// </summary>
+        /// <param name="albumsPath">The file system path where album files are stored.</param>
+        /// <param name="picturesPath">The file system path where picture files are stored.</param>
+        public static void Initialize(string albumsPath, string picturesPath)
+        {
+            lock (m_lock)
+            {
+                if (m_instance == null)
+                {
+                    m_instance = new AlbumManager(albumsPath, picturesPath);
+                }
+            }
+        }
+
+        /// <summary>
         /// Initializes a new instance of the AlbumManager class with specified paths.
         /// </summary>
         /// <param name="albumsPath">The file system path where album files are stored.</param>
         /// <param name="picturesPath">The file system path where picture files are stored.</param>
-        public AlbumManager(string albumsPath, string picturesPath)
+        private AlbumManager(string albumsPath, string picturesPath)
         {
             m_albumsPath = albumsPath;
             m_picturesPath = picturesPath;

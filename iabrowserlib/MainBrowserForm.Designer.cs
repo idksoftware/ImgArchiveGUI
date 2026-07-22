@@ -583,21 +583,22 @@
             // 
             toolStripMenuItem1.DropDownItems.AddRange(new ToolStripItem[] { toolStripMenuItemAlbumCurrent, toolStripMenuItemAlbumOther });
             toolStripMenuItem1.Name = "toolStripMenuItem1";
-            toolStripMenuItem1.Size = new Size(138, 26);
+            toolStripMenuItem1.Size = new Size(224, 26);
             toolStripMenuItem1.Text = "Add to";
             // 
             // toolStripMenuItemAlbumCurrent
             // 
             toolStripMenuItemAlbumCurrent.Name = "toolStripMenuItemAlbumCurrent";
-            toolStripMenuItemAlbumCurrent.Size = new Size(188, 26);
+            toolStripMenuItemAlbumCurrent.Size = new Size(224, 26);
             toolStripMenuItemAlbumCurrent.Text = "Current Album";
             toolStripMenuItemAlbumCurrent.Click += toolStripMenuItemAlbumCurrent_Click;
             // 
             // toolStripMenuItemAlbumOther
             // 
             toolStripMenuItemAlbumOther.Name = "toolStripMenuItemAlbumOther";
-            toolStripMenuItemAlbumOther.Size = new Size(188, 26);
+            toolStripMenuItemAlbumOther.Size = new Size(224, 26);
             toolStripMenuItemAlbumOther.Text = "Other ...";
+            toolStripMenuItemAlbumOther.Click += toolStripMenuItemAlbumOther_Click;
             // 
             // actionsToolStripMenuItem
             // 

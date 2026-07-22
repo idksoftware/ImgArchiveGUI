@@ -114,6 +114,7 @@
             Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "AlbumListForm";
             Text = "Album List";
+            Load += AlbumListForm_Load;
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
             PerformLayout();

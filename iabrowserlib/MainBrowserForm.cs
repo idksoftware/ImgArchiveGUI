@@ -124,7 +124,8 @@ namespace iabrowserlib
 
 
             m_albumsPath = m_userspacePath + "\\album\\.imga\\library";
-            AlbumManager albumManager = new AlbumManager(m_albumsPath, m_picturesPath);
+            AlbumManager.Initialize(m_albumsPath, m_picturesPath);
+            AlbumManager albumManager = AlbumManager.Instance;
             AlbumManager.LoadAlbums();
             Dictionary<string, AlbumInfo> albumList = albumManager.AlbumList;
             foreach (var key in albumList)
@@ -651,7 +652,7 @@ namespace iabrowserlib
 
             processAlbumImages(list);
             */
-            
+
             if (listViewAlbum.SelectedItems.Count > 0)
             {
                 string title = listViewAlbum.SelectedItems[0].SubItems[0].Text;
@@ -665,7 +666,7 @@ namespace iabrowserlib
             {
                 m_currentAlbumInfo = null;
             }
-             
+
         }
 
 
@@ -830,7 +831,7 @@ namespace iabrowserlib
 
                 string title = currentAlbum.Title;
                 List<string> imagePaths = currentAlbum.ImageList;
-                
+
 
                 // Remove from album's image list
                 RemoveSelectedItemFromList(checkedImagePaths, imagePaths);
@@ -879,7 +880,6 @@ namespace iabrowserlib
             }
         }
 
-
         void RemoveSelectedItemFromList(List<string> checkedImagePaths, List<string> imagePaths)
         {
             var pathsToRemove = new HashSet<string>(checkedImagePaths);
@@ -902,24 +902,77 @@ namespace iabrowserlib
             return currentAlbumInfo;
         }
 
-        /*
-        private void listViewAlbum_ItemSelectionChanged(object sender, ListViewItemSelectionChangedEventArgs e)
+        private void toolStripMenuItemAlbumOther_Click(object sender, EventArgs e)
         {
-            if (listViewAlbum.SelectedItems.Count > 0)
-            {
-                string title = listViewAlbum.SelectedItems[0].SubItems[0].Text;
-                m_currentAlbumInfo = AlbumManager.GetAlbumInfo(title);
-                toolStripStatusCurrentAlbum.Text = "Album: " + title;
 
-                List<string> list = AlbumManager.getImageFileList(title);
-                processAlbumImages(list);
-            }
-            else
+            AlbumListForm form = new AlbumListForm();
+            if (form.ShowDialog() == DialogResult.OK)
             {
-                m_currentAlbumInfo = null;
+                var albumInfo = form.SelectedAlbum;
+                InsertSelectedIntoAlbum(albumInfo);
             }
         }
-        */
+
+        private void InsertSelectedIntoAlbum(AlbumInfo albumInfo)
+        {
+            // Get checked image paths
+            List<string> checkedImagePaths = GetCheckedImagePaths();
+
+            if (checkedImagePaths.Count == 0)
+            {
+                MessageBox.Show("No images selected. Please check the images you want to add to the album.",
+                    "No Images Selected", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            // Add to albumInfo, checking for duplicates
+            foreach (var path in checkedImagePaths)
+            {
+                if (!albumInfo.ImageList.Contains(path))
+                {
+                    albumInfo.ImageList.Add(path);
+                }
+            }
+            UpdateAlbumInListView(albumInfo.Title);
+
+
+        }
         
+        private void UpdateAlbumInListView(string albumTitle)
+        {
+            // Get the latest album info
+            AlbumInfo albumInfo = AlbumManager.GetAlbumInfo(albumTitle);
+            if (albumInfo == null)
+            {
+                return;
+            }
+
+            // Find and update the album in the list view
+            foreach (ListViewItem item in listViewAlbum.Items)
+            {
+                if (item.SubItems[0].Text == albumTitle)
+                {
+                    item.SubItems[1].Text = albumInfo.Size.ToString();
+                    item.SubItems[2].Text = albumInfo.LastUpdated;
+                    break;
+                }
+            }
+        }
+
+        private void RefreshAlbumListView()
+        {
+            listViewAlbum.Items.Clear();
+            AlbumManager.LoadAlbums();
+            AlbumManager albumManager = AlbumManager.Instance;
+            Dictionary<string, AlbumInfo> albumList = albumManager.AlbumList;
+            
+            foreach (var key in albumList)
+            {
+                ListViewItem lvi = new ListViewItem(key.Value.Title);
+                lvi.SubItems.Add(key.Value.Size.ToString());
+                lvi.SubItems.Add(key.Value.LastUpdated);
+                listViewAlbum.Items.Add(lvi);
+            }
+        }
     }
 }
