@@ -45,7 +45,7 @@ namespace iaforms
             textBoxAuthor.Text = albumInfo.Author;
             textBoxCopyright.Text = albumInfo.Copyright;
 
-            TitleImage titleImage = albumInfo.TitleImage;
+            AlbumTitleImage titleImage = albumInfo.TitleImage;
             textBoxImageTitle.Text = titleImage?.Title;
             textBoxTitleImageFilename.Text = titleImage?.Path;
         }
@@ -66,12 +66,6 @@ namespace iaforms
             {
                 textTags.Text = (new ChangeKeywordStringForm(textTags.Text)).KeywordString;
             }
-        }
-
-
-        private void AlbumInfoForm_Load(object sender, EventArgs e)
-        {
-
         }
 
 
@@ -137,9 +131,9 @@ namespace iaforms
                 {
                     if (albumInfo.TitleImage == null)
                     {
-                        albumInfo.TitleImage = new TitleImage();
+                        albumInfo.TitleImage = new AlbumTitleImage();
                     }
-                    TitleImage titleImage = albumInfo.TitleImage;
+                    AlbumTitleImage titleImage = albumInfo.TitleImage;
 
                     //titleImage.Path = openFileDialog1.FileName;
                     textBoxTitleImageFilename.Text = openFileDialog1.FileName;

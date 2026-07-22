@@ -421,8 +421,7 @@
             Controls.Add(pictureBox1);
             Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "AlbumInfoForm";
-            Text = "AlbumInfoForm";
-            Load += AlbumInfoForm_Load;
+            Text = "Album Info Form";
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             groupBox6.ResumeLayout(false);
             groupBox6.PerformLayout();

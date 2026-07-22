@@ -34,6 +34,7 @@ namespace iabrowserlib
         bool m_workspaceEnabled;
         string m_picturesPath;
         string m_albumsPath;
+        string m_galleriesPath;
         string m_workspacePath;
         private string m_userspacePath;
         String installPath;
@@ -710,6 +711,24 @@ namespace iabrowserlib
             }
         }
 
+        private void toolStripMenuItemNewGallery_Click(object sender, EventArgs e)
+        {
+            GalleryInfoForm form = new GalleryInfoForm();
+            form.LibraryPath = m_galleriesPath;
+            DialogResult dialogResult = form.ShowDialog();
+            if (dialogResult == DialogResult.OK)
+            {
+                GalleryInfo digGalleryInfo = form.GalleryInfo;
+                GalleryManager.Add(digGalleryInfo.Title, digGalleryInfo.Discription);
+                GalleryInfo galleryInfo = GalleryManager.GetGalleryInfo(digGalleryInfo.Title);
+                ListViewItem lvi = new ListViewItem(galleryInfo.Title);
+                lvi.SubItems.Add(galleryInfo.Size.ToString());
+                lvi.SubItems.Add("New");
+                listViewGalleries.Items.Add(lvi);
+
+            }
+        }
+
         private void fromFolderToolStripMenuItem_Click(object sender, EventArgs e)
         {
             //FolderImportForm form = new FolderImportForm(workPath, exePath);
@@ -1005,5 +1024,7 @@ namespace iabrowserlib
         {
 
         }
+
+        
     }
 }

@@ -24,7 +24,7 @@ namespace iabase
         private string m_comment;
         private string m_author;
         private string m_copyright;
-        private TitleImage m_titleImage;
+        private AlbumTitleImage m_titleImage;
 
         public AlbumInfo(string title, string discription, int size, string lastUpdated, string filename)
         {
@@ -66,7 +66,7 @@ namespace iabase
         public string Comment { get => m_comment; set => m_comment = value; }
         public string Author { get => m_author; set => m_author = value; }
         public string Copyright { get => m_copyright; set => m_copyright = value; }
-        public TitleImage TitleImage { get => m_titleImage; set => m_titleImage = value; }
+        public AlbumTitleImage TitleImage { get => m_titleImage; set => m_titleImage = value; }
 
         /// <summary>
         /// Loads album data from an AlbumCollection object into this AlbumInfo instance.
@@ -270,11 +270,11 @@ namespace iabase
         public string Copyright { get; set; }
 
         [XmlElement("TitleImage")]
-        public TitleImage TitleImage { get; set; }
+        public AlbumTitleImage TitleImage { get; set; }
     }
 
 
-    public class TitleImage
+    public class AlbumTitleImage
     {
         [XmlElement("Path")]
         public string Path { get; set; }
