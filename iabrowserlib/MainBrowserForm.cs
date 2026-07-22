@@ -937,7 +937,7 @@ namespace iabrowserlib
 
 
         }
-        
+
         private void UpdateAlbumInListView(string albumTitle)
         {
             // Get the latest album info
@@ -965,7 +965,7 @@ namespace iabrowserlib
             AlbumManager.LoadAlbums();
             AlbumManager albumManager = AlbumManager.Instance;
             Dictionary<string, AlbumInfo> albumList = albumManager.AlbumList;
-            
+
             foreach (var key in albumList)
             {
                 ListViewItem lvi = new ListViewItem(key.Value.Title);
@@ -973,6 +973,37 @@ namespace iabrowserlib
                 lvi.SubItems.Add(key.Value.LastUpdated);
                 listViewAlbum.Items.Add(lvi);
             }
+        }
+
+        private void importImagesToolStripMenuItemImport_Click(object sender, EventArgs e)
+        {
+            ImportQueueForm form = new ImportQueueForm(installPath, exePath);
+            form.ShowDialog();
+        }
+
+        private void exportToolStripMenuItemExport_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void getToolStripMenuItemGet_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void findToolStripMenuItemFind_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void checkinToolStripMenuItemCheckIn_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void checkoutToolStripMenuItemCheckout_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
