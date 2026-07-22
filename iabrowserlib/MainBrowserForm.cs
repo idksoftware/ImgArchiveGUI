@@ -28,6 +28,7 @@ namespace iabrowserlib
     {
         static SplashScreenForm splashScreenForm = null;
         XMLArchive m_xmlArchive = null;
+        private AlbumInfo m_currentAlbumInfo = null;
 
         bool m_picturesEnabled;
         bool m_workspaceEnabled;
@@ -142,6 +143,11 @@ namespace iabrowserlib
             Trace.WriteLine(treeViewPictures.SelectedNode.Text);
             DirectoryInfo folder = (DirectoryInfo)treeViewPictures.SelectedNode.Tag;
 
+            processPictureImages(folder);
+        }
+
+        private void processPictureImages(DirectoryInfo folder)
+        {
             int fileCount = 0;
             if (folder != null)
             {
@@ -269,11 +275,9 @@ namespace iabrowserlib
                             //imageListPicturesLarge.Images.Add(key, rimg);
                             imageListPicturesLarge.Images.Add(rimg);
 
-
                         }
                         else
                         {
-
                             //imageListPicturesLarge.Images.Add(key, rawImage);
                             imageListPicturesLarge.Images.Add(rawImage);
 
@@ -317,12 +321,14 @@ namespace iabrowserlib
         private void largeIconToolStripMenuItem_Click(object sender, EventArgs e)
         {
             listViewPictures.View = View.LargeIcon;
+            listViewAlbumImages.View = View.LargeIcon;
 
         }
 
         private void detailsToolStripMenuItem_Click(object sender, EventArgs e)
         {
             listViewPictures.View = View.Details;
+            listViewAlbumImages.View = View.Details;
         }
 
         private ImageProperties GetMetadata(string metadataPath)
@@ -345,32 +351,6 @@ namespace iabrowserlib
         bool checkIfUpToDate(string dir, string fullPath, string fileNamr)
         {
             return true;
-        }
-
-        private async void runDcraw(string inputImagePath, string outputImagePath)
-        {
-            string dcrawPath = exePath + "\\dcraw.exe";
-            ProcessStartInfo startInfo = new ProcessStartInfo();
-
-            startInfo.RedirectStandardError = true;
-            startInfo.RedirectStandardOutput = true;
-            startInfo.CreateNoWindow = true;
-            startInfo.UseShellExecute = false;
-            startInfo.FileName = dcrawPath;
-            string commandArg1 = string.Format("\"{0}\"", outputImagePath);
-            string commandArg2 = string.Format("\"{0}\"", inputImagePath);
-            startInfo.Arguments = "-u ";
-            startInfo.Arguments += commandArg1;
-            startInfo.Arguments += " -e ";
-            startInfo.Arguments += commandArg2;
-            startInfo.Arguments += " -T";
-            using (Process exeProcess = Process.Start(startInfo))
-            {
-                exeProcess.WaitForExit();
-                string stdout = exeProcess.StandardOutput.ReadToEnd();
-                string stderr = exeProcess.StandardError.ReadToEnd();
-                Console.WriteLine("Exit code : {0}", exeProcess.ExitCode);
-            }
         }
 
         private void listViewPictures_MouseClick(object sender, MouseEventArgs e)
@@ -398,8 +378,6 @@ namespace iabrowserlib
 
             if (name == "toolStripMenuItemExplorer")
             {
-
-
                 if (folder != null)
                 {
                     Trace.WriteLine(folder.FullName);
@@ -427,7 +405,6 @@ namespace iabrowserlib
 
                             }
                         }
-
 
                     }
                     catch (Win32Exception win32Exception)
@@ -500,47 +477,7 @@ namespace iabrowserlib
             }
         }
 
-        private async void GetUserPaths()
-        {
-            iawizardlib.LaunchAdmin launchCommand = iawizardlib.LaunchAdmin.Instance;
-            launchCommand.ExePath = exePath;
-            launchCommand.Path = workPath;
-            launchCommand.Arguments = "show --silent --setting=archive --format-type=xml";
-            //launchCommand.FilePath = UpdateChanges.FilePath;
 
-            await launchCommand.LaunchCommand();
-            string output = launchCommand.Output;
-            if (launchCommand.ProcessExitCode == iawizardlib.LaunchAdmin.ExitCode.Fatal)
-            {
-                string box_msg = output;
-
-                string box_title = "ImgArchive Error";
-
-                MessageBox.Show(box_msg, box_title, MessageBoxButtons.OK);
-                System.Windows.Forms.Application.Exit();
-            }
-
-
-            m_xmlArchive = new XMLArchive(output);
-            m_xmlArchive.Process();
-            ArchiveObject archiveObject = m_xmlArchive.Archive;
-
-            ArchiveObject.UserSpaceObject userSpace = archiveObject.UserSpace;
-            Trace.WriteLine(output);
-
-            ArchiveObject.Workspace workspace = userSpace.Workspace;
-            ArchiveObject.ImageSpace pictures = userSpace.Pictures;
-
-
-            m_userspacePath = userSpace.Path;
-            m_picturesEnabled = (pictures.AutoView.CompareTo("True") == 0);
-            m_workspaceEnabled = (workspace.AutoView.CompareTo("True") == 0);
-            m_picturesPath = pictures.Path;
-            m_workspacePath = workspace.Path;
-
-
-            rawimage = m_picturesPath + "\\.imga\\rawimage.jpg";
-        }
 
         void LoadImage(string file)
         {
@@ -567,81 +504,7 @@ namespace iabrowserlib
         }
 
 
-        public Bitmap MakeSquarePhoto(Bitmap bmp, int size)
-        {
-            if (bmp.Height > bmp.Width)
-            {
-                size = bmp.Height;
-            }
-            else
-            {
-                size = bmp.Width;
-            }
 
-            Bitmap res = new Bitmap(size, size);
-            try
-            {
-
-                Graphics g = Graphics.FromImage(res);
-                g.FillRectangle(new SolidBrush(Color.White), 0, 0, size, size);
-                int t = 0, l = 0;
-                if (bmp.Height > bmp.Width)
-                    t = (bmp.Height - bmp.Width) / 2;
-                else
-                    l = (bmp.Width - bmp.Height) / 2;
-                bmp.Save("Test1.bmp");
-                g.DrawImage(bmp, new Rectangle(0, 0, size, size),
-                    new Rectangle(l, t, bmp.Width - l * 2, bmp.Height - t * 2), GraphicsUnit.Pixel);
-                bmp.Save("Test2.bmp");
-            }
-            catch
-            {
-            }
-
-            return res;
-        }
-
-
-        public static Bitmap ResizeBitmapOnWhiteCanvas(Bitmap bmpOriginal, Size szTarget, bool Stretch)
-        {
-            Bitmap result = new Bitmap(szTarget.Width, szTarget.Height);
-            using (Graphics g = Graphics.FromImage((System.Drawing.Image)result))
-            {
-                g.InterpolationMode = InterpolationMode.NearestNeighbor;
-                g.FillRectangle(Brushes.White, new Rectangle(0, 0, szTarget.Width, szTarget.Height));
-                if (Stretch)
-                {
-                    g.DrawImage(bmpOriginal, 0, 0, szTarget.Width, szTarget.Height); // fills the square (stretch)
-                }
-                else
-                {
-                    float OriginalAR = bmpOriginal.Width / bmpOriginal.Height;
-                    float TargetAR = szTarget.Width / szTarget.Height;
-                    if (OriginalAR >= TargetAR)
-                    {
-                        // Original is wider than target
-                        float X = 0F;
-                        float Y = ((float)szTarget.Height / 2F) -
-                                  ((float)szTarget.Width / (float)bmpOriginal.Width * (float)bmpOriginal.Height) / 2F;
-                        float Width = szTarget.Width;
-                        float Height = (float)szTarget.Width / (float)bmpOriginal.Width * (float)bmpOriginal.Height;
-                        g.DrawImage(bmpOriginal, X, Y, Width, Height);
-                    }
-                    else
-                    {
-                        // Original is narrower than target
-                        float X = ((float)szTarget.Width / 2F) -
-                                  ((float)szTarget.Height / (float)bmpOriginal.Height * (float)bmpOriginal.Width) / 2F;
-                        float Y = 0F;
-                        float Width = (float)szTarget.Height / (float)bmpOriginal.Height * (float)bmpOriginal.Width;
-                        float Height = szTarget.Height;
-                        g.DrawImage(bmpOriginal, X, Y, Width, Height);
-                    }
-                }
-            }
-
-            return result;
-        }
 
         private volatile bool threadRun;
 
@@ -707,52 +570,6 @@ namespace iabrowserlib
 
         }
 
-        Boolean isImage(String e)
-        {
-            String extPath = installPath + "\\config\\ext.dat";
-            if (!File.Exists(extPath))
-            {
-                return false;
-            }
-
-            string line;
-            using (StreamReader sr = new StreamReader(extPath))
-            {
-                while ((line = sr.ReadLine()) != null)
-                {
-                    Console.WriteLine(line);
-                    int idx = line.IndexOf(':');
-                    String ext = line.Substring(0, idx);
-                    ext = "." + ext;
-                    if (string.Equals(e, ext, StringComparison.OrdinalIgnoreCase))
-                    {
-                        return true;
-                    }
-                }
-            }
-
-            return false;
-        }
-
-        string makeImageAddress(string text)
-        {
-            string dir = text;
-            string[] words = text.Split(' ');
-            if (words[0].Length == 4)
-            {
-                return (m_picturesPath + "\\" + words[0]);
-            }
-
-            if (words[0].Length == 10)
-            {
-                string year = words[0].Substring(0, 4);
-                return (m_picturesPath + "\\" + year + "\\" + words[0]);
-            }
-
-            return dir;
-        }
-
-
 
         private void toolStripMenuItemExplorer_Click(object sender, EventArgs e)
         {
@@ -817,6 +634,7 @@ namespace iabrowserlib
 
         private void listViewAlbum_ItemSelectionChanged(object sender, ListViewItemSelectionChangedEventArgs e)
         {
+            /*
             string title;
 
             ListView.SelectedListViewItemCollection selectedList = listViewAlbum.SelectedItems;
@@ -832,140 +650,25 @@ namespace iabrowserlib
             }
 
             processAlbumImages(list);
+            */
+            
+            if (listViewAlbum.SelectedItems.Count > 0)
+            {
+                string title = listViewAlbum.SelectedItems[0].SubItems[0].Text;
+                m_currentAlbumInfo = AlbumManager.GetAlbumInfo(title);
+                toolStripStatusCurrentAlbum.Text = "Album: " + title;
+
+                List<string> list = AlbumManager.getImageFileList(title);
+                processAlbumImages(list);
+            }
+            else
+            {
+                m_currentAlbumInfo = null;
+            }
+             
         }
 
-        private void processAlbumImages(List<string> list)
-        {
 
-            if (list == null || list.Count == 0)
-            {
-                return;
-            }
-            if (list.Count != 0)
-            {
-                listViewAlbumImages.Items.Clear();
-                imageListAlbumLarge.Images.Clear();
-                System.Drawing.Image rawImage = System.Drawing.Image.FromFile(installPath + "\\config\\rawimage.jpg");
-
-                int count = 0;
-                foreach (string item in list)
-                {
-                    FileInfo image = new FileInfo(item);
-                    if (!File.Exists(image.FullName))
-                    {
-                        continue;
-                    }
-
-                    //toolStripStatusCurrentPath.Text = String.Format("Loading image: {0}, Age: {1}", count, fileCount);
-                    if (!isImage(image.Extension))
-                    {
-                        continue;
-                    }
-
-                    ListViewItem lvi = new ListViewItem(image.Name);
-
-                    DateTime dt = image.CreationTime;
-                    //string timeStr = dt.Hour.ToString() + ":" + dt.Minute.ToString();
-                    lvi.SubItems.Add(dt.ToShortDateString());
-                    lvi.SubItems.Add(image.Extension);
-                    lvi.SubItems.Add(image.Length.ToString());
-
-                    string key = Path.GetFileNameWithoutExtension(image.Name); //"pic" + (count + 1).ToString();
-                    string ext = image.Extension;
-                    string metadataPath = image.DirectoryName + "\\.imga\\metadata\\" + image.Name;
-                    ImageProperties imageProperties = GetMetadata(metadataPath);
-                    string rating = imageProperties.rating;
-                    lvi.ToolTipText = ToolTipText(imageProperties);
-
-                    CheckedType checkedType = CheckStatusObject.findIsCheckout(image.Name);
-
-                    ext = ext.ToLower();
-                    if (ext == ".jpg" || ext == ".bmp" || ext == ".gif" || ext == ".png" || ext == ".tiff" ||
-                        ext == ".tif")
-                    {
-                        checkIfUpToDate(image.DirectoryName, image.FullName, image.Name);
-
-
-
-
-
-
-                        //IconUtils.makeThumbnails(image.DirectoryName, image.FullName, image.Name);
-                        string fileName = Path.GetFileNameWithoutExtension(image.FullName);
-                        fileName = fileName + ".thumb.jpg";
-                        string thumbPath = Path.Combine(image.DirectoryName + "\\.imga\\", fileName);
-                        FileInfo fileInfo = new FileInfo(thumbPath);
-                        System.Drawing.Image img = null;
-                        if (fileInfo.Exists)
-                        {
-                            img = System.Drawing.Image.FromFile(thumbPath);
-                        }
-                        else
-                        {
-                            System.Drawing.Image imgTemp = System.Drawing.Image.FromFile(image.FullName);
-                            Size imgSize = imgTemp.Size;
-                            imgSize.Height = imgSize.Height / 2;
-                            imgSize.Width = imgSize.Width / 2;
-                            img = IconUtils.ResizeImage(imgTemp, imgSize);
-                            Bitmap bitMap = new Bitmap(img);
-                            bitMap.Save(thumbPath, ImageFormat.Jpeg);
-                        }
-
-                        System.Drawing.Image rimg = IconUtils.PadImage(img, rating, checkedType);
-                        //imageListPicturesLarge.Images.Add(key, rimg);
-
-                        imageListAlbumLarge.Images.Add(rimg);
-                    }
-                    else
-                    {
-
-
-                        checkIfUpToDate(image.DirectoryName, image.FullName, image.Name);
-                        IconUtils.makeThumbnails(image.DirectoryName, image.FullName, image.Name);
-                        string fileName = Path.GetFileNameWithoutExtension(image.FullName);
-                        fileName = fileName + ".thumb.jpg";
-                        string thumbPath = Path.Combine(image.DirectoryName + "\\.imga\\", fileName);
-                        FileInfo fileInfo = new FileInfo(thumbPath);
-
-                        if (fileInfo.Exists)
-                        {
-
-                            System.Drawing.Image img = System.Drawing.Image.FromFile(fileInfo.FullName);
-                            System.Drawing.Image rimg = IconUtils.PadImage(img, rating, checkedType);
-                            //imageListPicturesLarge.Images.Add(key, rimg);
-                            imageListAlbumLarge.Images.Add(rimg);
-
-
-                        }
-                        else
-                        {
-
-                            //imageListPicturesLarge.Images.Add(key, rawImage);
-                            imageListAlbumLarge.Images.Add(rawImage);
-
-                        }
-
-
-                    }
-
-                    //lvi.ImageKey = key;
-                    lvi.ImageIndex = count;
-                    listViewAlbumImages.Items.Add(lvi);
-
-                    count++;
-
-
-                }
-
-                listViewAlbumImages.LargeImageList = imageListAlbumLarge;
-                // Test only
-
-            }
-
-
-
-
-        }
 
         private void listViewAlbum_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -978,11 +681,13 @@ namespace iabrowserlib
             {
                 toolStripMenuItemCheckBox.CheckState = CheckState.Unchecked;
                 listViewPictures.CheckBoxes = false;
+                listViewAlbumImages.CheckBoxes = false;
             }
             else
             {
                 toolStripMenuItemCheckBox.CheckState = CheckState.Checked;
                 listViewPictures.CheckBoxes = true;
+                listViewAlbumImages.CheckBoxes = true;
             }
         }
 
@@ -1042,10 +747,10 @@ namespace iabrowserlib
         {
             // Get checked image paths
             List<string> checkedImagePaths = GetCheckedImagePaths();
-            
+
             if (checkedImagePaths.Count == 0)
             {
-                MessageBox.Show("No images selected. Please check the images you want to add to the album.", 
+                MessageBox.Show("No images selected. Please check the images you want to add to the album.",
                     "No Images Selected", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
@@ -1053,7 +758,7 @@ namespace iabrowserlib
             // Get currently selected album
             if (listViewAlbum.SelectedItems.Count == 0)
             {
-                MessageBox.Show("No album selected. Please select an album from the Albums tab.", 
+                MessageBox.Show("No album selected. Please select an album from the Albums tab.",
                     "No Album Selected", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
@@ -1082,7 +787,7 @@ namespace iabrowserlib
                 selectedList[0].SubItems[2].Text = albumInfo.LastUpdated;
 
                 // Show success message
-                MessageBox.Show($"{checkedImagePaths.Count} image(s) added to album '{albumTitle}'.", 
+                MessageBox.Show($"{checkedImagePaths.Count} image(s) added to album '{albumTitle}'.",
                     "Images Added", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 // Refresh the album images view if this album is currently displayed
@@ -1091,38 +796,130 @@ namespace iabrowserlib
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error adding images to album: {ex.Message}", 
+                MessageBox.Show($"Error adding images to album: {ex.Message}",
                     "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        private List<string> GetCheckedImages()
+        private void toolStripMenuItemDeleteItems_Click(object sender, EventArgs e)
         {
-            List<string> checkedImages = new List<string>();
-    
-            foreach (ListViewItem item in listViewPictures.CheckedItems)
+            // Get list of checked image paths
+            List<string> checkedImagePaths = GetCheckedAlbumImagePaths();
+
+            if (checkedImagePaths.Count == 0)
             {
-                checkedImages.Add(item.Text);
+                MessageBox.Show("No images selected. Please check the images you want to remove.",
+                    "No Images Selected", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
             }
-    
-            return checkedImages;
+
+            AlbumInfo currentAlbum = GetCurrentAlbumInfo();
+            if (currentAlbum != null)
+            {
+                // Confirm deletion
+                DialogResult result = MessageBox.Show(
+                    $"Are you sure you want to remove {checkedImagePaths.Count} image(s) from album '{currentAlbum.Title}'?",
+                    "Confirm Removal",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question);
+
+                if (result == DialogResult.No)
+                {
+                    return;
+                }
+
+                string title = currentAlbum.Title;
+                List<string> imagePaths = currentAlbum.ImageList;
+                
+
+                // Remove from album's image list
+                RemoveSelectedItemFromList(checkedImagePaths, imagePaths);
+                currentAlbum.ImageList = imagePaths;
+                // Save the updated album
+                if (!AlbumManager.SaveAlbum(title))
+                {
+                    MessageBox.Show("Unable to save album changes.",
+                        "Save Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                // Remove items from ListView
+                List<ListViewItem> itemsToRemove = new List<ListViewItem>();
+                foreach (ListViewItem item in listViewAlbumImages.Items)
+                {
+                    if (item.Checked)
+                    {
+                        itemsToRemove.Add(item);
+                    }
+                }
+
+                foreach (ListViewItem item in itemsToRemove)
+                {
+                    listViewAlbumImages.Items.Remove(item);
+                }
+
+                // Update album info in the albums list view
+                foreach (ListViewItem item in listViewAlbum.Items)
+                {
+                    if (item.SubItems[0].Text == title)
+                    {
+                        //AlbumInfo updatedAlbumInfo = AlbumManager.GetAlbumInfo(title);
+                        item.SubItems[1].Text = currentAlbum.Size.ToString();
+                        item.SubItems[2].Text = currentAlbum.LastUpdated;
+                        break;
+                    }
+                }
+
+                MessageBox.Show($"{checkedImagePaths.Count} image(s) removed from album '{title}'.",
+                    "Images Removed", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            else
+            {
+                MessageBox.Show("No album selected.", "Info", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
         }
 
-        private List<string> GetCheckedImagePaths()
+
+        void RemoveSelectedItemFromList(List<string> checkedImagePaths, List<string> imagePaths)
         {
-            List<string> checkedImagePaths = new List<string>();
-            DirectoryInfo folder = (DirectoryInfo)treeViewPictures.SelectedNode?.Tag;
-    
-            if (folder != null)
-            {
-                foreach (ListViewItem item in listViewPictures.CheckedItems)
-                {
-                    string fullPath = Path.Combine(folder.FullName, item.Text);
-                    checkedImagePaths.Add(fullPath);
-                }
-            }
-    
-            return checkedImagePaths;
+            var pathsToRemove = new HashSet<string>(checkedImagePaths);
+            imagePaths.RemoveAll(path => pathsToRemove.Contains(path));
         }
+
+        private AlbumInfo GetCurrentAlbumInfo()
+        {
+            if (listViewAlbum.SelectedItems.Count == 0)
+            {
+                return null;
+            }
+
+            // Get the title from the first selected item
+            string albumTitle = listViewAlbum.SelectedItems[0].SubItems[0].Text;
+
+            // Retrieve the AlbumInfo from AlbumManager
+            AlbumInfo currentAlbumInfo = AlbumManager.GetAlbumInfo(albumTitle);
+
+            return currentAlbumInfo;
+        }
+
+        /*
+        private void listViewAlbum_ItemSelectionChanged(object sender, ListViewItemSelectionChangedEventArgs e)
+        {
+            if (listViewAlbum.SelectedItems.Count > 0)
+            {
+                string title = listViewAlbum.SelectedItems[0].SubItems[0].Text;
+                m_currentAlbumInfo = AlbumManager.GetAlbumInfo(title);
+                toolStripStatusCurrentAlbum.Text = "Album: " + title;
+
+                List<string> list = AlbumManager.getImageFileList(title);
+                processAlbumImages(list);
+            }
+            else
+            {
+                m_currentAlbumInfo = null;
+            }
+        }
+        */
+        
     }
 }

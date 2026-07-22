@@ -104,7 +104,6 @@ namespace iabrowserlib
             if (albumInfo != null)
             {
                 albumInfo.AddImage(imagePath);
-                albumInfo.Size = albumInfo.ImageList.Count;
                 albumInfo.LastUpdated = DateTime.Now.ToShortTimeString();
             }
         }

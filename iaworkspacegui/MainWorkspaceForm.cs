@@ -261,6 +261,7 @@ namespace iaworkspacegui
         private void largeIconToolStripMenuItem_Click(object sender, EventArgs e)
         {
             listViewPictures.View = View.LargeIcon;
+      
 
         }
 
