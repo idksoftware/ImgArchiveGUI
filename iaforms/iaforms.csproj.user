@@ -52,6 +52,9 @@
     <Compile Update="DriveImagesForm.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="FindInfoForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="GalleryInfoForm.cs">
       <SubType>Form</SubType>
     </Compile>

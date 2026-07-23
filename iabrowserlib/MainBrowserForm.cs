@@ -29,6 +29,7 @@ namespace iabrowserlib
         static SplashScreenForm splashScreenForm = null;
         XMLArchive m_xmlArchive = null;
         private AlbumInfo m_currentAlbumInfo = null;
+        private GalleryInfo m_currentGalleryInfo = null;
 
         bool m_picturesEnabled;
         bool m_workspaceEnabled;
@@ -36,6 +37,7 @@ namespace iabrowserlib
         string m_albumsPath;
         string m_galleriesPath;
         string m_workspacePath;
+        string m_findPath;
         private string m_userspacePath;
         String installPath;
         String workPath;
@@ -123,7 +125,7 @@ namespace iabrowserlib
             this.toolStripStatusCurrentPath.Text = "Current: \\2019\\2019-10-19";
 
 
-
+            // Album
             m_albumsPath = m_userspacePath + "\\album\\.imga\\library";
             AlbumManager.Initialize(m_albumsPath, m_picturesPath);
             AlbumManager albumManager = AlbumManager.Instance;
@@ -135,6 +137,32 @@ namespace iabrowserlib
                 lvi.SubItems.Add(key.Value.Size.ToString());
                 lvi.SubItems.Add(key.Value.LastUpdated);
                 listViewAlbum.Items.Add(lvi);
+            }
+            // Gallery
+            m_galleriesPath = m_userspacePath + "\\galleries\\.imga\\library";
+            GalleryManager.Initialize(m_galleriesPath, m_picturesPath);
+            GalleryManager galleryManager = GalleryManager.Instance;
+            GalleryManager.LoadGalleries();
+            Dictionary<string, GalleryInfo> galleryList = galleryManager.GalleryList;
+            foreach (var key in galleryList)
+            {
+                ListViewItem lvi = new ListViewItem(key.Value.Title);
+                lvi.SubItems.Add(key.Value.Size.ToString());
+                lvi.SubItems.Add(key.Value.LastUpdated);
+                listViewGalleries.Items.Add(lvi);
+            }
+            // Find
+            m_findPath = m_userspacePath + "\\Find\\.imga\\library";
+            FindManager.Initialize(m_findPath, m_picturesPath);
+            FindManager findManager = FindManager.Instance;
+            FindManager.LoadFinds();
+            Dictionary<string, FindInfo> findList = findManager.FindList;
+            foreach (var key in findList)
+            {
+                ListViewItem lvi = new ListViewItem(key.Value.Title);
+                lvi.SubItems.Add(key.Value.Size.ToString());
+                lvi.SubItems.Add(key.Value.LastUpdated);
+                listViewFind.Items.Add(lvi);
             }
         }
 
@@ -677,6 +705,28 @@ namespace iabrowserlib
 
         }
 
+        private void listViewGalleries_ItemSelectionChanged(object sender, ListViewItemSelectionChangedEventArgs e)
+        {
+            if (listViewGalleries.SelectedItems.Count > 0)
+            {
+                string title = listViewGalleries.SelectedItems[0].SubItems[0].Text;
+                m_currentGalleryInfo = GalleryManager.GetGalleryInfo(title);
+                toolStripStatusCurrentGallery.Text = "Gallery: " + title;
+
+                List<string> list = GalleryManager.getImageFileList(title);
+                processGalleryImages(list);
+            }
+            else
+            {
+                m_currentGalleryInfo = null;
+            }
+        }
+
+        private void listViewGalleries_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
         private void toolStripMenuItemCheckBox_Click(object sender, EventArgs e)
         {
             if (toolStripMenuItemCheckBox.Checked == true)
@@ -725,6 +775,24 @@ namespace iabrowserlib
                 lvi.SubItems.Add(galleryInfo.Size.ToString());
                 lvi.SubItems.Add("New");
                 listViewGalleries.Items.Add(lvi);
+
+            }
+        }
+
+        private void toolStripMenuItemNewFind_Click(object sender, EventArgs e)
+        {
+            FindInfoForm form = new FindInfoForm();
+            form.LibraryPath = m_findPath;
+            DialogResult dialogResult = form.ShowDialog();
+            if (dialogResult == DialogResult.OK)
+            {
+                FindInfo digFindInfo = form.FindInfo;
+                FindManager.Add(digFindInfo.Title, digFindInfo.Discription);
+                FindInfo findInfo = FindManager.GetFindInfo(digFindInfo.Title);
+                ListViewItem lvi = new ListViewItem(findInfo.Title);
+                lvi.SubItems.Add(findInfo.Size.ToString());
+                lvi.SubItems.Add("New");
+                listViewFind.Items.Add(lvi);
 
             }
         }
@@ -1025,6 +1093,9 @@ namespace iabrowserlib
 
         }
 
-        
+        private void toolToolStripMenuItemNewFind_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

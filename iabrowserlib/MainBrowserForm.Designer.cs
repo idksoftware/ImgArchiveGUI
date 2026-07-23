@@ -108,6 +108,7 @@
             toolStripMenuItemNew = new ToolStripMenuItem();
             toolStripMenuItemNewAlbum = new ToolStripMenuItem();
             toolStripMenuItemNewGallery = new ToolStripMenuItem();
+            ToolStripMenuItemNewFind = new ToolStripMenuItem();
             toolStripMenuItemSave = new ToolStripMenuItem();
             quitToolStripMenuItem = new ToolStripMenuItem();
             viewToolStripMenuItem = new ToolStripMenuItem();
@@ -136,6 +137,7 @@
             toolStripStatusCurrentPath = new ToolStripStatusLabel();
             toolStripStatusCurrentAlbum = new ToolStripStatusLabel();
             toolStripStatusCurrentGallery = new ToolStripStatusLabel();
+            imageListGalleryLarge = new ImageList(components);
             tabControlMain.SuspendLayout();
             contextMenuStripAlbumList.SuspendLayout();
             tabPageCameraRoll.SuspendLayout();
@@ -511,13 +513,15 @@
             listViewGalleries.BackColor = SystemColors.GrayText;
             listViewGalleries.Columns.AddRange(new ColumnHeader[] { columnHeaderTitleGallery, columnHeaderGallerySize, columnHeaderGalleryDateUpdated });
             listViewGalleries.Dock = DockStyle.Fill;
-            listViewGalleries.ForeColor = SystemColors.InfoText;
+            listViewGalleries.ForeColor = SystemColors.HighlightText;
             listViewGalleries.Location = new Point(0, 0);
             listViewGalleries.Name = "listViewGalleries";
             listViewGalleries.Size = new Size(325, 780);
             listViewGalleries.TabIndex = 0;
             listViewGalleries.UseCompatibleStateImageBehavior = false;
             listViewGalleries.View = View.Details;
+            listViewGalleries.ItemSelectionChanged += listViewGalleries_ItemSelectionChanged;
+            listViewGalleries.SelectedIndexChanged += listViewGalleries_SelectedIndexChanged;
             // 
             // columnHeaderTitleGallery
             // 
@@ -533,7 +537,7 @@
             // 
             // listViewGalleriesImages
             // 
-            listViewGalleriesImages.BackColor = SystemColors.InfoText;
+            listViewGalleriesImages.BackColor = SystemColors.GrayText;
             listViewGalleriesImages.Dock = DockStyle.Fill;
             listViewGalleriesImages.ForeColor = SystemColors.HighlightText;
             listViewGalleriesImages.Location = new Point(0, 0);
@@ -652,7 +656,7 @@
             listViewCatalogue.BackColor = SystemColors.GrayText;
             listViewCatalogue.Columns.AddRange(new ColumnHeader[] { columnHeader5, columnHeader6, columnHeader7 });
             listViewCatalogue.Dock = DockStyle.Fill;
-            listViewCatalogue.ForeColor = SystemColors.InfoText;
+            listViewCatalogue.ForeColor = SystemColors.HighlightText;
             listViewCatalogue.Location = new Point(0, 0);
             listViewCatalogue.Name = "listViewCatalogue";
             listViewCatalogue.Size = new Size(327, 780);
@@ -821,7 +825,7 @@
             // 
             // toolStripMenuItemNew
             // 
-            toolStripMenuItemNew.DropDownItems.AddRange(new ToolStripItem[] { toolStripMenuItemNewAlbum, toolStripMenuItemNewGallery });
+            toolStripMenuItemNew.DropDownItems.AddRange(new ToolStripItem[] { toolStripMenuItemNewAlbum, toolStripMenuItemNewGallery, ToolStripMenuItemNewFind });
             toolStripMenuItemNew.Name = "toolStripMenuItemNew";
             toolStripMenuItemNew.Size = new Size(224, 26);
             toolStripMenuItemNew.Text = "New";
@@ -839,6 +843,13 @@
             toolStripMenuItemNewGallery.Size = new Size(224, 26);
             toolStripMenuItemNewGallery.Text = "Gallery";
             toolStripMenuItemNewGallery.Click += toolStripMenuItemNewGallery_Click;
+            // 
+            // ToolStripMenuItemNewFind
+            // 
+            ToolStripMenuItemNewFind.Name = "ToolStripMenuItemNewFind";
+            ToolStripMenuItemNewFind.Size = new Size(224, 26);
+            ToolStripMenuItemNewFind.Text = "Find";
+            ToolStripMenuItemNewFind.Click += toolStripMenuItemNewFind_Click;
             // 
             // toolStripMenuItemSave
             // 
@@ -1028,6 +1039,12 @@
             toolStripStatusCurrentGallery.Size = new Size(151, 20);
             toolStripStatusCurrentGallery.Text = "toolStripStatusLabel2";
             // 
+            // imageListGalleryLarge
+            // 
+            imageListGalleryLarge.ColorDepth = ColorDepth.Depth24Bit;
+            imageListGalleryLarge.ImageSize = new Size(320, 320);
+            imageListGalleryLarge.TransparentColor = Color.Transparent;
+            // 
             // MainBrowserForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -1194,5 +1211,7 @@
         private ColumnHeader columnHeader16;
         private ColumnHeader columnHeader17;
         private ColumnHeader columnHeader18;
+        private ImageList imageListGalleryLarge;
+        private ToolStripMenuItem ToolStripMenuItemNewFind;
     }
 }
