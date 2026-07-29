@@ -539,6 +539,54 @@ namespace iabrowserlib
                 // Test only
             }
         }
+
+        private void processWorkspaceTree()
+        {
+            /*
+             * Tree View
+             */
+            DirectoryInfo di = new DirectoryInfo(m_workspacePath);
+            toolStripStatusCurrentPath.Text = "Current: Workspace";
+            DirectoryInfo[] rootInfo = di.GetDirectories();
+            int size = rootInfo.Length;
+            TreeNode[] yearArray = new TreeNode[size - 1];
+            int count = 0;
+            foreach (DirectoryInfo years in rootInfo)
+            {
+
+                Trace.WriteLine(years.Name);
+                DirectoryInfo year = new DirectoryInfo(years.FullName);
+                if (year.Name.Equals(".imga"))
+                {
+                    continue;
+                }
+                DirectoryInfo[] days = year.GetDirectories();
+                size = days.Length;
+                TreeNode[] dayArray = new TreeNode[size];
+                int dayCount = 0;
+                foreach (DirectoryInfo day in days)
+                {
+
+                    int fileCount = Directory.GetFiles(day.FullName).Length;
+                    string lable = string.Format("{0} ({1})", day.Name, fileCount);
+                    dayArray[dayCount] = new TreeNode(lable);
+                    dayArray[dayCount].Tag = day;
+                    DirectoryInfo test = (DirectoryInfo)dayArray[dayCount].Tag;
+                    Trace.WriteLine(test.Name);
+                    dayCount++;
+                }
+
+                yearArray[count] = new TreeNode(years.Name, 0, 0, dayArray);
+                count++;
+            }
+
+            treeViewWorkspace.ImageList = this.StateImageList;
+
+            TreeNode mainNode = new TreeNode("Pictures", 0, 0, yearArray);
+            treeViewWorkspace.Nodes.Add(mainNode);
+
+            this.toolStripStatusCurrentPath.Text = "Current: Workspace";
+        }
         /// <summary>
         /// Retrieves the names of all checked (selected) images from the pictures list view.
         /// </summary>

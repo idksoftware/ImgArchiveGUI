@@ -72,6 +72,10 @@
             columnHeaderGallerySize = new ColumnHeader();
             columnHeaderGalleryDateUpdated = new ColumnHeader();
             listViewGalleriesImages = new ListView();
+            columnHeaderGalleryName = new ColumnHeader();
+            columnHeaderDateModified = new ColumnHeader();
+            columnHeaderGalleryType = new ColumnHeader();
+            columnGallerySize = new ColumnHeader();
             tabPageWorkspace = new TabPage();
             splitContainer4 = new SplitContainer();
             treeViewWorkspace = new TreeView();
@@ -140,6 +144,7 @@
             imageListGalleryLarge = new ImageList(components);
             imageListCalalogueLarge = new ImageList(components);
             imageListFindLarge = new ImageList(components);
+            imageListWorkspaceImagesLarge = new ImageList(components);
             tabControlMain.SuspendLayout();
             contextMenuStripAlbumList.SuspendLayout();
             tabPageCameraRoll.SuspendLayout();
@@ -540,6 +545,7 @@
             // listViewGalleriesImages
             // 
             listViewGalleriesImages.BackColor = SystemColors.GrayText;
+            listViewGalleriesImages.Columns.AddRange(new ColumnHeader[] { columnHeaderGalleryName, columnHeaderDateModified, columnHeaderGalleryType, columnGallerySize });
             listViewGalleriesImages.Dock = DockStyle.Fill;
             listViewGalleriesImages.ForeColor = SystemColors.HighlightText;
             listViewGalleriesImages.Location = new Point(0, 0);
@@ -547,6 +553,23 @@
             listViewGalleriesImages.Size = new Size(653, 780);
             listViewGalleriesImages.TabIndex = 0;
             listViewGalleriesImages.UseCompatibleStateImageBehavior = false;
+            listViewGalleriesImages.View = View.Details;
+            // 
+            // columnHeaderGalleryName
+            // 
+            columnHeaderGalleryName.Text = "Name";
+            // 
+            // columnHeaderDateModified
+            // 
+            columnHeaderDateModified.Text = "Date Modified";
+            // 
+            // columnHeaderGalleryType
+            // 
+            columnHeaderGalleryType.Text = "Type";
+            // 
+            // columnGallerySize
+            // 
+            columnGallerySize.Text = "Size";
             // 
             // tabPageWorkspace
             // 
@@ -587,6 +610,7 @@
             treeViewWorkspace.Size = new Size(327, 780);
             treeViewWorkspace.StateImageList = StateImageList;
             treeViewWorkspace.TabIndex = 1;
+            treeViewWorkspace.AfterSelect += treeViewWorkspace_AfterSelect;
             // 
             // listViewWorkspaceImages
             // 
@@ -1060,6 +1084,12 @@
             imageListFindLarge.ImageSize = new Size(320, 320);
             imageListFindLarge.TransparentColor = Color.Transparent;
             // 
+            // imageListWorkspaceImagesLarge
+            // 
+            imageListWorkspaceImagesLarge.ColorDepth = ColorDepth.Depth32Bit;
+            imageListWorkspaceImagesLarge.ImageSize = new Size(320, 320);
+            imageListWorkspaceImagesLarge.TransparentColor = Color.Transparent;
+            // 
             // MainBrowserForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -1230,5 +1260,10 @@
         private ToolStripMenuItem ToolStripMenuItemNewFind;
         private ImageList imageListCalalogueLarge;
         private ImageList imageListFindLarge;
+        private ColumnHeader columnHeaderGalleryName;
+        private ColumnHeader columnHeaderDateModified;
+        private ColumnHeader columnHeaderGalleryType;
+        private ColumnHeader columnGallerySize;
+        private ImageList imageListWorkspaceImagesLarge;
     }
 }

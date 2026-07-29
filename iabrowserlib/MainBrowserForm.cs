@@ -165,6 +165,8 @@ namespace iabrowserlib
                 lvi.SubItems.Add(key.Value.LastUpdated);
                 listViewFind.Items.Add(lvi);
             }
+
+            processWorkspaceTree();
         }
 
         private void treeViewPictures_AfterSelect(object sender, TreeViewEventArgs e)
@@ -177,6 +179,14 @@ namespace iabrowserlib
             processPictureImages(folder);
         }
 
+        private void treeViewWorkspace_AfterSelect(object sender, TreeViewEventArgs e)
+        {
+            Trace.WriteLine(treeViewWorkspace.SelectedNode.Name);
+            Trace.WriteLine(treeViewWorkspace.SelectedNode.Text);
+            DirectoryInfo folder = (DirectoryInfo)treeViewWorkspace.SelectedNode.Tag;
+
+            processWorkspaceImages(folder);
+        }
         private void processPictureImages(DirectoryInfo folder)
         {
             int fileCount = 0;
@@ -344,6 +354,172 @@ namespace iabrowserlib
 
         }
 
+        private void processWorkspaceImages(DirectoryInfo folder)
+        {
+            int fileCount = 0;
+            if (folder != null)
+            {
+                Trace.WriteLine(folder.FullName);
+                toolStripStatusCurrentPath.Text = "Current: " + folder.FullName;
+                fileCount = Directory.GetFiles(folder.FullName).Length;
+            }
+            else
+            {
+                toolStripStatusCurrentPath.Text = "Current: " + treeViewWorkspace.SelectedNode.Text;
+            }
+
+            //Trace.WriteLine(treeViewWorkspace.SelectedNode.Parent.Text.ToString());
+
+
+            /*
+             * List View
+             */
+
+            if (folder != null)
+            {
+                listViewWorkspaceImages.Items.Clear();
+                imageListWorkspaceImagesLarge.Images.Clear();
+                System.Drawing.Image rawImage = System.Drawing.Image.FromFile(installPath + "\\config\\rawimage.jpg");
+
+                DirectoryInfo di = new DirectoryInfo(folder.FullName);
+                FileInfo[] images = di.GetFiles();
+                int size = images.Length;
+                int count = 0;
+                //
+                // read checkout file
+                //
+                CheckStatusObject.clear();
+                CheckStatusObject.read(di.Name, m_workspacePath);
+                /*
+                string chkinFilePath = m_workspacePath;
+                string year = di.Name.Substring(0, 4);
+                chkinFilePath += "\\"; chkinFilePath += year;
+                chkinFilePath += "\\"; chkinFilePath += di.Name;
+                chkinFilePath += "\\.imga\\chkout.dat";
+                ReadChkinFile(chkinFilePath);
+                */
+                this.SetStyle(ControlStyles.DoubleBuffer | ControlStyles.AllPaintingInWmPaint, true);
+                this.SetStyle(ControlStyles.UserPaint, true);
+
+                //listViewWorkspaceImages.OwnerDraw = true;
+                count = 0;
+                //listViewWorkspaceImages.BeginUpdate();
+                foreach (FileInfo image in images)
+                {
+
+                    toolStripStatusCurrentPath.Text = String.Format("Loading image: {0}, Images: {1}", count + 1, fileCount);
+                    if (!isImage(image.Extension))
+                    {
+                        continue;
+                    }
+
+                    ListViewItem lvi = new ListViewItem(image.Name);
+
+                    DateTime dt = image.CreationTime;
+
+                    //string timeStr = dt.Hour.ToString() + ":" + dt.Minute.ToString();
+                    lvi.SubItems.Add(dt.ToShortDateString());
+                    lvi.SubItems.Add(image.Extension);
+                    lvi.SubItems.Add(image.Length.ToString());
+
+                    string key = Path.GetFileNameWithoutExtension(image.Name); //"pic" + (count + 1).ToString();
+                    string ext = image.Extension;
+                    string metadataPath = image.DirectoryName + "\\.imga\\metadata\\" + image.Name;
+                    ImageProperties imageProperties = GetMetadata(metadataPath);
+                    string rating = imageProperties.rating;
+                    lvi.ToolTipText = ToolTipText(imageProperties);
+
+                    CheckedType checkedType = CheckStatusObject.findIsCheckout(image.Name);
+
+
+                    ext = ext.ToLower();
+                    if (ext == ".jpg" || ext == ".bmp" || ext == ".gif" || ext == ".png" || ext == ".tiff" ||
+                        ext == ".tif")
+                    {
+                        checkIfUpToDate(image.DirectoryName, image.FullName, image.Name);
+                        IconUtils.makeThumbnails(image.DirectoryName, image.FullName, image.Name);
+                        string fileName = Path.GetFileNameWithoutExtension(image.FullName);
+                        fileName = fileName + ".thumb.jpg";
+                        string thumbPath = Path.Combine(image.DirectoryName + "\\.imga\\", fileName);
+                        FileInfo fileInfo = new FileInfo(thumbPath);
+                        System.Drawing.Image img = null;
+                        if (fileInfo.Exists)
+                        {
+                            img = System.Drawing.Image.FromFile(thumbPath);
+                        }
+                        else
+                        {
+                            System.Drawing.Image imgTemp = System.Drawing.Image.FromFile(image.FullName);
+                            Size imgSize = imgTemp.Size;
+                            imgSize.Height = imgSize.Height / 2;
+                            imgSize.Width = imgSize.Width / 2;
+                            img = IconUtils.ResizeImage(imgTemp, imgSize);
+                            Bitmap bitMap = new Bitmap(img);
+                            bitMap.Save(thumbPath, ImageFormat.Jpeg);
+                        }
+
+
+                        System.Drawing.Image rimg = IconUtils.PadImage(img, rating, checkedType);
+                        //imageListWorkspaceImagesLarge.Images.Add(key, rimg);
+
+                        imageListWorkspaceImagesLarge.Images.Add(rimg);
+                    }
+                    else
+                    {
+
+
+                        checkIfUpToDate(image.DirectoryName, image.FullName, image.Name);
+                        IconUtils.makeThumbnails(image.DirectoryName, image.FullName, image.Name);
+                        string fileName = Path.GetFileNameWithoutExtension(image.FullName);
+                        fileName = fileName + ".thumb.jpg";
+                        string thumbPath = Path.Combine(image.DirectoryName + "\\.imga\\", fileName);
+                        FileInfo fileInfo = new FileInfo(thumbPath);
+
+                        if (fileInfo.Exists)
+                        {
+
+                            System.Drawing.Image img = System.Drawing.Image.FromFile(fileInfo.FullName);
+                            System.Drawing.Image rimg = IconUtils.PadImage(img, rating, checkedType);
+                            //imageListWorkspaceImagesLarge.Images.Add(key, rimg);
+                            imageListWorkspaceImagesLarge.Images.Add(rimg);
+
+                        }
+                        else
+                        {
+                            //imageListWorkspaceImagesLarge.Images.Add(key, rawImage);
+                            imageListWorkspaceImagesLarge.Images.Add(rawImage);
+
+                        }
+
+
+                    }
+
+                    //lvi.ImageKey = key;
+                    lvi.ImageIndex = count;
+                    listViewWorkspaceImages.Items.Add(lvi);
+
+                    count++;
+
+
+                }
+                //listViewWorkspaceImages.EndUpdate();
+                listViewWorkspaceImages.LargeImageList = imageListWorkspaceImagesLarge;
+                // Test only
+
+            }
+
+            if (folder != null)
+            {
+                Trace.WriteLine(folder.FullName);
+                toolStripStatusCurrentPath.Text = "Current: " + folder.FullName;
+            }
+            else
+            {
+                toolStripStatusCurrentPath.Text = "Current: " + treeViewWorkspace.SelectedNode.Text;
+            }
+
+
+        }
         public bool ThumbnailCallback()
         {
             return false;
@@ -352,6 +528,7 @@ namespace iabrowserlib
         private void largeIconToolStripMenuItem_Click(object sender, EventArgs e)
         {
             listViewPictures.View = View.LargeIcon;
+            listViewWorkspaceImages.View = View.LargeIcon;
             listViewAlbumImages.View = View.LargeIcon;
             listViewFindImages.View = View.LargeIcon;
             listViewGalleriesImages.View = View.LargeIcon;
@@ -362,6 +539,7 @@ namespace iabrowserlib
         private void detailsToolStripMenuItem_Click(object sender, EventArgs e)
         {
             listViewPictures.View = View.Details;
+            listViewWorkspaceImages.View = View.Details;
             listViewAlbumImages.View = View.Details;
             listViewFindImages.View = View.Details;
             listViewGalleriesImages.View = View.Details;

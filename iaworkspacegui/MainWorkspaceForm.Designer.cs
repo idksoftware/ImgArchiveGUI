@@ -59,6 +59,7 @@
             statusStripBottom = new StatusStrip();
             toolStripStatusLabelCurrentPath = new ToolStripStatusLabel();
             toolStripStatusCurrentPath = new ToolStripStatusLabel();
+            tabPage3 = new TabPage();
             tabControl1.SuspendLayout();
             tabPage1.SuspendLayout();
             contextMenuStripPictures.SuspendLayout();
@@ -71,23 +72,24 @@
             // 
             tabControl1.Controls.Add(tabPage1);
             tabControl1.Controls.Add(tabPage2);
+            tabControl1.Controls.Add(tabPage3);
             tabControl1.Dock = DockStyle.Fill;
-            tabControl1.Location = new Point(0, 35);
-            tabControl1.Margin = new Padding(5);
+            tabControl1.Location = new Point(0, 28);
+            tabControl1.Margin = new Padding(4, 4, 4, 4);
             tabControl1.Name = "tabControl1";
             tabControl1.SelectedIndex = 0;
-            tabControl1.Size = new Size(1237, 1018);
+            tabControl1.Size = new Size(990, 814);
             tabControl1.TabIndex = 0;
             // 
             // tabPage1
             // 
             tabPage1.Controls.Add(listViewPictures);
             tabPage1.Controls.Add(treeViewPictures);
-            tabPage1.Location = new Point(4, 34);
-            tabPage1.Margin = new Padding(5);
+            tabPage1.Location = new Point(4, 29);
+            tabPage1.Margin = new Padding(4, 4, 4, 4);
             tabPage1.Name = "tabPage1";
-            tabPage1.Padding = new Padding(5);
-            tabPage1.Size = new Size(1229, 980);
+            tabPage1.Padding = new Padding(4, 4, 4, 4);
+            tabPage1.Size = new Size(982, 781);
             tabPage1.TabIndex = 0;
             tabPage1.Text = "Workspace";
             tabPage1.UseVisualStyleBackColor = true;
@@ -101,11 +103,11 @@
             listViewPictures.Dock = DockStyle.Fill;
             listViewPictures.ForeColor = SystemColors.ControlLightLight;
             listViewPictures.FullRowSelect = true;
-            listViewPictures.Location = new Point(249, 5);
-            listViewPictures.Margin = new Padding(5);
+            listViewPictures.Location = new Point(200, 4);
+            listViewPictures.Margin = new Padding(4, 4, 4, 4);
             listViewPictures.Name = "listViewPictures";
             listViewPictures.ShowItemToolTips = true;
-            listViewPictures.Size = new Size(975, 970);
+            listViewPictures.Size = new Size(778, 773);
             listViewPictures.StateImageList = StateImageList;
             listViewPictures.TabIndex = 1;
             listViewPictures.TileSize = new Size(1000, 1000);
@@ -138,7 +140,7 @@
             contextMenuStripPictures.ImageScalingSize = new Size(24, 24);
             contextMenuStripPictures.Items.AddRange(new ToolStripItem[] { toolStripMenuItemExplorer, ToolStripMenuItemProperties, toolStripMenuItemPreview, toolStripSeparator1, checkInOutToolStripMenuItem, toolStripMenuItemExport });
             contextMenuStripPictures.Name = "contextMenuStripPictures";
-            contextMenuStripPictures.Size = new Size(189, 170);
+            contextMenuStripPictures.Size = new Size(164, 130);
             contextMenuStripPictures.Text = "Explorer";
             contextMenuStripPictures.Opening += contextMenuStripPictures_Opening;
             contextMenuStripPictures.ItemClicked += contextMenuStripPictures_ItemClicked;
@@ -146,37 +148,37 @@
             // toolStripMenuItemExplorer
             // 
             toolStripMenuItemExplorer.Name = "toolStripMenuItemExplorer";
-            toolStripMenuItemExplorer.Size = new Size(188, 32);
+            toolStripMenuItemExplorer.Size = new Size(163, 24);
             toolStripMenuItemExplorer.Text = "Explorer";
             toolStripMenuItemExplorer.Click += toolStripMenuItemExplorer_Click;
             // 
             // ToolStripMenuItemProperties
             // 
             ToolStripMenuItemProperties.Name = "ToolStripMenuItemProperties";
-            ToolStripMenuItemProperties.Size = new Size(188, 32);
+            ToolStripMenuItemProperties.Size = new Size(163, 24);
             ToolStripMenuItemProperties.Text = "Properties";
             // 
             // toolStripMenuItemPreview
             // 
             toolStripMenuItemPreview.Name = "toolStripMenuItemPreview";
-            toolStripMenuItemPreview.Size = new Size(188, 32);
+            toolStripMenuItemPreview.Size = new Size(163, 24);
             toolStripMenuItemPreview.Text = "Preview";
             // 
             // toolStripSeparator1
             // 
             toolStripSeparator1.Name = "toolStripSeparator1";
-            toolStripSeparator1.Size = new Size(185, 6);
+            toolStripSeparator1.Size = new Size(160, 6);
             // 
             // checkInOutToolStripMenuItem
             // 
             checkInOutToolStripMenuItem.Name = "checkInOutToolStripMenuItem";
-            checkInOutToolStripMenuItem.Size = new Size(188, 32);
+            checkInOutToolStripMenuItem.Size = new Size(163, 24);
             checkInOutToolStripMenuItem.Text = "Check In/Out";
             // 
             // toolStripMenuItemExport
             // 
             toolStripMenuItemExport.Name = "toolStripMenuItemExport";
-            toolStripMenuItemExport.Size = new Size(188, 32);
+            toolStripMenuItemExport.Size = new Size(163, 24);
             toolStripMenuItemExport.Text = "Export";
             // 
             // StateImageList
@@ -193,10 +195,10 @@
             treeViewPictures.ContextMenuStrip = contextMenuPicuresTree;
             treeViewPictures.Dock = DockStyle.Left;
             treeViewPictures.ForeColor = SystemColors.ControlLightLight;
-            treeViewPictures.Location = new Point(5, 5);
-            treeViewPictures.Margin = new Padding(5);
+            treeViewPictures.Location = new Point(4, 4);
+            treeViewPictures.Margin = new Padding(4, 4, 4, 4);
             treeViewPictures.Name = "treeViewPictures";
-            treeViewPictures.Size = new Size(244, 970);
+            treeViewPictures.Size = new Size(196, 773);
             treeViewPictures.StateImageList = StateImageList;
             treeViewPictures.TabIndex = 0;
             treeViewPictures.AfterSelect += treeViewPictures_AfterSelect;
@@ -206,22 +208,22 @@
             contextMenuPicuresTree.ImageScalingSize = new Size(24, 24);
             contextMenuPicuresTree.Items.AddRange(new ToolStripItem[] { Explorer });
             contextMenuPicuresTree.Name = "contextMenuPicuresTree";
-            contextMenuPicuresTree.Size = new Size(149, 36);
+            contextMenuPicuresTree.Size = new Size(134, 28);
             // 
             // Explorer
             // 
             Explorer.Name = "Explorer";
-            Explorer.Size = new Size(148, 32);
+            Explorer.Size = new Size(133, 24);
             Explorer.Text = "Explorer";
             Explorer.Click += Explorer_Click;
             // 
             // tabPage2
             // 
-            tabPage2.Location = new Point(4, 34);
-            tabPage2.Margin = new Padding(5);
+            tabPage2.Location = new Point(4, 29);
+            tabPage2.Margin = new Padding(4, 4, 4, 4);
             tabPage2.Name = "tabPage2";
-            tabPage2.Padding = new Padding(5);
-            tabPage2.Size = new Size(1229, 980);
+            tabPage2.Padding = new Padding(4, 4, 4, 4);
+            tabPage2.Size = new Size(982, 781);
             tabPage2.TabIndex = 1;
             tabPage2.Text = "Checked-out";
             tabPage2.UseVisualStyleBackColor = true;
@@ -238,8 +240,7 @@
             menuStrip1.Items.AddRange(new ToolStripItem[] { fileToolStripMenuItem, viewToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
-            menuStrip1.Padding = new Padding(8, 3, 0, 3);
-            menuStrip1.Size = new Size(1237, 35);
+            menuStrip1.Size = new Size(990, 28);
             menuStrip1.TabIndex = 1;
             menuStrip1.Text = "menuStrip1";
             // 
@@ -247,33 +248,33 @@
             // 
             fileToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { quitToolStripMenuItem });
             fileToolStripMenuItem.Name = "fileToolStripMenuItem";
-            fileToolStripMenuItem.Size = new Size(54, 29);
+            fileToolStripMenuItem.Size = new Size(46, 24);
             fileToolStripMenuItem.Text = "File";
             // 
             // quitToolStripMenuItem
             // 
             quitToolStripMenuItem.Name = "quitToolStripMenuItem";
-            quitToolStripMenuItem.Size = new Size(148, 34);
+            quitToolStripMenuItem.Size = new Size(224, 26);
             quitToolStripMenuItem.Text = "Quit";
             // 
             // viewToolStripMenuItem
             // 
             viewToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { largeIconToolStripMenuItem, detailsToolStripMenuItem });
             viewToolStripMenuItem.Name = "viewToolStripMenuItem";
-            viewToolStripMenuItem.Size = new Size(65, 29);
+            viewToolStripMenuItem.Size = new Size(55, 24);
             viewToolStripMenuItem.Text = "View";
             // 
             // largeIconToolStripMenuItem
             // 
             largeIconToolStripMenuItem.Name = "largeIconToolStripMenuItem";
-            largeIconToolStripMenuItem.Size = new Size(205, 34);
+            largeIconToolStripMenuItem.Size = new Size(224, 26);
             largeIconToolStripMenuItem.Text = "Thumbnails";
             largeIconToolStripMenuItem.Click += largeIconToolStripMenuItem_Click;
             // 
             // detailsToolStripMenuItem
             // 
             detailsToolStripMenuItem.Name = "detailsToolStripMenuItem";
-            detailsToolStripMenuItem.Size = new Size(205, 34);
+            detailsToolStripMenuItem.Size = new Size(224, 26);
             detailsToolStripMenuItem.Text = "Details";
             detailsToolStripMenuItem.Click += detailsToolStripMenuItem_Click;
             // 
@@ -281,34 +282,44 @@
             // 
             statusStripBottom.ImageScalingSize = new Size(24, 24);
             statusStripBottom.Items.AddRange(new ToolStripItem[] { toolStripStatusLabelCurrentPath, toolStripStatusCurrentPath });
-            statusStripBottom.Location = new Point(0, 1021);
+            statusStripBottom.Location = new Point(0, 816);
             statusStripBottom.Name = "statusStripBottom";
-            statusStripBottom.Padding = new Padding(2, 0, 20, 0);
-            statusStripBottom.Size = new Size(1237, 32);
+            statusStripBottom.Padding = new Padding(2, 0, 16, 0);
+            statusStripBottom.Size = new Size(990, 26);
             statusStripBottom.TabIndex = 2;
             statusStripBottom.Text = "statusStrip1";
             // 
             // toolStripStatusLabelCurrentPath
             // 
             toolStripStatusLabelCurrentPath.Name = "toolStripStatusLabelCurrentPath";
-            toolStripStatusLabelCurrentPath.Size = new Size(0, 25);
+            toolStripStatusLabelCurrentPath.Size = new Size(0, 20);
             // 
             // toolStripStatusCurrentPath
             // 
             toolStripStatusCurrentPath.Name = "toolStripStatusCurrentPath";
-            toolStripStatusCurrentPath.Size = new Size(179, 25);
+            toolStripStatusCurrentPath.Size = new Size(151, 20);
             toolStripStatusCurrentPath.Text = "toolStripStatusLabel1";
+            // 
+            // tabPage3
+            // 
+            tabPage3.Location = new Point(4, 29);
+            tabPage3.Name = "tabPage3";
+            tabPage3.Size = new Size(982, 781);
+            tabPage3.TabIndex = 2;
+            tabPage3.Text = "Pictures";
+            tabPage3.UseVisualStyleBackColor = true;
             // 
             // MainWorkspaceForm
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1237, 1053);
+            ClientSize = new Size(990, 842);
             Controls.Add(statusStripBottom);
             Controls.Add(tabControl1);
             Controls.Add(menuStrip1);
             Icon = (Icon)resources.GetObject("$this.Icon");
             MainMenuStrip = menuStrip1;
+            Margin = new Padding(2, 2, 2, 2);
             Name = "MainWorkspaceForm";
             Text = "Image Archive - Image browser";
             Load += MainBrowserForm_Load;
@@ -355,5 +366,6 @@
         private ToolStripMenuItem toolStripMenuItemExport;
         private ContextMenuStrip contextMenuPicuresTree;
         private ToolStripMenuItem Explorer;
+        private TabPage tabPage3;
     }
 }
