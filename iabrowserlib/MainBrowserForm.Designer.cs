@@ -138,6 +138,8 @@
             toolStripStatusCurrentAlbum = new ToolStripStatusLabel();
             toolStripStatusCurrentGallery = new ToolStripStatusLabel();
             imageListGalleryLarge = new ImageList(components);
+            imageListCalalogueLarge = new ImageList(components);
+            imageListFindLarge = new ImageList(components);
             tabControlMain.SuspendLayout();
             contextMenuStripAlbumList.SuspendLayout();
             tabPageCameraRoll.SuspendLayout();
@@ -750,6 +752,7 @@
             listViewFind.TabIndex = 1;
             listViewFind.UseCompatibleStateImageBehavior = false;
             listViewFind.View = View.Details;
+            listViewFind.ItemSelectionChanged += listViewFind_ItemSelectionChanged;
             // 
             // columnHeader16
             // 
@@ -827,40 +830,40 @@
             // 
             toolStripMenuItemNew.DropDownItems.AddRange(new ToolStripItem[] { toolStripMenuItemNewAlbum, toolStripMenuItemNewGallery, ToolStripMenuItemNewFind });
             toolStripMenuItemNew.Name = "toolStripMenuItemNew";
-            toolStripMenuItemNew.Size = new Size(224, 26);
+            toolStripMenuItemNew.Size = new Size(123, 26);
             toolStripMenuItemNew.Text = "New";
             // 
             // toolStripMenuItemNewAlbum
             // 
             toolStripMenuItemNewAlbum.Name = "toolStripMenuItemNewAlbum";
-            toolStripMenuItemNewAlbum.Size = new Size(224, 26);
+            toolStripMenuItemNewAlbum.Size = new Size(138, 26);
             toolStripMenuItemNewAlbum.Text = "Album";
             toolStripMenuItemNewAlbum.Click += toolStripMenuItemAddAlbum_Click;
             // 
             // toolStripMenuItemNewGallery
             // 
             toolStripMenuItemNewGallery.Name = "toolStripMenuItemNewGallery";
-            toolStripMenuItemNewGallery.Size = new Size(224, 26);
+            toolStripMenuItemNewGallery.Size = new Size(138, 26);
             toolStripMenuItemNewGallery.Text = "Gallery";
             toolStripMenuItemNewGallery.Click += toolStripMenuItemNewGallery_Click;
             // 
             // ToolStripMenuItemNewFind
             // 
             ToolStripMenuItemNewFind.Name = "ToolStripMenuItemNewFind";
-            ToolStripMenuItemNewFind.Size = new Size(224, 26);
+            ToolStripMenuItemNewFind.Size = new Size(138, 26);
             ToolStripMenuItemNewFind.Text = "Find";
             ToolStripMenuItemNewFind.Click += toolStripMenuItemNewFind_Click;
             // 
             // toolStripMenuItemSave
             // 
             toolStripMenuItemSave.Name = "toolStripMenuItemSave";
-            toolStripMenuItemSave.Size = new Size(224, 26);
+            toolStripMenuItemSave.Size = new Size(123, 26);
             toolStripMenuItemSave.Text = "Save";
             // 
             // quitToolStripMenuItem
             // 
             quitToolStripMenuItem.Name = "quitToolStripMenuItem";
-            quitToolStripMenuItem.Size = new Size(224, 26);
+            quitToolStripMenuItem.Size = new Size(123, 26);
             quitToolStripMenuItem.Text = "Quit";
             // 
             // viewToolStripMenuItem
@@ -1045,6 +1048,18 @@
             imageListGalleryLarge.ImageSize = new Size(320, 320);
             imageListGalleryLarge.TransparentColor = Color.Transparent;
             // 
+            // imageListCalalogueLarge
+            // 
+            imageListCalalogueLarge.ColorDepth = ColorDepth.Depth24Bit;
+            imageListCalalogueLarge.ImageSize = new Size(320, 320);
+            imageListCalalogueLarge.TransparentColor = Color.Transparent;
+            // 
+            // imageListFindLarge
+            // 
+            imageListFindLarge.ColorDepth = ColorDepth.Depth24Bit;
+            imageListFindLarge.ImageSize = new Size(320, 320);
+            imageListFindLarge.TransparentColor = Color.Transparent;
+            // 
             // MainBrowserForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -1213,5 +1228,7 @@
         private ColumnHeader columnHeader18;
         private ImageList imageListGalleryLarge;
         private ToolStripMenuItem ToolStripMenuItemNewFind;
+        private ImageList imageListCalalogueLarge;
+        private ImageList imageListFindLarge;
     }
 }

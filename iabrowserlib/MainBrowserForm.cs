@@ -30,6 +30,7 @@ namespace iabrowserlib
         XMLArchive m_xmlArchive = null;
         private AlbumInfo m_currentAlbumInfo = null;
         private GalleryInfo m_currentGalleryInfo = null;
+        private FindInfo m_currentFindInfo = null;
 
         bool m_picturesEnabled;
         bool m_workspaceEnabled;
@@ -352,6 +353,9 @@ namespace iabrowserlib
         {
             listViewPictures.View = View.LargeIcon;
             listViewAlbumImages.View = View.LargeIcon;
+            listViewFindImages.View = View.LargeIcon;
+            listViewGalleriesImages.View = View.LargeIcon;
+
 
         }
 
@@ -359,6 +363,8 @@ namespace iabrowserlib
         {
             listViewPictures.View = View.Details;
             listViewAlbumImages.View = View.Details;
+            listViewFindImages.View = View.Details;
+            listViewGalleriesImages.View = View.Details;
         }
 
         private ImageProperties GetMetadata(string metadataPath)
@@ -727,6 +733,23 @@ namespace iabrowserlib
 
         }
 
+        private void listViewFind_ItemSelectionChanged(object sender, ListViewItemSelectionChangedEventArgs e)
+        {
+            if (listViewFind.SelectedItems.Count > 0)
+            {
+                string title = listViewFind.SelectedItems[0].SubItems[0].Text;
+                m_currentFindInfo = FindManager.GetFindInfo(title);
+                //toolStripStatusCurrentFind.Text = "Find: " + title;
+
+                List<string> list = FindManager.getImageFileList(title);
+                processFindImages(list);
+            }
+            else
+            {
+                m_currentFindInfo = null;
+            }
+        }
+
         private void toolStripMenuItemCheckBox_Click(object sender, EventArgs e)
         {
             if (toolStripMenuItemCheckBox.Checked == true)
@@ -734,12 +757,16 @@ namespace iabrowserlib
                 toolStripMenuItemCheckBox.CheckState = CheckState.Unchecked;
                 listViewPictures.CheckBoxes = false;
                 listViewAlbumImages.CheckBoxes = false;
+                listViewCatalogueImages.CheckBoxes = false;
+                listViewFindImages.CheckBoxes = false;
             }
             else
             {
                 toolStripMenuItemCheckBox.CheckState = CheckState.Checked;
                 listViewPictures.CheckBoxes = true;
                 listViewAlbumImages.CheckBoxes = true;
+                listViewCatalogueImages.CheckBoxes = true;
+                listViewFindImages.CheckBoxes = true;
             }
         }
 
@@ -1097,5 +1124,7 @@ namespace iabrowserlib
         {
 
         }
+
+        
     }
 }

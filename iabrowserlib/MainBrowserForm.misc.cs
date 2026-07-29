@@ -431,6 +431,114 @@ namespace iabrowserlib
             }
         }
 
+        private void processFindImages(List<string> list)
+        {
+            if (list == null || list.Count == 0)
+            {
+                return;
+            }
+            if (list.Count != 0)
+            {
+                listViewFindImages.Items.Clear();
+                imageListFindLarge.Images.Clear();
+                System.Drawing.Image rawImage = System.Drawing.Image.FromFile(installPath + "\\config\\rawimage.jpg");
+
+                int count = 0;
+                foreach (string item in list)
+                {
+                    FileInfo image = new FileInfo(item);
+                    if (!File.Exists(image.FullName))
+                    {
+                        continue;
+                    }
+
+                    //toolStripStatusCurrentPath.Text = String.Format("Loading image: {0}, Age: {1}", count, fileCount);
+                    if (!isImage(image.Extension))
+                    {
+                        continue;
+                    }
+
+                    ListViewItem lvi = new ListViewItem(image.Name);
+                    lvi.Tag = image.FullName; // Add this line
+
+                    DateTime dt = image.CreationTime;
+                    //string timeStr = dt.Hour.ToString() + ":" + dt.Minute.ToString();
+                    lvi.SubItems.Add(dt.ToShortDateString());
+                    lvi.SubItems.Add(image.Extension);
+                    lvi.SubItems.Add(image.Length.ToString());
+
+                    string key = Path.GetFileNameWithoutExtension(image.Name); //"pic" + (count + 1).ToString();
+                    string ext = image.Extension;
+                    string metadataPath = image.DirectoryName + "\\.imga\\metadata\\" + image.Name;
+                    ImageProperties imageProperties = GetMetadata(metadataPath);
+                    string rating = imageProperties.rating;
+                    lvi.ToolTipText = ToolTipText(imageProperties);
+
+                    CheckedType checkedType = CheckStatusObject.findIsCheckout(image.Name);
+
+                    ext = ext.ToLower();
+                    if (ext == ".jpg" || ext == ".bmp" || ext == ".gif" || ext == ".png" || ext == ".tiff" ||
+                        ext == ".tif")
+                    {
+                        checkIfUpToDate(image.DirectoryName, image.FullName, image.Name);
+                        //IconUtils.makeThumbnails(image.DirectoryName, image.FullName, image.Name);
+                        string fileName = Path.GetFileNameWithoutExtension(image.FullName);
+                        fileName = fileName + ".thumb.jpg";
+                        string thumbPath = Path.Combine(image.DirectoryName + "\\.imga\\", fileName);
+                        FileInfo fileInfo = new FileInfo(thumbPath);
+                        System.Drawing.Image img = null;
+                        if (fileInfo.Exists)
+                        {
+                            img = System.Drawing.Image.FromFile(thumbPath);
+                        }
+                        else
+                        {
+                            System.Drawing.Image imgTemp = System.Drawing.Image.FromFile(image.FullName);
+                            Size imgSize = imgTemp.Size;
+                            imgSize.Height = imgSize.Height / 2;
+                            imgSize.Width = imgSize.Width / 2;
+                            img = IconUtils.ResizeImage(imgTemp, imgSize);
+                            Bitmap bitMap = new Bitmap(img);
+                            bitMap.Save(thumbPath, ImageFormat.Jpeg);
+                        }
+
+                        System.Drawing.Image rimg = IconUtils.PadImage(img, rating, checkedType);
+                        //imageListPicturesLarge.Images.Add(key, rimg);
+
+                        imageListFindLarge.Images.Add(rimg);
+                    }
+                    else
+                    {
+                        checkIfUpToDate(image.DirectoryName, image.FullName, image.Name);
+                        IconUtils.makeThumbnails(image.DirectoryName, image.FullName, image.Name);
+                        string fileName = Path.GetFileNameWithoutExtension(image.FullName);
+                        fileName = fileName + ".thumb.jpg";
+                        string thumbPath = Path.Combine(image.DirectoryName + "\\.imga\\", fileName);
+                        FileInfo fileInfo = new FileInfo(thumbPath);
+
+                        if (fileInfo.Exists)
+                        {
+                            System.Drawing.Image img = System.Drawing.Image.FromFile(fileInfo.FullName);
+                            System.Drawing.Image rimg = IconUtils.PadImage(img, rating, checkedType);
+                            //imageListPicturesLarge.Images.Add(key, rimg);
+                            imageListFindLarge.Images.Add(rimg);
+                        }
+                        else
+                        {
+                            //imageListPicturesLarge.Images.Add(key, rawImage);
+                            imageListFindLarge.Images.Add(rawImage);
+
+                        }
+                    }
+                    //lvi.ImageKey = key;
+                    lvi.ImageIndex = count;
+                    listViewFindImages.Items.Add(lvi);
+                    count++;
+                }
+                listViewFindImages.LargeImageList = imageListFindLarge;
+                // Test only
+            }
+        }
         /// <summary>
         /// Retrieves the names of all checked (selected) images from the pictures list view.
         /// </summary>
