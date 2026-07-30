@@ -79,12 +79,18 @@
             tabPageWorkspace = new TabPage();
             splitContainer4 = new SplitContainer();
             treeViewWorkspace = new TreeView();
+            contextMenuStripWorkspaceTree = new ContextMenuStrip(components);
+            toolStripMenuItemWorkspaceTreeExplorer = new ToolStripMenuItem();
             listViewWorkspaceImages = new ListView();
             columnHeader1 = new ColumnHeader();
             columnHeader2 = new ColumnHeader();
             columnHeader3 = new ColumnHeader();
             columnHeader4 = new ColumnHeader();
             contextMenuStripWorkspaceImage = new ContextMenuStrip(components);
+            toolStripMenuItemWorkspaceImageExplorer = new ToolStripMenuItem();
+            toolStripMenuItemWorkspaceImageProperties = new ToolStripMenuItem();
+            toolStripMenuItemWorkspaceImagePreview = new ToolStripMenuItem();
+            toolStripMenuItemWorkspaceImageCheckInOut = new ToolStripMenuItem();
             tabPageCatalogue = new TabPage();
             splitContainer5 = new SplitContainer();
             listViewCatalogue = new ListView();
@@ -146,11 +152,6 @@
             imageListCalalogueLarge = new ImageList(components);
             imageListFindLarge = new ImageList(components);
             imageListWorkspaceImagesLarge = new ImageList(components);
-            contextMenuStripWorkspaceTree = new ContextMenuStrip(components);
-            toolStripMenuItemWorkspaceImageExplorer = new ToolStripMenuItem();
-            toolStripMenuItemWorkspaceImageProperties = new ToolStripMenuItem();
-            toolStripMenuItemWorkspaceImagePreview = new ToolStripMenuItem();
-            toolStripMenuItemWorkspaceImageCheckInOut = new ToolStripMenuItem();
             tabControlMain.SuspendLayout();
             contextMenuStripAlbumList.SuspendLayout();
             tabPageCameraRoll.SuspendLayout();
@@ -176,6 +177,7 @@
             splitContainer4.Panel1.SuspendLayout();
             splitContainer4.Panel2.SuspendLayout();
             splitContainer4.SuspendLayout();
+            contextMenuStripWorkspaceTree.SuspendLayout();
             contextMenuStripWorkspaceImage.SuspendLayout();
             tabPageCatalogue.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)splitContainer5).BeginInit();
@@ -195,9 +197,9 @@
             // 
             tabControlMain.ContextMenuStrip = contextMenuStripAlbumList;
             tabControlMain.Controls.Add(tabPageCameraRoll);
+            tabControlMain.Controls.Add(tabPageWorkspace);
             tabControlMain.Controls.Add(tabPageAlbums);
             tabControlMain.Controls.Add(tabPageGalleries);
-            tabControlMain.Controls.Add(tabPageWorkspace);
             tabControlMain.Controls.Add(tabPageCatalogue);
             tabControlMain.Controls.Add(tabPageFind);
             tabControlMain.Dock = DockStyle.Fill;
@@ -232,7 +234,7 @@
             tabPageCameraRoll.Padding = new Padding(4);
             tabPageCameraRoll.Size = new Size(981, 780);
             tabPageCameraRoll.TabIndex = 0;
-            tabPageCameraRoll.Text = "Camera Roll";
+            tabPageCameraRoll.Text = "Pictures";
             tabPageCameraRoll.UseVisualStyleBackColor = true;
             tabPageCameraRoll.Click += tabPage1_Click;
             // 
@@ -608,7 +610,7 @@
             // treeViewWorkspace
             // 
             treeViewWorkspace.BackColor = SystemColors.WindowFrame;
-            treeViewWorkspace.ContextMenuStrip = contextMenuPicuresTree;
+            treeViewWorkspace.ContextMenuStrip = contextMenuStripWorkspaceTree;
             treeViewWorkspace.Dock = DockStyle.Fill;
             treeViewWorkspace.ForeColor = SystemColors.ControlLightLight;
             treeViewWorkspace.Location = new Point(0, 0);
@@ -618,6 +620,20 @@
             treeViewWorkspace.StateImageList = StateImageList;
             treeViewWorkspace.TabIndex = 1;
             treeViewWorkspace.AfterSelect += treeViewWorkspace_AfterSelect;
+            // 
+            // contextMenuStripWorkspaceTree
+            // 
+            contextMenuStripWorkspaceTree.ImageScalingSize = new Size(20, 20);
+            contextMenuStripWorkspaceTree.Items.AddRange(new ToolStripItem[] { toolStripMenuItemWorkspaceTreeExplorer });
+            contextMenuStripWorkspaceTree.Name = "contextMenuStripWorkspaceTree";
+            contextMenuStripWorkspaceTree.Size = new Size(134, 28);
+            // 
+            // toolStripMenuItemWorkspaceTreeExplorer
+            // 
+            toolStripMenuItemWorkspaceTreeExplorer.Name = "toolStripMenuItemWorkspaceTreeExplorer";
+            toolStripMenuItemWorkspaceTreeExplorer.Size = new Size(133, 24);
+            toolStripMenuItemWorkspaceTreeExplorer.Text = "Explorer";
+            toolStripMenuItemWorkspaceTreeExplorer.Click += toolStripMenuItemWorkspaceTreeExplorer_Click;
             // 
             // listViewWorkspaceImages
             // 
@@ -662,7 +678,35 @@
             contextMenuStripWorkspaceImage.ImageScalingSize = new Size(20, 20);
             contextMenuStripWorkspaceImage.Items.AddRange(new ToolStripItem[] { toolStripMenuItemWorkspaceImageExplorer, toolStripMenuItemWorkspaceImageProperties, toolStripMenuItemWorkspaceImagePreview, toolStripMenuItemWorkspaceImageCheckInOut });
             contextMenuStripWorkspaceImage.Name = "contextMenuStripWorkspace";
-            contextMenuStripWorkspaceImage.Size = new Size(211, 128);
+            contextMenuStripWorkspaceImage.Size = new Size(166, 100);
+            // 
+            // toolStripMenuItemWorkspaceImageExplorer
+            // 
+            toolStripMenuItemWorkspaceImageExplorer.Name = "toolStripMenuItemWorkspaceImageExplorer";
+            toolStripMenuItemWorkspaceImageExplorer.Size = new Size(165, 24);
+            toolStripMenuItemWorkspaceImageExplorer.Text = "Explorer";
+            toolStripMenuItemWorkspaceImageExplorer.Click += toolStripMenuItemWorkspaceImageExplorer_Click;
+            // 
+            // toolStripMenuItemWorkspaceImageProperties
+            // 
+            toolStripMenuItemWorkspaceImageProperties.Name = "toolStripMenuItemWorkspaceImageProperties";
+            toolStripMenuItemWorkspaceImageProperties.Size = new Size(165, 24);
+            toolStripMenuItemWorkspaceImageProperties.Text = "Properties";
+            toolStripMenuItemWorkspaceImageProperties.Click += toolStripMenuItemWorkspaceImageProperties_Click;
+            // 
+            // toolStripMenuItemWorkspaceImagePreview
+            // 
+            toolStripMenuItemWorkspaceImagePreview.Name = "toolStripMenuItemWorkspaceImagePreview";
+            toolStripMenuItemWorkspaceImagePreview.Size = new Size(165, 24);
+            toolStripMenuItemWorkspaceImagePreview.Text = "Preview";
+            toolStripMenuItemWorkspaceImagePreview.Click += toolStripMenuItemWorkspaceImagePreview_Click;
+            // 
+            // toolStripMenuItemWorkspaceImageCheckInOut
+            // 
+            toolStripMenuItemWorkspaceImageCheckInOut.Name = "toolStripMenuItemWorkspaceImageCheckInOut";
+            toolStripMenuItemWorkspaceImageCheckInOut.Size = new Size(165, 24);
+            toolStripMenuItemWorkspaceImageCheckInOut.Text = "Check-In/Out";
+            toolStripMenuItemWorkspaceImageCheckInOut.Click += toolStripMenuItemWorkspaceImageCheckInOut_Click;
             // 
             // tabPageCatalogue
             // 
@@ -914,35 +958,35 @@
             // largeIconToolStripMenuItem
             // 
             largeIconToolStripMenuItem.Name = "largeIconToolStripMenuItem";
-            largeIconToolStripMenuItem.Size = new Size(224, 26);
+            largeIconToolStripMenuItem.Size = new Size(196, 26);
             largeIconToolStripMenuItem.Text = "Thumbnails";
             largeIconToolStripMenuItem.Click += largeIconToolStripMenuItem_Click;
             // 
             // detailsToolStripMenuItem
             // 
             detailsToolStripMenuItem.Name = "detailsToolStripMenuItem";
-            detailsToolStripMenuItem.Size = new Size(224, 26);
+            detailsToolStripMenuItem.Size = new Size(196, 26);
             detailsToolStripMenuItem.Text = "Details";
             detailsToolStripMenuItem.Click += detailsToolStripMenuItem_Click;
             // 
             // toolStripSeparator2
             // 
             toolStripSeparator2.Name = "toolStripSeparator2";
-            toolStripSeparator2.Size = new Size(221, 6);
+            toolStripSeparator2.Size = new Size(193, 6);
             // 
             // toolStripMenuItemCheckBox
             // 
             toolStripMenuItemCheckBox.Checked = true;
             toolStripMenuItemCheckBox.CheckState = CheckState.Checked;
             toolStripMenuItemCheckBox.Name = "toolStripMenuItemCheckBox";
-            toolStripMenuItemCheckBox.Size = new Size(224, 26);
+            toolStripMenuItemCheckBox.Size = new Size(196, 26);
             toolStripMenuItemCheckBox.Text = "Selection Boxes";
             toolStripMenuItemCheckBox.Click += toolStripMenuItemCheckBox_Click;
             // 
             // toolStripSeparator3
             // 
             toolStripSeparator3.Name = "toolStripSeparator3";
-            toolStripSeparator3.Size = new Size(221, 6);
+            toolStripSeparator3.Size = new Size(193, 6);
             // 
             // toolStripMenuItemAlbumAction
             // 
@@ -955,7 +999,7 @@
             // 
             toolStripMenuItem1.DropDownItems.AddRange(new ToolStripItem[] { toolStripMenuItemAlbumCurrent, toolStripMenuItemAlbumOther });
             toolStripMenuItem1.Name = "toolStripMenuItem1";
-            toolStripMenuItem1.Size = new Size(224, 26);
+            toolStripMenuItem1.Size = new Size(138, 26);
             toolStripMenuItem1.Text = "Add to";
             // 
             // toolStripMenuItemAlbumCurrent
@@ -982,52 +1026,52 @@
             // importImagesToolStripMenuItemImport
             // 
             importImagesToolStripMenuItemImport.Name = "importImagesToolStripMenuItemImport";
-            importImagesToolStripMenuItemImport.Size = new Size(224, 26);
+            importImagesToolStripMenuItemImport.Size = new Size(159, 26);
             importImagesToolStripMenuItemImport.Text = "Import";
             importImagesToolStripMenuItemImport.Click += importImagesToolStripMenuItemImport_Click;
             // 
             // exportToolStripMenuItemExport
             // 
             exportToolStripMenuItemExport.Name = "exportToolStripMenuItemExport";
-            exportToolStripMenuItemExport.Size = new Size(224, 26);
+            exportToolStripMenuItemExport.Size = new Size(159, 26);
             exportToolStripMenuItemExport.Text = "Export";
             exportToolStripMenuItemExport.Click += exportToolStripMenuItemExport_Click;
             // 
             // getToolStripMenuItemGet
             // 
             getToolStripMenuItemGet.Name = "getToolStripMenuItemGet";
-            getToolStripMenuItemGet.Size = new Size(224, 26);
+            getToolStripMenuItemGet.Size = new Size(159, 26);
             getToolStripMenuItemGet.Text = "Get";
             getToolStripMenuItemGet.Click += getToolStripMenuItemGet_Click;
             // 
             // toolStripSeparator4
             // 
             toolStripSeparator4.Name = "toolStripSeparator4";
-            toolStripSeparator4.Size = new Size(221, 6);
+            toolStripSeparator4.Size = new Size(156, 6);
             // 
             // findToolStripMenuItemFind
             // 
             findToolStripMenuItemFind.Name = "findToolStripMenuItemFind";
-            findToolStripMenuItemFind.Size = new Size(224, 26);
+            findToolStripMenuItemFind.Size = new Size(159, 26);
             findToolStripMenuItemFind.Text = "Find";
             findToolStripMenuItemFind.Click += findToolStripMenuItemFind_Click;
             // 
             // toolStripSeparator5
             // 
             toolStripSeparator5.Name = "toolStripSeparator5";
-            toolStripSeparator5.Size = new Size(221, 6);
+            toolStripSeparator5.Size = new Size(156, 6);
             // 
             // checkinToolStripMenuItemCheckIn
             // 
             checkinToolStripMenuItemCheckIn.Name = "checkinToolStripMenuItemCheckIn";
-            checkinToolStripMenuItemCheckIn.Size = new Size(224, 26);
+            checkinToolStripMenuItemCheckIn.Size = new Size(159, 26);
             checkinToolStripMenuItemCheckIn.Text = "Check-in";
             checkinToolStripMenuItemCheckIn.Click += checkinToolStripMenuItemCheckIn_Click;
             // 
             // checkoutToolStripMenuItemCheckout
             // 
             checkoutToolStripMenuItemCheckout.Name = "checkoutToolStripMenuItemCheckout";
-            checkoutToolStripMenuItemCheckout.Size = new Size(224, 26);
+            checkoutToolStripMenuItemCheckout.Size = new Size(159, 26);
             checkoutToolStripMenuItemCheckout.Text = "Check-out";
             checkoutToolStripMenuItemCheckout.Click += checkoutToolStripMenuItemCheckout_Click;
             // 
@@ -1104,40 +1148,6 @@
             imageListWorkspaceImagesLarge.ImageSize = new Size(320, 320);
             imageListWorkspaceImagesLarge.TransparentColor = Color.Transparent;
             // 
-            // contextMenuStripWorkspaceTree
-            // 
-            contextMenuStripWorkspaceTree.ImageScalingSize = new Size(20, 20);
-            contextMenuStripWorkspaceTree.Name = "contextMenuStripWorkspaceTree";
-            contextMenuStripWorkspaceTree.Size = new Size(61, 4);
-            // 
-            // toolStripMenuItemWorkspaceImageExplorer
-            // 
-            toolStripMenuItemWorkspaceImageExplorer.Name = "toolStripMenuItemWorkspaceImageExplorer";
-            toolStripMenuItemWorkspaceImageExplorer.Size = new Size(210, 24);
-            toolStripMenuItemWorkspaceImageExplorer.Text = "Explorer";
-            toolStripMenuItemWorkspaceImageExplorer.Click += toolStripMenuItemWorkspaceImageExplorer_Click;
-            // 
-            // toolStripMenuItemWorkspaceImageProperties
-            // 
-            toolStripMenuItemWorkspaceImageProperties.Name = "toolStripMenuItemWorkspaceImageProperties";
-            toolStripMenuItemWorkspaceImageProperties.Size = new Size(210, 24);
-            toolStripMenuItemWorkspaceImageProperties.Text = "Properties";
-            toolStripMenuItemWorkspaceImageProperties.Click += toolStripMenuItemWorkspaceImageProperties_Click;
-            // 
-            // toolStripMenuItemWorkspaceImagePreview
-            // 
-            toolStripMenuItemWorkspaceImagePreview.Name = "toolStripMenuItemWorkspaceImagePreview";
-            toolStripMenuItemWorkspaceImagePreview.Size = new Size(210, 24);
-            toolStripMenuItemWorkspaceImagePreview.Text = "Preview";
-            toolStripMenuItemWorkspaceImagePreview.Click += toolStripMenuItemWorkspaceImagePreview_Click;
-            // 
-            // toolStripMenuItemWorkspaceImageCheckInOut
-            // 
-            toolStripMenuItemWorkspaceImageCheckInOut.Name = "toolStripMenuItemWorkspaceImageCheckInOut";
-            toolStripMenuItemWorkspaceImageCheckInOut.Size = new Size(210, 24);
-            toolStripMenuItemWorkspaceImageCheckInOut.Text = "Check-In/Out";
-            toolStripMenuItemWorkspaceImageCheckInOut.Click += toolStripMenuItemWorkspaceImageCheckInOut_Click;
-            // 
             // MainBrowserForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -1176,6 +1186,7 @@
             splitContainer4.Panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)splitContainer4).EndInit();
             splitContainer4.ResumeLayout(false);
+            contextMenuStripWorkspaceTree.ResumeLayout(false);
             contextMenuStripWorkspaceImage.ResumeLayout(false);
             tabPageCatalogue.ResumeLayout(false);
             splitContainer5.Panel1.ResumeLayout(false);
@@ -1320,5 +1331,6 @@
         private ToolStripMenuItem toolStripMenuItemWorkspaceImageProperties;
         private ToolStripMenuItem toolStripMenuItemWorkspaceImagePreview;
         private ToolStripMenuItem toolStripMenuItemWorkspaceImageCheckInOut;
+        private ToolStripMenuItem toolStripMenuItemWorkspaceTreeExplorer;
     }
 }

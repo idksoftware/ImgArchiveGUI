@@ -582,7 +582,7 @@ namespace iabrowserlib
 
             treeViewWorkspace.ImageList = this.StateImageList;
 
-            TreeNode mainNode = new TreeNode("Pictures", 0, 0, yearArray);
+            TreeNode mainNode = new TreeNode("Workspace", 0, 0, yearArray);
             treeViewWorkspace.Nodes.Add(mainNode);
 
             this.toolStripStatusCurrentPath.Text = "Current: Workspace";

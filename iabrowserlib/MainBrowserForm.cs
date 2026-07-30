@@ -1,25 +1,26 @@
-using System.Diagnostics;
-using System.Windows.Forms;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
-using System.Xml.Linq;
-using System.Drawing;
-using System.Security.Policy;
-using Microsoft.VisualBasic.ApplicationServices;
-using System.IO;
-using System.Security.Principal;
-using System.Configuration;
-using static System.Net.Mime.MediaTypeNames;
-using System.ComponentModel;
 using iabase;
 using iaforms;
+using IWshRuntimeLibrary;
+using Microsoft.VisualBasic.ApplicationServices;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Configuration;
+using System.Diagnostics;
+using System.Drawing;
 //using iachkin;
 using System.Drawing.Drawing2D;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 using System.Drawing.Imaging;
-using ListView = System.Windows.Forms.ListView;
-using System.Collections.Generic;
-using static iabrowserlib.IconUtils;
+using System.IO;
+using System.Security.Policy;
+using System.Security.Principal;
+using System.Windows.Forms;
+using System.Xml.Linq;
 using static iabrowserlib.CheckInOutSingleForm;
+using static iabrowserlib.IconUtils;
+using static System.Net.Mime.MediaTypeNames;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
+using ListView = System.Windows.Forms.ListView;
 
 namespace iabrowserlib
 {
@@ -1354,19 +1355,107 @@ namespace iabrowserlib
 
         private void toolStripMenuItemWorkspaceImageProperties_Click(object sender, EventArgs e)
         {
+            DirectoryInfo folder = (DirectoryInfo)treeViewWorkspace.SelectedNode.Tag;
+            var focusedItem = listViewWorkspaceImages.FocusedItem;
+            string itemText = focusedItem.Text;
 
+            if (listViewWorkspaceImages.SelectedItems.Count > 0)
+            {
+
+                ListView.SelectedListViewItemCollection selectedList = listViewWorkspaceImages.SelectedItems;
+
+                foreach (ListViewItem selItem in selectedList)
+                {
+
+                    string fullXMLPath = folder.FullName + "\\" + selItem.Text;
+                    PropertiesForm form = new PropertiesForm(exePath, workPath, fullXMLPath, m_workspacePath, m_userspacePath);
+                    form.Show();
+                }
+            }
+            else
+            {
+
+                string fullXMLPath = Path.Combine(folder.FullName, focusedItem.Text);
+                PropertiesForm form = new PropertiesForm(exePath, workPath, fullXMLPath, m_workspacePath, m_userspacePath);
+                form.Show();
+            }
         }
 
         private void toolStripMenuItemWorkspaceImagePreview_Click(object sender, EventArgs e)
         {
+            DirectoryInfo folder = (DirectoryInfo)treeViewWorkspace.SelectedNode.Tag;
+            var focusedItem = listViewWorkspaceImages.FocusedItem;
+            string itemText = focusedItem.Text;
 
+            if (listViewWorkspaceImages.SelectedItems.Count > 0)
+            {
+
+                ListView.SelectedListViewItemCollection selectedList = listViewWorkspaceImages.SelectedItems;
+
+                foreach (ListViewItem selItem in selectedList)
+                {
+
+                    string fullPath = Path.Combine(folder.FullName, focusedItem.Text);
+                    (new ImagePreview(fullPath, "xxxx")).Show();
+                }
+            }
+            else
+            {
+
+                string fullPath = Path.Combine(folder.FullName, focusedItem.Text);
+                (new ImagePreview(fullPath, "xxxx")).Show();
+            }
         }
 
         private void toolStripMenuItemWorkspaceImageCheckInOut_Click(object sender, EventArgs e)
         {
+            DirectoryInfo folder = (DirectoryInfo)treeViewWorkspace.SelectedNode.Tag;
+            var focusedItem = listViewWorkspaceImages.FocusedItem;
+            string itemText = focusedItem.Text;
 
+            CheckedType checkedType = CheckStatusObject.findIsCheckout(focusedItem.Text);
+
+            string fullXMLPath = Path.Combine(folder.FullName, focusedItem.Text);
+            (new CheckInOutSingleForm(fullXMLPath, checkedType)).Show();
         }
         #endregion
+
+        private void toolStripMenuItemWorkspaceTreeExplorer_Click(object sender, EventArgs e)
+        {
+            string node = treeViewWorkspace.SelectedNode.Text;
+            string dir = makeImageAddress(node);
+
+
+            if (dir != null)
+            {
+                Trace.WriteLine(dir);
+                try
+                {
+                    string args = dir.Replace('/', '\\');
+                    /*
+                    string args = null;
+                    if (listViewPictures.SelectedItems.Count == 0)
+                    {
+                        args = folder.FullName;
+                    }
+                    else
+                    {
+                        args = folder.FullName + "\\" + focusedItem.Text;
+                    }
+                    */
+                    //args = "C:\\Users\\iferg\\ImgArchive\\Pictures\\2014";
+
+                    Process.Start(@"explorer.exe", args);
+                }
+                catch (Win32Exception win32Exception)
+                {
+                    //The system cannot find the file specified...
+                    Trace.WriteLine(win32Exception.Message);
+                }
+
+                //explorer /n /e,/root c:\Users\iferg\ImgArchive\Pictures\2004\2004-09-09 /select,DSC_0009.jpg
+            }
+        }
     }
 }
 
