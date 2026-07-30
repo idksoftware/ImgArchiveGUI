@@ -1303,6 +1303,74 @@ namespace iabrowserlib
 
         }
 
-        
+        #region toolStripMenuItemWorkspaceImage
+        private void toolStripMenuItemWorkspaceImageExplorer_Click(object sender, EventArgs e)
+        {
+            //ToolStripItem item = e.ClickedItem;
+            //string name = item.Name;
+            DirectoryInfo folder = (DirectoryInfo)treeViewWorkspace.SelectedNode.Tag;
+            var focusedItem = listViewWorkspaceImages.FocusedItem;
+            string itemText = focusedItem.Text;
+
+
+            if (folder != null)
+            {
+                Trace.WriteLine(folder.FullName);
+                try
+                {
+                    string args = null;
+                    if (listViewWorkspaceImages.SelectedItems.Count == 0)
+                    {
+                        args = folder.FullName;
+                    }
+                    else if (listViewWorkspaceImages.SelectedItems.Count == 1)
+                    {
+                        args = folder.FullName + "\\" + focusedItem.Text;
+                        Process.Start(@"explorer", args);
+                    }
+                    else
+                    {
+                        ListView.SelectedListViewItemCollection selectedList = listViewWorkspaceImages.SelectedItems;
+
+                        foreach (ListViewItem selItem in selectedList)
+                        {
+
+                            args = folder.FullName + "\\" + selItem.Text;
+                            Process.Start(@"explorer", args);
+
+                        }
+                    }
+
+                }
+                catch (Win32Exception win32Exception)
+                {
+                    //The system cannot find the file specified...
+                    Trace.WriteLine(win32Exception.Message);
+                }
+
+                //explorer /n /e,/root c:\Users\iferg\ImgArchive\Pictures\2004\2004-09-09 /select,DSC_0009.jpg
+            }
+        }
+
+        private void toolStripMenuItemWorkspaceImageProperties_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void toolStripMenuItemWorkspaceImagePreview_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void toolStripMenuItemWorkspaceImageCheckInOut_Click(object sender, EventArgs e)
+        {
+
+        }
+        #endregion
     }
 }
+
+
+/*
+ 
+ */
